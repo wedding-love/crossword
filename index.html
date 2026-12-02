@@ -2,1080 +2,395 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Love Story</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --paper: #f7f5ef;
-  --ink: #292822;
-  --muted: #89877f;
-  --accent: #863d43;
-  --green: #58765d;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-.hero {
-  min-height: 100svh;
-  padding: 28px 5.5%;
-  display: flex;
-  flex-direction: column;
-}
-
-/* HEADER */
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.brand {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-/* MAIN */
-
-.main {
-  flex: 1;
-  width: 100%;
-  max-width: 1350px;
-  margin: 35px auto;
-  display: grid;
-  grid-template-columns: 1fr .9fr;
-  align-items: center;
-  gap: 7%;
-}
-
-/* LEFT */
-
-.left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.eyebrow {
-  color: var(--accent);
-  font-size: 9px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-.heading {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(45px, 5.5vw, 76px);
-  line-height: .98;
-  font-weight: 400;
-  letter-spacing: -2px;
-}
-
-.heading em {
-  color: var(--accent);
-  font-weight: 400;
-}
-
-.subtitle {
-  max-width: 350px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 17px 0 25px;
-}
-
-/* CROSSWORD */
-
-.crossword-area {
-  width: 100%;
-  max-width: 440px;
-}
-
-.grid-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 13px;
-}
-
-.grid-heading span:first-child {
-  font-size: 9px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-}
-
-.grid-heading span:last-child {
-  font-size: 9px;
-  color: var(--muted);
-}
-
-.grid-wrap {
-  width: 100%;
-  display: flex;
-  justify-content: flex-start;
-}
-
-.crossword {
-  display: grid;
-  grid-template-columns: repeat(12, 32px);
-  grid-template-rows: repeat(6, 32px);
-  gap: 3px;
-}
-
-.cell {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(41,40,34,.6);
-  position: relative;
-  background: transparent;
-  transition: background .2s, border-color .2s;
-}
-
-.cell.empty {
-  visibility: hidden;
-}
-
-.cell input {
-  width: 100%;
-  height: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  text-align: center;
-  color: var(--ink);
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  text-transform: uppercase;
-  padding: 0;
-  caret-color: var(--accent);
-}
-
-.cell:focus-within {
-  border: 1px solid var(--accent);
-  background: white;
-  z-index: 2;
-}
-
-.cell-number {
-  position: absolute;
-  top: 2px;
-  left: 3px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
-  color: var(--accent);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.cell.correct {
-  border-color: var(--green);
-  background: #e9eee7;
-}
-
-.cell.correct input {
-  color: var(--green);
-}
-
-.cell.wrong {
-  border-color: var(--accent);
-  background: #f3e7e5;
-}
-
-.cell.wrong input {
-  color: var(--accent);
-}
-
-/* CLUES */
-
-.clues {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px 18px;
-  margin-top: 23px;
-}
-
-.clue {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-}
-
-.clue-number {
-  color: var(--accent);
-  font-size: 10px;
-  flex-shrink: 0;
-}
-
-.clue-text {
-  font-size: 10px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.clue-text small {
-  display: block;
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-top: 3px;
-}
-
-/* RESULT */
-
-.check-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-}
-
-.check-btn {
-  background: var(--ink);
-  color: white;
-  border: 1px solid var(--ink);
-  padding: 13px 21px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.check-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.result {
-  font-size: 10px;
-  color: var(--accent);
-  line-height: 1.5;
-}
-
-/* LOVE REVEAL */
-
-.love-reveal {
-  display: none;
-  margin-top: 25px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(41,40,34,.25);
-  width: 100%;
-  animation: reveal .8s ease both;
-}
-
-.love-reveal.show {
-  display: block;
-}
-
-.love-label {
-  font-size: 9px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.love-word {
-  font-family: 'Playfair Display', serif;
-  color: var(--accent);
-  font-size: 37px;
-  letter-spacing: 7px;
-}
-
-.love-description {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 15px;
-  margin-top: 6px;
-}
-
-/* PHOTO */
-
-.photo-area {
-  position: relative;
-  width: 100%;
-  max-width: 490px;
-  justify-self: center;
-}
-
-.photo-frame {
-  width: 100%;
-  aspect-ratio: .69;
-  overflow: hidden;
-  background: #e4dfd4;
-}
-
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(.85) contrast(.96);
-  transition: transform 1s ease;
-}
-
-.photo-frame:hover img {
-  transform: scale(1.02);
-}
-
-.photo-label {
-  position: absolute;
-  left: -22px;
-  bottom: 40px;
-  padding: 15px 20px;
-  background: var(--paper);
-  font-family: 'Playfair Display', serif;
-  font-size: 17px;
-  font-style: italic;
-}
-
-.photo-index {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  color: white;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-shadow: 0 1px 5px #333;
-}
-
-.photo-caption {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 13px;
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--muted);
-}
-
-/* FOOTER */
-
-.bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-top: 1px solid rgba(41,40,34,.25);
-  padding-top: 17px;
-}
-
-.date {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-}
-
-.date small {
-  display: block;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-
-.open-btn {
-  background: transparent;
-  border: 1px solid var(--ink);
-  color: var(--ink);
-  padding: 13px 22px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: .3s;
-  opacity: .35;
-  pointer-events: none;
-}
-
-.open-btn.unlocked {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.open-btn:hover {
-  background: var(--ink);
-  color: white;
-}
-
-/* NEXT SECTION */
-
-.next-section {
-  min-height: 70vh;
-  background: #eeece5;
-  padding: 100px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.next-section p {
-  color: var(--accent);
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-
-.next-section h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(35px, 6vw, 65px);
-  font-weight: 400;
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* MOBILE */
-
-@media(max-width:700px) {
-
-  .hero {
-    padding: 22px 18px;
-  }
-
-  .topbar {
-    font-size: 8px;
-  }
-
-  .main {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    margin: 38px auto 35px;
-  }
-
-  .left {
-    align-items: center;
-    text-align: center;
-  }
-
-  .heading {
-    font-size: clamp(43px, 11vw, 58px);
-  }
-
-  .subtitle {
-    font-size: 11px;
-    margin: 15px 0 25px;
-  }
-
-  .crossword-area {
-    max-width: 100%;
-  }
-
-  .grid-heading {
-    padding: 0 2px;
-  }
-
-  .grid-wrap {
-    justify-content: center;
-  }
-
-  .crossword {
-    grid-template-columns: repeat(12, min(6.6vw, 32px));
-    grid-template-rows: repeat(6, min(6.6vw, 32px));
-    gap: 2px;
-  }
-
-  .cell {
-    width: min(6.6vw, 32px);
-    height: min(6.6vw, 32px);
-  }
-
-  .cell input {
-    font-size: 17px;
-  }
-
-  .clues {
-    text-align: left;
-    gap: 13px 12px;
-  }
-
-  .clue-text {
-    font-size: 9px;
-  }
-
-  .check-row {
-    justify-content: center;
-    margin-top: 22px;
-  }
-
-  .love-reveal {
-    text-align: center;
-  }
-
-  .photo-area {
-    width: 88%;
-    max-width: 380px;
-  }
-
-  .photo-frame {
-    aspect-ratio: .83;
-  }
-
-  .photo-label {
-    left: -14px;
-    bottom: 25px;
-    font-size: 14px;
-  }
-
-  .bottom {
-    padding-top: 14px;
-  }
-
-  .date {
-    font-size: 15px;
-  }
-
-  .open-btn {
-    padding: 12px;
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-}
-</style>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta name="theme-color" content="#000000" />
+
+  <title>Heartbeat — Animation</title>
+
+  <style>
+    /* =========================
+       ОСНОВНЫЕ НАСТРОЙКИ
+    ========================= */
+
+    :root {
+      --background: #000000;
+      --line-color: #ffffff;
+
+      --line-width: 1.5px;
+
+      --animation-duration: 3.8s;
+      --heart-duration: 3.2s;
+      --fade-duration: 2.2s;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: var(--background);
+      font-family: Arial, sans-serif;
+    }
+
+    /* =========================
+       ЧЁРНЫЙ ЭКРАН
+    ========================= */
+
+    .intro {
+      position: fixed;
+      inset: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: var(--background);
+
+      z-index: 10;
+
+      opacity: 1;
+
+      transition:
+        opacity var(--fade-duration) ease-in-out;
+
+      will-change: opacity;
+    }
+
+    .intro.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =========================
+       КАРДИОГРАММА
+    ========================= */
+
+    .heartbeat {
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      overflow: visible;
+    }
+
+    .heartbeat path {
+      fill: none;
+
+      stroke: var(--line-color);
+      stroke-width: var(--line-width);
+
+      stroke-linecap: round;
+      stroke-linejoin: round;
+
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Линия кардиограммы */
+
+    .ecg-line {
+      opacity: 1;
+    }
+
+    /* Контур сердца */
+
+    .heart-line {
+      opacity: 1;
+    }
+
+    /* =========================
+       БЕЛАЯ СТРАНИЦА
+    ========================= */
+
+    .white-page {
+      position: fixed;
+      inset: 0;
+
+      background: #ffffff;
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      z-index: 1;
+
+      transition:
+        opacity var(--fade-duration) ease-in-out;
+    }
+
+    .white-page.visible {
+      opacity: 1;
+    }
+
+    /* =========================
+       АДАПТИВНОСТЬ
+    ========================= */
+
+    @media (max-width: 768px) {
+      :root {
+        --line-width: 1.3px;
+      }
+
+      .heartbeat {
+        width: 150%;
+        height: 100%;
+
+        max-width: none;
+
+        transform: scale(1.05);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .heartbeat {
+        width: 190%;
+
+        transform: scale(1.1);
+      }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .heartbeat {
+        width: 100%;
+        height: 130%;
+      }
+    }
+
+    /* =========================
+       ДОСТУПНОСТЬ
+    ========================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro,
+      .white-page {
+        transition-duration: 0.1s;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<section class="hero">
+  <!-- Белая страница, которая появится в конце -->
 
-<header class="topbar">
-  <div class="brand">THE WEDDING EDITION</div>
-  <div>A STORY OF TWO<br>EST. FOREVER</div>
-</header>
+  <div class="white-page" id="whitePage"></div>
 
-<main class="main">
 
-<div class="left">
+  <!-- Начальная анимация -->
 
-  <div class="eyebrow">Across & Down · 001</div>
+  <div class="intro" id="intro">
 
-  <h1 class="heading">
-    Our story<br>
-    <em>in words.</em>
-  </h1>
+    <svg
+      class="heartbeat"
+      id="heartbeat"
+      viewBox="0 0 1000 500"
+      preserveAspectRatio="xMidYMid meet"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
 
-  <p class="subtitle">
-    Иногда самые важные слова складываются
-    из маленьких совпадений.
-    Разгадай наш кроссворд и узнай,
-    какое слово скрывается в центре.
-  </p>
+      <!--
+        Линия кардиограммы.
+        Она появляется слева направо.
+      -->
 
-  <div class="crossword-area">
+      <path
+        class="ecg-line"
+        id="ecgLine"
+        d="
+          M -100 250
+          L 120 250
+          L 155 250
+          L 180 230
+          L 205 270
+          L 235 155
+          L 275 350
+          L 315 215
+          L 350 250
+          L 405 250
+          L 460 250
+          L 500 250
+        "
+      />
 
-    <div class="grid-heading">
-      <span>Наш свадебный кроссворд</span>
-      <span>06 слов</span>
-    </div>
 
-    <div class="grid-wrap">
-      <div class="crossword" id="crossword"></div>
-    </div>
+      <!--
+        Контур сердца.
+        Появляется после кардиограммы.
+      -->
 
-    <div class="clues">
+      <path
+        class="heart-line"
+        id="heartLine"
+        d="
+          M 500 250
 
-      <div class="clue">
-        <span class="clue-number">01</span>
-        <div class="clue-text">
-          Иногда именно он становится началом большой истории
-          <small>По горизонтали</small>
-        </div>
-      </div>
+          C 470 225, 390 170, 390 105
 
-      <div class="clue">
-        <span class="clue-number">02</span>
-        <div class="clue-text">
-          Время первых чувств и больших открытий
-          <small>По горизонтали</small>
-        </div>
-      </div>
+          C 390 35, 475 20, 500 90
 
-      <div class="clue">
-        <span class="clue-number">03</span>
-        <div class="clue-text">
-          То, что, как говорят, сводит двух людей
-          <small>По горизонтали</small>
-        </div>
-      </div>
+          C 525 20, 610 35, 610 105
 
-      <div class="clue">
-        <span class="clue-number">04</span>
-        <div class="clue-text">
-          Первый шаг к общей истории
-          <small>По горизонтали</small>
-        </div>
-      </div>
+          C 610 170, 530 225, 500 250
 
-      <div class="clue">
-        <span class="clue-number">05</span>
-        <div class="clue-text">
-          Момент, с которого может всё начаться
-          <small>По горизонтали</small>
-        </div>
-      </div>
+          Z
+        "
+      />
 
-      <div class="clue">
-        <span class="clue-number">06</span>
-        <div class="clue-text">
-          То, что создают двое, выбирая быть вместе
-          <small>По горизонтали</small>
-        </div>
-      </div>
-
-    </div>
+    </svg>
 
   </div>
 
-  <div class="check-row">
-    <button class="check-btn" id="checkBtn">
-      Проверить ответы →
-    </button>
-    <div class="result" id="result"></div>
-  </div>
 
-  <div class="love-reveal" id="loveReveal">
-    <div class="love-label">Главное слово нашей истории</div>
-    <div class="love-word">ЛЮБОВЬ</div>
-    <div class="love-description">
-      И именно она нас объединила.
-    </div>
-  </div>
+  <script>
+    /* =========================
+       ЭЛЕМЕНТЫ
+    ========================= */
 
-</div>
+    const intro = document.getElementById("intro");
+    const whitePage = document.getElementById("whitePage");
 
-<div class="photo-area">
+    const ecgLine = document.getElementById("ecgLine");
+    const heartLine = document.getElementById("heartLine");
 
-  <div class="photo-frame">
-    <img src="Изображение 11.jpeg" alt="Наша история">
-    <div class="photo-index">FIG. 01 — US</div>
-  </div>
 
-  <div class="photo-label">
-    The beginning of forever.
-  </div>
+    /* =========================
+       НАСТРОЙКИ АНИМАЦИИ
+    ========================= */
 
-  <div class="photo-caption">
-    <span>Our favorite chapter</span>
-    <span>№ 01 / ∞</span>
-  </div>
+    const ECG_DURATION = 3800;
+    const HEART_DURATION = 3200;
 
-</div>
+    const PAUSE_BEFORE_FADE = 800;
+    const FADE_DURATION = 2200;
 
-</main>
+    const HEART_DELAY = 3400;
 
-<footer class="bottom">
+    const TOTAL_DURATION =
+      ECG_DURATION +
+      HEART_DURATION +
+      PAUSE_BEFORE_FADE +
+      FADE_DURATION;
 
-  <div class="date">
-    <small>Save the date</small>
-    14 августа 2027
-  </div>
 
-  <button class="open-btn" id="openBtn">
-    Открыть приглашение →
-  </button>
+    /* =========================
+       ПОДГОТОВКА ЛИНИЙ
+    ========================= */
 
-</footer>
+    function prepareLine(path) {
+      const length = path.getTotalLength();
 
-</section>
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
 
-<section class="next-section" id="invitation">
-  <p>The next chapter</p>
-  <h2>И жили они<br><em>долго и счастливо.</em></h2>
-</section>
-
-<script>
-
-// =====================================
-// СТРУКТУРА КРОССВОРДА
-// =====================================
-
-// Все слова пересекаются в одной центральной
-// вертикали. Полученные буквы: ЛЮБОВЬ.
-//
-// Координаты начинаются с нуля.
-
-const words = [
-  {
-    number: 1,
-    answer: 'СЛУЧАЙ',
-    row: 0,
-    col: 4,
-    direction: 'horizontal'
-  },
-  {
-    number: 2,
-    answer: 'ЮНОСТЬ',
-    row: 1,
-    col: 5,
-    direction: 'horizontal'
-  },
-  {
-    number: 3,
-    answer: 'СУДЬБА',
-    row: 2,
-    col: 1,
-    direction: 'horizontal'
-  },
-  {
-    number: 4,
-    answer: 'ЗНАКОМСТВО',
-    row: 3,
-    col: 1,
-    direction: 'horizontal'
-  },
-  {
-    number: 5,
-    answer: 'ВСТРЕЧА',
-    row: 4,
-    col: 5,
-    direction: 'horizontal'
-  },
-  {
-    number: 6,
-    answer: 'СЕМЬЯ',
-    row: 5,
-    col: 2,
-    direction: 'horizontal'
-  }
-];
-
-const rows = 6;
-const cols = 12;
-
-const crossword = document.getElementById('crossword');
-const checkBtn = document.getElementById('checkBtn');
-const result = document.getElementById('result');
-const loveReveal = document.getElementById('loveReveal');
-const openBtn = document.getElementById('openBtn');
-
-// Карта клеток.
-// Каждая пересекающаяся буква хранится только один раз.
-
-const cells = {};
-
-words.forEach(word => {
-
-  [...word.answer].forEach((letter, index) => {
-
-    const row = word.row +
-      (word.direction === 'vertical' ? index : 0);
-
-    const col = word.col +
-      (word.direction === 'horizontal' ? index : 0);
-
-    const key = `${row}-${col}`;
-
-    if (!cells[key]) {
-      cells[key] = {
-        letter: letter,
-        numbers: [],
-        input: null,
-        element: null
-      };
+      return length;
     }
 
-    if (index === 0) {
-      cells[key].numbers.push(word.number);
+    const ecgLength = prepareLine(ecgLine);
+    const heartLength = prepareLine(heartLine);
+
+
+    /* =========================
+       АНИМАЦИЯ ПРОРИСОВКИ
+    ========================= */
+
+    function drawLine(path, length, duration, delay = 0) {
+      path.animate(
+        [
+          {
+            strokeDashoffset: length
+          },
+          {
+            strokeDashoffset: 0
+          }
+        ],
+        {
+          duration: duration,
+          delay: delay,
+
+          easing: "linear",
+
+          fill: "forwards"
+        }
+      );
     }
 
-  });
 
-});
+    /* =========================
+       ЗАПУСК
+    ========================= */
 
-// Создание визуальной сетки.
+    function startAnimation() {
 
-for (let row = 0; row < rows; row++) {
+      // Сначала появляется кардиограмма
 
-  for (let col = 0; col < cols; col++) {
+      drawLine(
+        ecgLine,
+        ecgLength,
+        ECG_DURATION
+      );
 
-    const key = `${row}-${col}`;
-    const element = document.createElement('div');
 
-    if (!cells[key]) {
-      element.className = 'cell empty';
-      crossword.appendChild(element);
-      continue;
+      // Затем постепенно прорисовывается сердце
+
+      drawLine(
+        heartLine,
+        heartLength,
+        HEART_DURATION,
+        HEART_DELAY
+      );
+
+
+      // Экран плавно становится белым
+
+      setTimeout(() => {
+
+        intro.classList.add("fade-out");
+        whitePage.classList.add("visible");
+
+      }, ECG_DURATION + HEART_DURATION + PAUSE_BEFORE_FADE);
+
+
+      // После завершения анимации убираем чёрный экран
+
+      setTimeout(() => {
+
+        intro.style.display = "none";
+
+      }, TOTAL_DURATION);
     }
 
-    element.className = 'cell';
 
-    const data = cells[key];
-    data.element = element;
+    /* =========================
+       ПЛАВНЫЙ СТАРТ
+    ========================= */
 
-    // Номер начала слова.
+    window.addEventListener("load", () => {
 
-    if (data.numbers.length) {
+      requestAnimationFrame(() => {
 
-      const marker = document.createElement('span');
+        setTimeout(startAnimation, 500);
 
-      marker.className = 'cell-number';
-      marker.textContent = data.numbers[0];
-
-      element.appendChild(marker);
-    }
-
-    const input = document.createElement('input');
-
-    input.type = 'text';
-    input.maxLength = 1;
-    input.autocomplete = 'off';
-    input.spellcheck = false;
-
-    input.setAttribute(
-      'aria-label',
-      `Строка ${row + 1}, колонка ${col + 1}`
-    );
-
-    data.input = input;
-
-    // Ввод буквы.
-
-    input.addEventListener('input', () => {
-
-      input.value = input.value
-        .replace(/[^а-яё]/gi, '')
-        .toUpperCase()
-        .slice(0, 1);
-
-      element.classList.remove('correct', 'wrong');
-
-      result.textContent = '';
-      loveReveal.classList.remove('show');
-
-      openBtn.classList.remove('unlocked');
-
-      if (input.value) {
-        moveNext(row, col);
-      }
+      });
 
     });
 
-    // Управление стрелками и Backspace.
-
-    input.addEventListener('keydown', event => {
-
-      if (event.key === 'Backspace' && !input.value) {
-        event.preventDefault();
-        movePrevious(row, col);
-      }
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        moveNext(row, col);
-      }
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        movePrevious(row, col);
-      }
-
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        moveVertical(row, col, 1);
-      }
-
-      if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        moveVertical(row, col, -1);
-      }
-
-    });
-
-    element.appendChild(input);
-    crossword.appendChild(element);
-
-  }
-
-}
-
-// Список занятых клеток в порядке чтения.
-
-function getOrderedCells() {
-  return Object.keys(cells)
-    .map(key => {
-      const [row, col] = key.split('-').map(Number);
-      return { key, row, col };
-    })
-    .sort((a, b) => a.row - b.row || a.col - b.col);
-}
-
-// Переход вперёд.
-
-function moveNext(row, col) {
-
-  const ordered = getOrderedCells();
-
-  const index = ordered.findIndex(
-    cell => cell.row === row && cell.col === col
-  );
-
-  for (let i = index + 1; i < ordered.length; i++) {
-
-    const next = cells[ordered[i].key];
-
-    if (!next.input.value) {
-      next.input.focus();
-      return;
-    }
-
-  }
-
-}
-
-// Переход назад.
-
-function movePrevious(row, col) {
-
-  const ordered = getOrderedCells();
-
-  const index = ordered.findIndex(
-    cell => cell.row === row && cell.col === col
-  );
-
-  if (index > 0) {
-    cells[ordered[index - 1].key].input.focus();
-  }
-
-}
-
-// Вертикальное перемещение.
-
-function moveVertical(row, col, direction) {
-
-  let nextRow = row + direction;
-
-  while (nextRow >= 0 && nextRow < rows) {
-
-    const key = `${nextRow}-${col}`;
-
-    if (cells[key]) {
-      cells[key].input.focus();
-      return;
-    }
-
-    nextRow += direction;
-
-  }
-
-}
-
-// =====================================
-// ПРОВЕРКА ОТВЕТОВ
-// =====================================
-
-checkBtn.addEventListener('click', () => {
-
-  let allFilled = true;
-  let allCorrect = true;
-
-  Object.values(cells).forEach(cell => {
-
-    cell.element.classList.remove('correct', 'wrong');
-
-    const value = cell.input.value.toUpperCase();
-
-    if (!value) {
-
-      allFilled = false;
-      allCorrect = false;
-
-    } else if (value === cell.letter) {
-
-      cell.element.classList.add('correct');
-
-    } else {
-
-      cell.element.classList.add('wrong');
-      allCorrect = false;
-
-    }
-
-  });
-
-  if (!allFilled) {
-
-    result.textContent = 'Заполни все клеточки.';
-    loveReveal.classList.remove('show');
-
-    return;
-
-  }
-
-  if (allCorrect) {
-
-    result.textContent = 'Все ответы правильные!';
-
-    loveReveal.classList.add('show');
-
-    openBtn.classList.add('unlocked');
-
-    checkBtn.textContent = 'Разгадано ✓';
-
-  } else {
-
-    result.textContent = 'Попробуй ещё раз — осталось совсем немного.';
-
-    loveReveal.classList.remove('show');
-
-  }
-
-});
-
-// Переход к приглашению.
-
-openBtn.addEventListener('click', () => {
-
-  if (openBtn.classList.contains('unlocked')) {
-
-    document.getElementById('invitation')
-      .scrollIntoView({ behavior: 'smooth' });
-
-  }
-
-});
-
-</script>
+  </script>
 
 </body>
 </html>
