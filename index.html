@@ -22,12 +22,9 @@
 
     @font-face {
       font-family: "Literature Decor";
-
       src: url("./Literature-Decor.ttf") format("truetype");
-
       font-weight: normal;
       font-style: normal;
-
       font-display: swap;
     }
 
@@ -62,7 +59,6 @@
 
     body {
       background: var(--background);
-
       font-family: "Literature Decor", serif;
     }
 
@@ -170,7 +166,6 @@
       text-transform: none;
 
       opacity: 0;
-
       transform: translateY(8px);
 
       transition:
@@ -180,7 +175,6 @@
 
     .story-text.visible {
       opacity: 1;
-
       transform: translateY(0);
     }
 
@@ -200,7 +194,6 @@
       justify-content: center;
 
       background: #000000;
-
       color: #ffffff;
 
       cursor: pointer;
@@ -268,7 +261,6 @@
       background: #ffffff;
 
       opacity: 0;
-
       pointer-events: none;
 
       transition:
@@ -373,9 +365,7 @@
 <body>
 
 
-  <!-- =========================
-       БЕЛЫЙ ЭКРАН
-  ========================= -->
+  <!-- БЕЛЫЙ ЭКРАН -->
 
   <div
     class="white-screen"
@@ -384,17 +374,12 @@
 
 
 
-  <!-- =========================
-       ОСНОВНАЯ АНИМАЦИЯ
-  ========================= -->
+  <!-- ОСНОВНАЯ АНИМАЦИЯ -->
 
   <div
     class="intro"
     id="intro"
   >
-
-
-    <!-- КАРДИОГРАММА -->
 
     <svg
       class="heartbeat"
@@ -406,11 +391,11 @@
 
 
       <!--
-        ЛЕВАЯ ЛИНИЯ
+        ЛЕВАЯ КАРДИОГРАММА
 
-        Движется слева направо.
-        Заканчивается точно в точке
-        соединения с сердцем.
+        Линия движется слева к центру.
+        Затем прорисовывает левую половину сердца
+        и возвращается в нижнюю центральную точку.
       -->
 
       <path
@@ -443,16 +428,24 @@
           L 400 150
 
           L 430 150
+
+          C 405 130, 350 90, 350 55
+
+          C 350 20, 390 8, 420 22
+
+          C 450 35, 480 70, 500 90
+
+          C 500 110, 500 130, 500 150
         "
       />
 
 
       <!--
-        ПРАВАЯ ЛИНИЯ
+        ПРАВАЯ КАРДИОГРАММА
 
-        Движется справа налево.
-        Заканчивается точно в точке
-        соединения с сердцем.
+        Линия движется справа к центру.
+        Затем прорисовывает правую половину сердца
+        и возвращается в нижнюю центральную точку.
       -->
 
       <path
@@ -485,42 +478,14 @@
           L 600 150
 
           L 570 150
-        "
-      />
 
+          C 595 130, 650 90, 650 55
 
-      <!--
-        СЕРДЦЕ
+          C 650 20, 610 8, 580 22
 
-        Плавный контур без острого угла.
+          C 550 35, 520 70, 500 90
 
-        Начало сердца совпадает
-        с концом левой линии.
-
-        Конец сердца совпадает
-        с концом правой линии.
-
-        Контур остаётся открытым снизу,
-        чтобы не появлялась лишняя
-        соединительная линия.
-      -->
-
-      <path
-        id="heart"
-        d="
-          M 430 150
-
-          C 405 130, 350 90, 350 55
-
-          C 350 20, 390 8, 420 22
-
-          C 450 35, 480 70, 500 90
-
-          C 520 70, 550 35, 580 22
-
-          C 610 8, 650 20, 650 55
-
-          C 650 90, 595 130, 570 150
+          C 500 110, 500 130, 500 150
         "
       />
 
@@ -528,9 +493,7 @@
 
 
 
-    <!-- =========================
-         ТЕКСТОВАЯ ИСТОРИЯ
-    ========================= -->
+    <!-- ТЕКСТОВАЯ ИСТОРИЯ -->
 
     <div class="text-container">
 
@@ -545,9 +508,7 @@
 
 
 
-  <!-- =========================
-       СТАРТОВЫЙ ЭКРАН
-  ========================= -->
+  <!-- СТАРТОВЫЙ ЭКРАН -->
 
   <div
     class="start-screen"
@@ -570,9 +531,7 @@
 
 
 
-  <!-- =========================
-       ЗВУК СЕРДЦЕБИЕНИЯ
-  ========================= -->
+  <!-- ЗВУК СЕРДЦЕБИЕНИЯ -->
 
   <audio
     id="heartbeatSound"
@@ -583,9 +542,7 @@
 
 
 
-  <!-- =========================
-       JAVASCRIPT
-  ========================= -->
+  <!-- JAVASCRIPT -->
 
   <script>
 
@@ -594,11 +551,7 @@
        НАСТРОЙКИ
     ========================= */
 
-    const ECG_DURATION = 5000;
-
-    const HEART_DURATION = 4000;
-
-    const HEART_DELAY = 5000;
+    const ECG_DURATION = 7500;
 
     const PAUSE_BEFORE_FADE = 1500;
 
@@ -624,8 +577,6 @@
     const leftLine = document.getElementById("leftLine");
 
     const rightLine = document.getElementById("rightLine");
-
-    const heart = document.getElementById("heart");
 
     const sound = document.getElementById("heartbeatSound");
 
@@ -672,14 +623,12 @@
 
     const rightLength = prepareLine(rightLine);
 
-    const heartLength = prepareLine(heart);
-
 
     /* =========================
-       ПРОРИСОВКА ЛИНИИ
+       ПРОРИСОВКА ЛИНИЙ
     ========================= */
 
-    function drawLine(path, length, duration, delay = 0) {
+    function drawLine(path, length, duration) {
 
       path.animate(
 
@@ -695,8 +644,6 @@
 
         {
           duration: duration,
-
-          delay: delay,
 
           easing: "linear",
 
@@ -845,17 +792,18 @@
       startScreen.classList.add("hide");
 
 
-      // Запускаем сердцебиение
+      // Запускаем звук
 
       startSound();
 
 
-      // Запускаем смену текста
+      // Запускаем текст
 
       startTextAnimation();
 
 
-      // Кардиограмма слева и справа
+      // Одновременно рисуем кардиограмму
+      // с двух сторон к центру
 
       drawLine(
         leftLine,
@@ -870,25 +818,17 @@
       );
 
 
-      // Сердце появляется после прихода линий
-
-      drawLine(
-        heart,
-        heartLength,
-        HEART_DURATION,
-        HEART_DELAY
-      );
+      // Сердце прорисовывается непосредственно
+      // из линий кардиограммы.
+      // Дополнительной паузы перед ним нет.
 
 
-      // Время начала перехода к белому экрану
+      // Начало перехода к белому экрану
 
       const fadeStart =
-        HEART_DELAY +
-        HEART_DURATION +
+        ECG_DURATION +
         PAUSE_BEFORE_FADE;
 
-
-      // Плавное исчезновение
 
       setTimeout(() => {
 
@@ -897,17 +837,17 @@
         stopTextAnimation();
 
 
-        // Звук затихает
+        // Звук начинает затихать
 
         fadeOutSound(FADE_DURATION);
 
 
-        // Чёрный экран исчезает
+        // Чёрный экран растворяется
 
         intro.classList.add("fade-out");
 
 
-        // Белый экран появляется
+        // Появляется белый экран
 
         whiteScreen.classList.add("visible");
 
@@ -942,4 +882,5 @@
 </body>
 
 </html>
+
 
