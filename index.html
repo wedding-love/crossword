@@ -2,33 +2,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
-
-  <meta name="theme-color" content="#000000" />
-
-  <title>Heartbeat — Animation</title>
+  <title>Heartbeat</title>
 
   <style>
-    /* =========================
-       ОСНОВНЫЕ НАСТРОЙКИ
-    ========================= */
-
-    :root {
-      --background: #000000;
-      --line-color: #ffffff;
-
-      --line-width: 1.5px;
-
-      --animation-duration: 3.8s;
-      --heart-duration: 3.2s;
-      --fade-duration: 2.2s;
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -43,47 +23,36 @@
     }
 
     body {
-      background: var(--background);
-      font-family: Arial, sans-serif;
+      background: #000;
     }
 
-    /* =========================
-       ЧЁРНЫЙ ЭКРАН
-    ========================= */
+    /* Чёрный экран с анимацией */
 
     .intro {
       position: fixed;
       inset: 0;
+      z-index: 2;
 
       display: flex;
       align-items: center;
       justify-content: center;
 
-      background: var(--background);
-
-      z-index: 10;
+      background: #000;
 
       opacity: 1;
-
-      transition:
-        opacity var(--fade-duration) ease-in-out;
-
-      will-change: opacity;
+      transition: opacity 2s ease-in-out;
     }
 
-    .intro.fade-out {
+    .intro.hide {
       opacity: 0;
       pointer-events: none;
     }
 
-    /* =========================
-       КАРДИОГРАММА
-    ========================= */
+    /* SVG с кардиограммой */
 
     .heartbeat {
       width: 100%;
-      height: 100%;
-
+      height: auto;
       display: block;
 
       overflow: visible;
@@ -92,8 +61,8 @@
     .heartbeat path {
       fill: none;
 
-      stroke: var(--line-color);
-      stroke-width: var(--line-width);
+      stroke: #fff;
+      stroke-width: 1.8;
 
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -101,83 +70,91 @@
       vector-effect: non-scaling-stroke;
     }
 
-    /* Линия кардиограммы */
+    /* Линия слева */
 
-    .ecg-line {
+    #leftLine {
       opacity: 1;
     }
 
-    /* Контур сердца */
+    /* Линия справа */
 
-    .heart-line {
+    #rightLine {
       opacity: 1;
     }
 
-    /* =========================
-       БЕЛАЯ СТРАНИЦА
-    ========================= */
+    /* Сердце */
 
-    .white-page {
+    #heart {
+      opacity: 1;
+    }
+
+    /* Начальная надпись */
+
+    .start-screen {
       position: fixed;
       inset: 0;
+      z-index: 5;
 
-      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
-      opacity: 0;
+      background: #000;
 
-      pointer-events: none;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
 
-      z-index: 1;
+      cursor: pointer;
 
-      transition:
-        opacity var(--fade-duration) ease-in-out;
+      transition: opacity 0.8s ease;
     }
 
-    .white-page.visible {
+    .start-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Белый экран */
+
+    .white-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+
+      background: #fff;
+
+      opacity: 0;
+      pointer-events: none;
+
+      transition: opacity 2s ease-in-out;
+    }
+
+    .white-screen.visible {
       opacity: 1;
     }
 
-    /* =========================
-       АДАПТИВНОСТЬ
-    ========================= */
+    /* Адаптация для телефона */
 
-    @media (max-width: 768px) {
-      :root {
-        --line-width: 1.3px;
-      }
-
+    @media (max-width: 600px) {
       .heartbeat {
         width: 150%;
-        height: 100%;
-
         max-width: none;
-
-        transform: scale(1.05);
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 380px) {
       .heartbeat {
-        width: 190%;
-
-        transform: scale(1.1);
+        width: 180%;
       }
     }
-
-    @media (max-height: 500px) and (orientation: landscape) {
-      .heartbeat {
-        width: 100%;
-        height: 130%;
-      }
-    }
-
-    /* =========================
-       ДОСТУПНОСТЬ
-    ========================= */
 
     @media (prefers-reduced-motion: reduce) {
       .intro,
-      .white-page {
+      .white-screen,
+      .start-screen {
         transition-duration: 0.1s;
       }
     }
@@ -186,67 +163,89 @@
 
 <body>
 
-  <!-- Белая страница, которая появится в конце -->
+  <!-- Белый экран в конце -->
 
-  <div class="white-page" id="whitePage"></div>
+  <div class="white-screen" id="whiteScreen"></div>
 
 
-  <!-- Начальная анимация -->
+  <!-- Начальный экран -->
 
   <div class="intro" id="intro">
 
     <svg
       class="heartbeat"
-      id="heartbeat"
-      viewBox="0 0 1000 500"
-      preserveAspectRatio="xMidYMid meet"
+      viewBox="0 0 1000 300"
       xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
 
-      <!--
-        Линия кардиограммы.
-        Она появляется слева направо.
-      -->
+      <!-- Линия слева -->
 
       <path
-        class="ecg-line"
-        id="ecgLine"
+        id="leftLine"
         d="
-          M -100 250
-          L 120 250
-          L 155 250
-          L 180 230
-          L 205 270
-          L 235 155
-          L 275 350
-          L 315 215
-          L 350 250
-          L 405 250
-          L 460 250
-          L 500 250
+          M 0 150
+          L 120 150
+          L 145 150
+          L 155 140
+          L 165 160
+          L 180 135
+          L 195 150
+          L 210 150
+          L 225 145
+          L 240 160
+          L 255 125
+          L 275 175
+          L 290 150
+          L 320 150
+          L 350 150
+          L 380 150
+          L 410 150
+          L 430 150
         "
       />
 
-
-      <!--
-        Контур сердца.
-        Появляется после кардиограммы.
-      -->
+      <!-- Линия справа -->
 
       <path
-        class="heart-line"
-        id="heartLine"
+        id="rightLine"
         d="
-          M 500 250
+          M 1000 150
+          L 880 150
+          L 855 150
+          L 845 140
+          L 835 160
+          L 820 135
+          L 805 150
+          L 790 150
+          L 775 145
+          L 760 160
+          L 745 125
+          L 725 175
+          L 710 150
+          L 680 150
+          L 650 150
+          L 620 150
+          L 590 150
+          L 570 150
+        "
+      />
 
-          C 470 225, 390 170, 390 105
+      <!-- Сердце в центре -->
 
-          C 390 35, 475 20, 500 90
+      <path
+        id="heart"
+        d="
+          M 500 150
 
-          C 525 20, 610 35, 610 105
+          C 480 130, 410 85, 410 45
 
-          C 610 170, 530 225, 500 250
+          C 410 5, 460 5, 500 45
+
+          C 540 5, 590 5, 590 45
+
+          C 590 85, 520 130, 500 150
 
           Z
         "
@@ -257,36 +256,54 @@
   </div>
 
 
+  <!-- Нажатие для запуска звука -->
+
+  <div class="start-screen" id="startScreen">
+    Нажмите, чтобы начать
+  </div>
+
+
+  <!-- Звук сердцебиения -->
+
+  <audio
+    id="heartbeatSound"
+    src="stuk_serdca_-_zvuk_serdcebieniya.mp3"
+    preload="auto"
+    loop
+  ></audio>
+
+
   <script>
+    /* =========================
+       НАСТРОЙКИ
+    ========================= */
+
+    const ECG_DURATION = 4500;
+    const HEART_DURATION = 3500;
+
+    const HEART_DELAY = 3000;
+
+    const PAUSE_BEFORE_FADE = 1000;
+    const FADE_DURATION = 2000;
+
+    const START_DELAY = 300;
+
+    const SOUND_VOLUME = 0.6;
+
     /* =========================
        ЭЛЕМЕНТЫ
     ========================= */
 
     const intro = document.getElementById("intro");
-    const whitePage = document.getElementById("whitePage");
+    const whiteScreen = document.getElementById("whiteScreen");
 
-    const ecgLine = document.getElementById("ecgLine");
-    const heartLine = document.getElementById("heartLine");
+    const startScreen = document.getElementById("startScreen");
 
+    const leftLine = document.getElementById("leftLine");
+    const rightLine = document.getElementById("rightLine");
+    const heart = document.getElementById("heart");
 
-    /* =========================
-       НАСТРОЙКИ АНИМАЦИИ
-    ========================= */
-
-    const ECG_DURATION = 3800;
-    const HEART_DURATION = 3200;
-
-    const PAUSE_BEFORE_FADE = 800;
-    const FADE_DURATION = 2200;
-
-    const HEART_DELAY = 3400;
-
-    const TOTAL_DURATION =
-      ECG_DURATION +
-      HEART_DURATION +
-      PAUSE_BEFORE_FADE +
-      FADE_DURATION;
-
+    const sound = document.getElementById("heartbeatSound");
 
     /* =========================
        ПОДГОТОВКА ЛИНИЙ
@@ -301,92 +318,163 @@
       return length;
     }
 
-    const ecgLength = prepareLine(ecgLine);
-    const heartLength = prepareLine(heartLine);
-
+    const leftLength = prepareLine(leftLine);
+    const rightLength = prepareLine(rightLine);
+    const heartLength = prepareLine(heart);
 
     /* =========================
-       АНИМАЦИЯ ПРОРИСОВКИ
+       ПРОРИСОВКА ЛИНИЙ
     ========================= */
 
     function drawLine(path, length, duration, delay = 0) {
       path.animate(
         [
-          {
-            strokeDashoffset: length
-          },
-          {
-            strokeDashoffset: 0
-          }
+          { strokeDashoffset: length },
+          { strokeDashoffset: 0 }
         ],
         {
-          duration: duration,
-          delay: delay,
-
+          duration,
+          delay,
           easing: "linear",
-
           fill: "forwards"
         }
       );
     }
 
-
     /* =========================
-       ЗАПУСК
+       ЗАПУСК ЗВУКА
     ========================= */
 
-    function startAnimation() {
+    async function startSound() {
+      sound.volume = SOUND_VOLUME;
 
-      // Сначала появляется кардиограмма
+      try {
+        await sound.play();
+      } catch (error) {
+        console.log("Не удалось запустить звук:", error);
+      }
+    }
 
-      drawLine(
-        ecgLine,
-        ecgLength,
-        ECG_DURATION
-      );
+    /* =========================
+       ПЛАВНОЕ ЗАТУХАНИЕ ЗВУКА
+    ========================= */
 
+    function fadeOutSound(duration) {
+      const startVolume = sound.volume;
+      const startTime = performance.now();
 
-      // Затем постепенно прорисовывается сердце
+      function fadeFrame(now) {
+        const progress = Math.min(
+          (now - startTime) / duration,
+          1
+        );
 
-      drawLine(
-        heartLine,
-        heartLength,
-        HEART_DURATION,
-        HEART_DELAY
-      );
+        sound.volume = startVolume * (1 - progress);
 
+        if (progress < 1) {
+          requestAnimationFrame(fadeFrame);
+        } else {
+          sound.pause();
+          sound.currentTime = 0;
+        }
+      }
 
-      // Экран плавно становится белым
+      requestAnimationFrame(fadeFrame);
+    }
+
+    /* =========================
+       ОСНОВНАЯ АНИМАЦИЯ
+    ========================= */
+
+    async function startAnimation() {
+
+      // Скрываем начальную надпись
+
+      startScreen.classList.add("hide");
+
+      // Запускаем сердцебиение
+
+      await startSound();
+
+      // Небольшая задержка перед появлением линий
 
       setTimeout(() => {
 
-        intro.classList.add("fade-out");
-        whitePage.classList.add("visible");
+        // Кардиограмма слева и справа
 
-      }, ECG_DURATION + HEART_DURATION + PAUSE_BEFORE_FADE);
+        drawLine(
+          leftLine,
+          leftLength,
+          ECG_DURATION
+        );
+
+        drawLine(
+          rightLine,
+          rightLength,
+          ECG_DURATION
+        );
+
+        // Сердце появляется в центре
+
+        drawLine(
+          heart,
+          heartLength,
+          HEART_DURATION,
+          HEART_DELAY
+        );
+
+      }, START_DELAY);
 
 
-      // После завершения анимации убираем чёрный экран
+      // Момент начала перехода к белому экрану
+
+      const fadeStart =
+        START_DELAY +
+        ECG_DURATION +
+        HEART_DURATION +
+        PAUSE_BEFORE_FADE;
+
+
+      setTimeout(() => {
+
+        // Начинаем затухание звука
+
+        fadeOutSound(FADE_DURATION);
+
+        // Плавно растворяем чёрный экран
+
+        intro.classList.add("hide");
+
+        // Одновременно появляется белый фон
+
+        whiteScreen.classList.add("visible");
+
+      }, fadeStart);
+
+
+      // Убираем начальный экран после завершения
 
       setTimeout(() => {
 
         intro.style.display = "none";
+        startScreen.style.display = "none";
 
-      }, TOTAL_DURATION);
+      }, fadeStart + FADE_DURATION);
     }
 
-
     /* =========================
-       ПЛАВНЫЙ СТАРТ
+       ПЕРВЫЙ КЛИК
     ========================= */
 
-    window.addEventListener("load", () => {
+    let started = false;
 
-      requestAnimationFrame(() => {
+    startScreen.addEventListener("click", () => {
 
-        setTimeout(startAnimation, 500);
+      if (started) return;
 
-      });
+      started = true;
+
+      startAnimation();
 
     });
 
