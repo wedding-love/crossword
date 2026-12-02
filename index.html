@@ -4,22 +4,12 @@
 
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <meta name="theme-color" content="#000000">
 
   <title>Our Love Story</title>
 
   <style>
-
-    /* =========================
-       ШРИФТ
-    ========================= */
-
     @font-face {
       font-family: "Literature Decor";
       src: url("./Literature-Decor.ttf") format("truetype");
@@ -28,17 +18,10 @@
       font-display: swap;
     }
 
-
-    /* =========================
-       ОСНОВНЫЕ НАСТРОЙКИ
-    ========================= */
-
     :root {
       --background: #000000;
       --line-color: #ffffff;
-
       --line-width: 1.8px;
-
       --fade-duration: 2.4s;
     }
 
@@ -52,7 +35,6 @@
     body {
       width: 100%;
       height: 100%;
-
       overflow: hidden;
       overscroll-behavior: none;
     }
@@ -62,15 +44,11 @@
       font-family: "Literature Decor", serif;
     }
 
-
-    /* =========================
-       ЧЁРНЫЙ ЭКРАН
-    ========================= */
+    /* Чёрный экран */
 
     .intro {
       position: fixed;
       inset: 0;
-
       z-index: 2;
 
       display: flex;
@@ -78,12 +56,9 @@
       justify-content: center;
 
       background: var(--background);
-
       opacity: 1;
 
-      transition:
-        opacity var(--fade-duration) ease-in-out;
-
+      transition: opacity var(--fade-duration) ease-in-out;
       will-change: opacity;
     }
 
@@ -92,14 +67,10 @@
       pointer-events: none;
     }
 
-
-    /* =========================
-       КАРДИОГРАММА
-    ========================= */
+    /* Кардиограмма */
 
     .heartbeat {
       position: absolute;
-
       top: 50%;
       left: 50%;
 
@@ -107,32 +78,23 @@
       height: auto;
 
       transform: translate(-50%, -50%);
-
       display: block;
-
       overflow: visible;
     }
 
     .heartbeat path {
       fill: none;
-
       stroke: var(--line-color);
       stroke-width: var(--line-width);
-
       stroke-linecap: round;
       stroke-linejoin: round;
-
       vector-effect: non-scaling-stroke;
     }
 
-
-    /* =========================
-       ТЕКСТОВАЯ АНИМАЦИЯ
-    ========================= */
+    /* Текст */
 
     .text-container {
       position: absolute;
-
       top: calc(50% + 155px);
       left: 0;
 
@@ -143,9 +105,7 @@
       justify-content: center;
 
       padding: 0 24px;
-
       text-align: center;
-
       pointer-events: none;
     }
 
@@ -153,17 +113,12 @@
       max-width: 90%;
 
       color: #ffffff;
-
       font-family: "Literature Decor", serif;
       font-size: clamp(18px, 3vw, 24px);
 
       font-weight: normal;
-      font-style: normal;
-
       letter-spacing: 0.5px;
       line-height: 1.5;
-
-      text-transform: none;
 
       opacity: 0;
       transform: translateY(8px);
@@ -178,15 +133,11 @@
       transform: translateY(0);
     }
 
-
-    /* =========================
-       СТАРТОВЫЙ ЭКРАН
-    ========================= */
+    /* Стартовый экран */
 
     .start-screen {
       position: fixed;
       inset: 0;
-
       z-index: 5;
 
       display: flex;
@@ -197,7 +148,6 @@
       color: #ffffff;
 
       cursor: pointer;
-
       transition: opacity 1s ease;
     }
 
@@ -209,78 +159,53 @@
     .start-content {
       display: flex;
       flex-direction: column;
-
       align-items: center;
       justify-content: center;
 
       gap: 20px;
-
       padding: 30px;
-
       text-align: center;
     }
 
     .start-title {
       font-family: "Literature Decor", serif;
-
       font-size: clamp(18px, 3vw, 26px);
-
       font-weight: normal;
-
       letter-spacing: 1px;
       line-height: 1.6;
-
-      text-transform: none;
     }
 
     .start-subtitle {
       font-family: "Literature Decor", serif;
-
       font-size: 13px;
-
       font-weight: normal;
-
       letter-spacing: 1px;
-
       opacity: 0.65;
-
-      text-transform: none;
     }
 
-
-    /* =========================
-       БЕЛЫЙ ЭКРАН
-    ========================= */
+    /* Белый экран */
 
     .white-screen {
       position: fixed;
       inset: 0;
-
       z-index: 1;
 
       background: #ffffff;
-
       opacity: 0;
       pointer-events: none;
 
-      transition:
-        opacity var(--fade-duration) ease-in-out;
+      transition: opacity var(--fade-duration) ease-in-out;
     }
 
     .white-screen.visible {
       opacity: 1;
     }
 
-
-    /* =========================
-       ПЛАНШЕТЫ
-    ========================= */
+    /* Планшеты */
 
     @media (max-width: 768px) {
-
       .heartbeat {
         width: 135%;
-        max-width: none;
       }
 
       .text-container {
@@ -289,17 +214,12 @@
 
       .story-text {
         font-size: 20px;
-        letter-spacing: 0.5px;
       }
     }
 
-
-    /* =========================
-       МОБИЛЬНЫЕ ТЕЛЕФОНЫ
-    ========================= */
+    /* Телефоны */
 
     @media (max-width: 480px) {
-
       .heartbeat {
         width: 165%;
       }
@@ -310,9 +230,7 @@
 
       .story-text {
         max-width: 100%;
-
         font-size: 18px;
-
         letter-spacing: 0.3px;
         line-height: 1.5;
       }
@@ -326,13 +244,9 @@
       }
     }
 
-
-    /* =========================
-       ГОРИЗОНТАЛЬНЫЙ ЭКРАН
-    ========================= */
+    /* Горизонтальный экран */
 
     @media (max-height: 500px) and (orientation: landscape) {
-
       .heartbeat {
         width: 90%;
       }
@@ -342,13 +256,7 @@
       }
     }
 
-
-    /* =========================
-       УМЕНЬШЕНИЕ АНИМАЦИИ
-    ========================= */
-
     @media (prefers-reduced-motion: reduce) {
-
       .intro,
       .white-screen,
       .story-text,
@@ -356,30 +264,19 @@
         transition-duration: 0.2s;
       }
     }
-
   </style>
-
 </head>
-
 
 <body>
 
+  <!-- Белый экран -->
 
-  <!-- БЕЛЫЙ ЭКРАН -->
-
-  <div
-    class="white-screen"
-    id="whiteScreen"
-  ></div>
+  <div class="white-screen" id="whiteScreen"></div>
 
 
+  <!-- Основная анимация -->
 
-  <!-- ОСНОВНАЯ АНИМАЦИЯ -->
-
-  <div
-    class="intro"
-    id="intro"
-  >
+  <div class="intro" id="intro">
 
     <svg
       class="heartbeat"
@@ -389,12 +286,12 @@
       aria-hidden="true"
     >
 
-
       <!--
         ЛЕВАЯ КАРДИОГРАММА
 
-        Движется слева направо.
-        Заканчивается у левой стороны сердца.
+        Линия подходит к левой стороне сердца.
+        Заканчивается точно в точке соединения.
+        Не проходит сквозь сердце.
       -->
 
       <path
@@ -425,10 +322,6 @@
           L 365 150
 
           L 400 150
-
-          L 430 150
-
-          L 330 150
         "
       />
 
@@ -436,8 +329,9 @@
       <!--
         ПРАВАЯ КАРДИОГРАММА
 
-        Движется справа налево.
-        Заканчивается у правой стороны сердца.
+        Линия подходит к правой стороне сердца.
+        Заканчивается точно в точке соединения.
+        Не проходит сквозь сердце.
       -->
 
       <path
@@ -468,10 +362,6 @@
           L 635 150
 
           L 600 150
-
-          L 570 150
-
-          L 670 150
         "
       />
 
@@ -480,29 +370,35 @@
         СЕРДЦЕ
 
         Форма как на референсе:
-        округлые верхние половинки,
-        центральная выемка
+        две округлые верхние половинки,
+        центральная выемка,
+        плавные боковые дуги
         и острый кончик внизу.
 
-        Контур замкнут.
+        Сердце замкнуто.
+        Боковые точки совпадают
+        с концами кардиограммы.
+
+        Горизонтальные линии
+        не проходят через сердце.
       -->
 
       <path
         id="heart"
         d="
-          M 330 150
+          M 400 150
 
-          C 270 95, 290 25, 365 30
+          C 370 130, 370 80, 400 55
 
-          C 420 30, 460 75, 500 100
+          C 430 30, 470 45, 500 75
 
-          C 540 75, 580 30, 635 30
+          C 530 45, 570 30, 600 55
 
-          C 710 25, 730 95, 670 150
+          C 630 80, 630 130, 600 150
 
-          C 630 195, 555 235, 500 270
+          C 575 185, 535 220, 500 245
 
-          C 445 235, 370 195, 330 150
+          C 465 220, 425 185, 400 150
 
           Z
         "
@@ -511,28 +407,18 @@
     </svg>
 
 
-
-    <!-- ТЕКСТОВАЯ ИСТОРИЯ -->
+    <!-- Текстовая история -->
 
     <div class="text-container">
-
-      <div
-        class="story-text"
-        id="storyText"
-      ></div>
-
+      <div class="story-text" id="storyText"></div>
     </div>
 
   </div>
 
 
+  <!-- Стартовый экран -->
 
-  <!-- СТАРТОВЫЙ ЭКРАН -->
-
-  <div
-    class="start-screen"
-    id="startScreen"
-  >
+  <div class="start-screen" id="startScreen">
 
     <div class="start-content">
 
@@ -549,8 +435,7 @@
   </div>
 
 
-
-  <!-- ЗВУК СЕРДЦЕБИЕНИЯ -->
+  <!-- Звук сердцебиения -->
 
   <audio
     id="heartbeatSound"
@@ -560,17 +445,15 @@
   ></audio>
 
 
-
-  <!-- JAVASCRIPT -->
+  <!-- JavaScript -->
 
   <script>
-
 
     /* =========================
        НАСТРОЙКИ
     ========================= */
 
-    const ECG_DURATION = 7500;
+    const ECG_DURATION = 5700;
 
     const HEART_DELAY = 1800;
 
@@ -652,7 +535,7 @@
 
 
     /* =========================
-       ПРОРИСОВКА ЛИНИИ
+       ПРОРИСОВКА ЛИНИЙ
     ========================= */
 
     function drawLine(path, length, duration, delay = 0) {
@@ -671,11 +554,8 @@
 
         {
           duration: duration,
-
           delay: delay,
-
           easing: "linear",
-
           fill: "forwards"
         }
       );
@@ -821,17 +701,17 @@
       startScreen.classList.add("hide");
 
 
-      // Запускаем звук
+      // Запускаем сердцебиение
 
       startSound();
 
 
-      // Запускаем текст
+      // Запускаем смену текста
 
       startTextAnimation();
 
 
-      // Кардиограмма слева и справа
+      // Кардиограмма рисуется с двух сторон
 
       drawLine(
         leftLine,
@@ -846,8 +726,8 @@
       );
 
 
-      // Сердце начинает прорисовываться
-      // до того, как линии дойдут до центра
+      // Сердце начинает появляться,
+      // пока линии ещё движутся к центру
 
       drawLine(
         heart,
@@ -910,7 +790,6 @@
       startAnimation();
 
     });
-
 
   </script>
 
