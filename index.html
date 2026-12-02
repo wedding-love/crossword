@@ -3,12 +3,30 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
 
-  <title>Heartbeat</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  >
+
+  <meta name="theme-color" content="#000000">
+
+  <title>Our Love Story</title>
 
   <style>
+    /* =========================
+       ОСНОВНЫЕ НАСТРОЙКИ
+    ========================= */
+
+    :root {
+      --background: #000000;
+      --line-color: #ffffff;
+
+      --line-width: 1.8px;
+
+      --fade-duration: 2.4s;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -19,40 +37,62 @@
     body {
       width: 100%;
       height: 100%;
+
       overflow: hidden;
+      overscroll-behavior: none;
     }
 
     body {
-      background: #000;
+      background: var(--background);
+
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* Чёрный экран с анимацией */
+    /* =========================
+       ЧЁРНЫЙ ЭКРАН
+    ========================= */
 
     .intro {
       position: fixed;
       inset: 0;
+
       z-index: 2;
 
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
 
-      background: #000;
+      background: var(--background);
 
       opacity: 1;
-      transition: opacity 2s ease-in-out;
+
+      transition:
+        opacity var(--fade-duration) ease-in-out;
+
+      will-change: opacity;
     }
 
-    .intro.hide {
+    .intro.fade-out {
       opacity: 0;
       pointer-events: none;
     }
 
-    /* SVG с кардиограммой */
+    /* =========================
+       КАРДИОГРАММА
+    ========================= */
 
     .heartbeat {
+      position: absolute;
+
+      top: 50%;
+      left: 50%;
+
       width: 100%;
       height: auto;
+
+      transform: translate(-50%, -50%);
+
       display: block;
 
       overflow: visible;
@@ -61,8 +101,8 @@
     .heartbeat path {
       fill: none;
 
-      stroke: #fff;
-      stroke-width: 1.8;
+      stroke: var(--line-color);
+      stroke-width: var(--line-width);
 
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -70,46 +110,78 @@
       vector-effect: non-scaling-stroke;
     }
 
-    /* Линия слева */
+    /* =========================
+       ТЕКСТ
+    ========================= */
 
-    #leftLine {
-      opacity: 1;
+    .text-container {
+      position: absolute;
+
+      top: calc(50% + 155px);
+      left: 0;
+
+      width: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 0 24px;
+
+      text-align: center;
+
+      pointer-events: none;
     }
 
-    /* Линия справа */
+    .story-text {
+      max-width: 90%;
 
-    #rightLine {
-      opacity: 1;
+      color: #ffffff;
+
+      font-size: clamp(12px, 2.2vw, 16px);
+
+      font-weight: 400;
+
+      letter-spacing: 2px;
+      line-height: 1.6;
+
+      text-transform: uppercase;
+
+      opacity: 0;
+
+      transform: translateY(8px);
+
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
     }
 
-    /* Сердце */
-
-    #heart {
+    .story-text.visible {
       opacity: 1;
+      transform: translateY(0);
     }
 
-    /* Начальная надпись */
+    /* =========================
+       СТАРТОВЫЙ ЭКРАН
+    ========================= */
 
     .start-screen {
       position: fixed;
       inset: 0;
+
       z-index: 5;
 
       display: flex;
       align-items: center;
       justify-content: center;
 
-      background: #000;
+      background: #000000;
 
-      color: #fff;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      color: #ffffff;
 
       cursor: pointer;
 
-      transition: opacity 0.8s ease;
+      transition: opacity 1s ease;
     }
 
     .start-screen.hide {
@@ -117,45 +189,129 @@
       pointer-events: none;
     }
 
-    /* Белый экран */
+    .start-content {
+      display: flex;
+      flex-direction: column;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 20px;
+
+      padding: 30px;
+
+      text-align: center;
+    }
+
+    .start-title {
+      font-size: clamp(13px, 2.5vw, 17px);
+
+      font-weight: 400;
+
+      letter-spacing: 3px;
+      line-height: 1.7;
+
+      text-transform: uppercase;
+    }
+
+    .start-subtitle {
+      font-size: 10px;
+
+      font-weight: 400;
+
+      letter-spacing: 2px;
+
+      opacity: 0.55;
+
+      text-transform: uppercase;
+    }
+
+    /* =========================
+       БЕЛЫЙ ЭКРАН
+    ========================= */
 
     .white-screen {
       position: fixed;
       inset: 0;
+
       z-index: 1;
 
-      background: #fff;
+      background: #ffffff;
 
       opacity: 0;
+
       pointer-events: none;
 
-      transition: opacity 2s ease-in-out;
+      transition:
+        opacity var(--fade-duration) ease-in-out;
     }
 
     .white-screen.visible {
       opacity: 1;
     }
 
-    /* Адаптация для телефона */
+    /* =========================
+       МОБИЛЬНЫЕ УСТРОЙСТВА
+    ========================= */
 
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
+
       .heartbeat {
-        width: 150%;
+        width: 135%;
         max-width: none;
       }
-    }
 
-    @media (max-width: 380px) {
-      .heartbeat {
-        width: 180%;
+      .text-container {
+        top: calc(50% + 125px);
+      }
+
+      .story-text {
+        font-size: 12px;
+        letter-spacing: 1.5px;
       }
     }
 
+    @media (max-width: 480px) {
+
+      .heartbeat {
+        width: 165%;
+      }
+
+      .text-container {
+        top: calc(50% + 110px);
+      }
+
+      .story-text {
+        max-width: 100%;
+
+        font-size: 11px;
+
+        letter-spacing: 1.2px;
+      }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+
+      .heartbeat {
+        width: 90%;
+      }
+
+      .text-container {
+        top: calc(50% + 100px);
+      }
+    }
+
+    /* =========================
+       МЕНЬШЕ АНИМАЦИИ
+    ========================= */
+
     @media (prefers-reduced-motion: reduce) {
+
       .intro,
       .white-screen,
+      .story-text,
       .start-screen {
-        transition-duration: 0.1s;
+        transition-duration: 0.2s;
       }
     }
   </style>
@@ -165,12 +321,18 @@
 
   <!-- Белый экран в конце -->
 
-  <div class="white-screen" id="whiteScreen"></div>
+  <div
+    class="white-screen"
+    id="whiteScreen"
+  ></div>
 
 
-  <!-- Начальный экран -->
+  <!-- Основная анимация -->
 
-  <div class="intro" id="intro">
+  <div
+    class="intro"
+    id="intro"
+  >
 
     <svg
       class="heartbeat"
@@ -180,86 +342,154 @@
       aria-hidden="true"
     >
 
-      <!-- Линия слева -->
+      <!--
+        ЛЕВАЯ КАРДИОГРАММА
+
+        Линия движется от левого края
+        к центру сердца.
+      -->
 
       <path
         id="leftLine"
         d="
-          M 0 150
+          M -20 150
+
           L 120 150
+
           L 145 150
           L 155 140
           L 165 160
-          L 180 135
+          L 180 130
           L 195 150
+
           L 210 150
           L 225 145
           L 240 160
           L 255 125
           L 275 175
           L 290 150
-          L 320 150
-          L 350 150
-          L 380 150
-          L 410 150
+
+          L 315 150
+
+          L 330 145
+          L 340 155
+          L 350 140
+          L 365 150
+
+          L 400 150
+
           L 430 150
         "
       />
 
-      <!-- Линия справа -->
+
+      <!--
+        ПРАВАЯ КАРДИОГРАММА
+
+        Линия движется от правого края
+        к центру сердца.
+      -->
 
       <path
         id="rightLine"
         d="
-          M 1000 150
+          M 1020 150
+
           L 880 150
+
           L 855 150
           L 845 140
           L 835 160
-          L 820 135
+          L 820 130
           L 805 150
+
           L 790 150
           L 775 145
           L 760 160
           L 745 125
           L 725 175
           L 710 150
-          L 680 150
-          L 650 150
-          L 620 150
-          L 590 150
+
+          L 685 150
+
+          L 670 145
+          L 660 155
+          L 650 140
+          L 635 150
+
+          L 600 150
+
           L 570 150
         "
       />
 
-      <!-- Сердце в центре -->
+
+      <!--
+        СЕРДЦЕ
+
+        Контур начинается в точке соединения
+        с левой линией и заканчивается
+        в точке соединения с правой.
+
+        Поэтому между линиями и сердцем
+        нет пустого промежутка.
+      -->
 
       <path
         id="heart"
         d="
-          M 500 150
+          M 430 150
 
-          C 480 130, 410 85, 410 45
+          C 410 135, 350 90, 350 55
 
-          C 410 5, 460 5, 500 45
+          C 350 15, 395 5, 430 25
 
-          C 540 5, 590 5, 590 45
+          C 460 40, 480 70, 500 85
 
-          C 590 85, 520 130, 500 150
+          C 520 70, 540 40, 570 25
 
-          Z
+          C 605 5, 650 15, 650 55
+
+          C 650 90, 590 135, 570 150
         "
       />
 
     </svg>
 
+
+    <!-- Текст, который меняется каждую секунду -->
+
+    <div class="text-container">
+
+      <div
+        class="story-text"
+        id="storyText"
+      ></div>
+
+    </div>
+
   </div>
 
 
-  <!-- Нажатие для запуска звука -->
+  <!-- Стартовый экран -->
 
-  <div class="start-screen" id="startScreen">
-    Нажмите, чтобы начать
+  <div
+    class="start-screen"
+    id="startScreen"
+  >
+
+    <div class="start-content">
+
+      <div class="start-title">
+        История нашей любви
+      </div>
+
+      <div class="start-subtitle">
+        Открыть приглашение
+      </div>
+
+    </div>
+
   </div>
 
 
@@ -278,201 +508,330 @@
        НАСТРОЙКИ
     ========================= */
 
-    const ECG_DURATION = 4500;
-    const HEART_DURATION = 3500;
+    const ECG_DURATION = 5000;
 
-    const HEART_DELAY = 3000;
+    const HEART_DURATION = 4000;
 
-    const PAUSE_BEFORE_FADE = 1000;
-    const FADE_DURATION = 2000;
+    const HEART_DELAY = 5000;
 
-    const START_DELAY = 300;
+    const PAUSE_BEFORE_FADE = 1500;
+
+    const FADE_DURATION = 2400;
 
     const SOUND_VOLUME = 0.6;
+
+    const TEXT_INTERVAL = 1000;
+
 
     /* =========================
        ЭЛЕМЕНТЫ
     ========================= */
 
     const intro = document.getElementById("intro");
+
     const whiteScreen = document.getElementById("whiteScreen");
 
     const startScreen = document.getElementById("startScreen");
 
+    const storyText = document.getElementById("storyText");
+
     const leftLine = document.getElementById("leftLine");
+
     const rightLine = document.getElementById("rightLine");
+
     const heart = document.getElementById("heart");
 
     const sound = document.getElementById("heartbeatSound");
+
+
+    /* =========================
+       ТЕКСТОВАЯ ИСТОРИЯ
+    ========================= */
+
+    const messages = [
+
+      "Поступил необычный сигнал…",
+
+      "Сердцебиение учащается…",
+
+      "Обнаружено учащённое сердцебиение",
+
+      "Причина — любовь",
+
+      "Диагноз: счастье",
+
+      "Рекомендация: пожениться",
+
+      "Назначена дата свадьбы"
+
+    ];
+
 
     /* =========================
        ПОДГОТОВКА ЛИНИЙ
     ========================= */
 
     function prepareLine(path) {
+
       const length = path.getTotalLength();
 
       path.style.strokeDasharray = length;
+
       path.style.strokeDashoffset = length;
 
       return length;
     }
 
     const leftLength = prepareLine(leftLine);
+
     const rightLength = prepareLine(rightLine);
+
     const heartLength = prepareLine(heart);
 
+
     /* =========================
-       ПРОРИСОВКА ЛИНИЙ
+       ПРОРИСОВКА ЛИНИИ
     ========================= */
 
     function drawLine(path, length, duration, delay = 0) {
+
       path.animate(
+
         [
-          { strokeDashoffset: length },
-          { strokeDashoffset: 0 }
+          {
+            strokeDashoffset: length
+          },
+
+          {
+            strokeDashoffset: 0
+          }
         ],
+
         {
-          duration,
-          delay,
+          duration: duration,
+
+          delay: delay,
+
           easing: "linear",
+
           fill: "forwards"
         }
       );
     }
 
+
     /* =========================
-       ЗАПУСК ЗВУКА
+       ПОЯВЛЕНИЕ ТЕКСТА
+    ========================= */
+
+    let textIndex = 0;
+
+    let textInterval = null;
+
+    function showText() {
+
+      storyText.classList.remove("visible");
+
+      setTimeout(() => {
+
+        storyText.textContent = messages[textIndex];
+
+        storyText.classList.add("visible");
+
+        textIndex++;
+
+        if (textIndex >= messages.length) {
+          textIndex = 0;
+        }
+
+      }, 400);
+    }
+
+
+    function startTextAnimation() {
+
+      showText();
+
+      textInterval = setInterval(
+        showText,
+        TEXT_INTERVAL
+      );
+    }
+
+
+    function stopTextAnimation() {
+
+      if (textInterval !== null) {
+
+        clearInterval(textInterval);
+
+        textInterval = null;
+      }
+
+      storyText.classList.remove("visible");
+    }
+
+
+    /* =========================
+       ЗВУК
     ========================= */
 
     async function startSound() {
+
       sound.volume = SOUND_VOLUME;
 
       try {
+
         await sound.play();
+
       } catch (error) {
-        console.log("Не удалось запустить звук:", error);
+
+        console.log(
+          "Не удалось запустить звук:",
+          error
+        );
       }
     }
+
 
     /* =========================
        ПЛАВНОЕ ЗАТУХАНИЕ ЗВУКА
     ========================= */
 
     function fadeOutSound(duration) {
+
       const startVolume = sound.volume;
+
       const startTime = performance.now();
 
       function fadeFrame(now) {
+
         const progress = Math.min(
           (now - startTime) / duration,
           1
         );
 
+        // Плавное уменьшение громкости
+
         sound.volume = startVolume * (1 - progress);
 
         if (progress < 1) {
+
           requestAnimationFrame(fadeFrame);
+
         } else {
+
           sound.pause();
+
           sound.currentTime = 0;
+
+          sound.volume = SOUND_VOLUME;
         }
       }
 
       requestAnimationFrame(fadeFrame);
     }
 
+
     /* =========================
        ОСНОВНАЯ АНИМАЦИЯ
     ========================= */
 
+    let started = false;
+
     async function startAnimation() {
 
-      // Скрываем начальную надпись
+      if (started) return;
+
+      started = true;
+
+      // Убираем стартовый экран
 
       startScreen.classList.add("hide");
 
       // Запускаем сердцебиение
 
-      await startSound();
+      startSound();
 
-      // Небольшая задержка перед появлением линий
+      // Запускаем смену текста
 
-      setTimeout(() => {
-
-        // Кардиограмма слева и справа
-
-        drawLine(
-          leftLine,
-          leftLength,
-          ECG_DURATION
-        );
-
-        drawLine(
-          rightLine,
-          rightLength,
-          ECG_DURATION
-        );
-
-        // Сердце появляется в центре
-
-        drawLine(
-          heart,
-          heartLength,
-          HEART_DURATION,
-          HEART_DELAY
-        );
-
-      }, START_DELAY);
+      startTextAnimation();
 
 
-      // Момент начала перехода к белому экрану
+      // Линии начинают двигаться к центру
+
+      drawLine(
+        leftLine,
+        leftLength,
+        ECG_DURATION
+      );
+
+      drawLine(
+        rightLine,
+        rightLength,
+        ECG_DURATION
+      );
+
+
+      // Сердце начинает прорисовываться
+      // сразу после прихода линий к центру
+
+      drawLine(
+        heart,
+        heartLength,
+        HEART_DURATION,
+        HEART_DELAY
+      );
+
+
+      // Время начала перехода к белому экрану
 
       const fadeStart =
-        START_DELAY +
-        ECG_DURATION +
+        HEART_DELAY +
         HEART_DURATION +
         PAUSE_BEFORE_FADE;
 
 
+      // Начинаем плавное исчезновение
+
       setTimeout(() => {
 
-        // Начинаем затухание звука
+        // Останавливаем текст
+
+        stopTextAnimation();
+
+        // Звук затихает одновременно с экраном
 
         fadeOutSound(FADE_DURATION);
 
-        // Плавно растворяем чёрный экран
+        // Исчезает чёрный экран
 
-        intro.classList.add("hide");
+        intro.classList.add("fade-out");
 
-        // Одновременно появляется белый фон
+        // Появляется белый экран
 
         whiteScreen.classList.add("visible");
 
       }, fadeStart);
 
 
-      // Убираем начальный экран после завершения
+      // Убираем начальные элементы
 
       setTimeout(() => {
 
         intro.style.display = "none";
+
         startScreen.style.display = "none";
 
       }, fadeStart + FADE_DURATION);
     }
 
+
     /* =========================
-       ПЕРВЫЙ КЛИК
+       ЗАПУСК ПО НАЖАТИЮ
     ========================= */
 
-    let started = false;
-
     startScreen.addEventListener("click", () => {
-
-      if (started) return;
-
-      started = true;
 
       startAnimation();
 
@@ -482,3 +841,4 @@
 
 </body>
 </html>
+
