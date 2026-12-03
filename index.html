@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -865,7 +864,7 @@
         transition-duration: .01ms !important;
       }
     }
-  
+
     /* Финальная композиция: дата, подпись, затем горизонтальное УЗИ */
     .invitation-bottom {
       width: 100%;
@@ -877,11 +876,13 @@
       text-align: left;
       flex-wrap: nowrap;
     }
+
     .love-committee {
       flex: 0 0 auto;
       font-size: 15px;
       white-space: nowrap;
     }
+
     .signature-swoosh {
       flex: 1 1 90px;
       min-width: 45px;
@@ -889,6 +890,7 @@
       height: 48px;
       overflow: visible;
     }
+
     .swoosh-path {
       fill: none;
       stroke: #777;
@@ -899,7 +901,11 @@
       stroke-dashoffset: 260;
       transition: stroke-dashoffset 1.25s cubic-bezier(.22,.7,.2,1);
     }
-    .invitation-bottom.visible .swoosh-path { stroke-dashoffset: 0; }
+
+    .invitation-bottom.visible .swoosh-path {
+      stroke-dashoffset: 0;
+    }
+
     .signature-name {
       flex: 0 0 auto;
       position: static;
@@ -913,10 +919,12 @@
       transform: translateY(8px) rotate(-3deg);
       transition: opacity .9s ease, transform .9s var(--ease);
     }
+
     .signature-name.visible {
       opacity: 1;
       transform: translateY(0) rotate(-3deg);
     }
+
     .ultrasound-note {
       width: min(100%, 520px);
       margin: 28px auto 0;
@@ -924,6 +932,7 @@
       justify-content: center;
       align-items: center;
     }
+
     .ultrasound-photo {
       width: min(56%, 290px);
       height: auto;
@@ -936,10 +945,12 @@
       transform: translateY(16px) rotate(-2deg) scale(.96);
       transition: opacity .9s ease, transform 1.1s var(--ease);
     }
+
     .ultrasound-note.visible .ultrasound-photo {
       opacity: 1;
       transform: translateY(0) rotate(-2deg) scale(1);
     }
+
     .ultrasound-message {
       flex: 1 1 0;
       min-width: 0;
@@ -949,19 +960,49 @@
       opacity: 0;
       transition: opacity .9s ease .18s, transform 1s var(--ease) .18s;
     }
+
     .ultrasound-note.visible .ultrasound-message {
       opacity: 1;
       transform: translateY(0) rotate(-4deg);
     }
-    .ultrasound-message span { white-space: normal; }
+
+    .ultrasound-message span {
+      white-space: normal;
+    }
+
     @media (max-width: 480px) {
-      .invitation-bottom { gap: 7px; margin-top: 25px; }
-      .love-committee { font-size: 12px; }
-      .signature-swoosh { min-width: 25px; max-width: 62px; height: 34px; }
-      .signature-name { font-size: clamp(24px, 6vw, 30px); }
-      .ultrasound-note { gap: 12px; margin-top: 24px; }
-      .ultrasound-photo { width: 54%; flex-basis: 54%; }
-      .ultrasound-message { font-size: clamp(21px, 5.8vw, 27px); }
+      .invitation-bottom {
+        gap: 7px;
+        margin-top: 25px;
+      }
+
+      .love-committee {
+        font-size: 12px;
+      }
+
+      .signature-swoosh {
+        min-width: 25px;
+        max-width: 62px;
+        height: 34px;
+      }
+
+      .signature-name {
+        font-size: clamp(24px, 6vw, 30px);
+      }
+
+      .ultrasound-note {
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .ultrasound-photo {
+        width: 54%;
+        flex-basis: 54%;
+      }
+
+      .ultrasound-message {
+        font-size: clamp(21px, 5.8vw, 27px);
+      }
     }
 
     /* Комитет любви: подпись по той же логике, что и «Лечащий врач» */
@@ -978,8 +1019,17 @@
       transform: translateY(10px);
       transition: opacity 1s ease, transform 1.2s cubic-bezier(.22,.7,.2,1);
     }
-    .invitation-bottom.visible { opacity: 1; transform: translateY(0); }
-    .love-committee { font-size: 15px; line-height: 1.4; }
+
+    .invitation-bottom.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .love-committee {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
     .signature-line {
       position: relative;
       height: 40px;
@@ -989,7 +1039,11 @@
       transform-origin: left center;
       transition: transform 1.3s cubic-bezier(.22,.7,.2,1);
     }
-    .signature-line.line-drawn { transform: scaleX(1); }
+
+    .signature-line.line-drawn {
+      transform: scaleX(1);
+    }
+
     .signature-name {
       position: absolute;
       left: 8px;
@@ -1003,7 +1057,11 @@
       transform: translateY(7px) rotate(-2deg);
       transition: opacity 1s ease, transform 1.15s cubic-bezier(.22,.7,.2,1);
     }
-    .signature-name.visible { opacity: 1; transform: translateY(0) rotate(-2deg); }
+
+    .signature-name.visible {
+      opacity: 1;
+      transform: translateY(0) rotate(-2deg);
+    }
 
     .ultrasound-note {
       width: min(100%, 620px);
@@ -1016,7 +1074,12 @@
       transform: translateY(14px);
       transition: opacity 1.35s ease, transform 1.5s cubic-bezier(.22,.7,.2,1);
     }
-    .ultrasound-note.visible { opacity: 1; transform: translateY(0); }
+
+    .ultrasound-note.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .ultrasound-photo {
       display: block;
       width: min(54%, 340px);
@@ -1033,7 +1096,12 @@
       transform: translateY(12px) rotate(-1deg) scale(.98);
       transition: opacity 1.4s ease .12s, transform 1.55s cubic-bezier(.22,.7,.2,1) .12s;
     }
-    .ultrasound-note.visible .ultrasound-photo { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
+
+    .ultrasound-note.visible .ultrasound-photo {
+      opacity: 1;
+      transform: translateY(0) rotate(-1deg) scale(1);
+    }
+
     .ultrasound-connector {
       width: clamp(35px, 8vw, 80px);
       height: 95px;
@@ -1042,7 +1110,9 @@
       align-self: center;
       margin-top: 12px;
     }
-    .ultrasound-connector-path, .ultrasound-connector-arrow {
+
+    .ultrasound-connector-path,
+    .ultrasound-connector-arrow {
       fill: none;
       stroke: var(--red);
       stroke-width: 1.35;
@@ -1052,8 +1122,12 @@
       stroke-dashoffset: 220;
       transition: stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .25s;
     }
+
     .ultrasound-note.visible .ultrasound-connector-path,
-    .ultrasound-note.visible .ultrasound-connector-arrow { stroke-dashoffset: 0; }
+    .ultrasound-note.visible .ultrasound-connector-arrow {
+      stroke-dashoffset: 0;
+    }
+
     .ultrasound-message {
       position: relative;
       flex: 1 1 0;
@@ -1067,23 +1141,75 @@
       opacity: 0;
       transition: opacity 1.3s ease .28s, transform 1.45s cubic-bezier(.22,.7,.2,1) .28s;
     }
-    .ultrasound-note.visible .ultrasound-message { opacity: 1; transform: translateY(0) rotate(-3deg); }
-    .ultrasound-words { display: flex; flex-direction: column; gap: 1px; }
-    .ultrasound-words span { display: block; white-space: normal; }
-    .ultrasound-words span:nth-child(2) { margin-left: 12px; }
-    .ultrasound-words span:nth-child(3) { margin-left: 3px; }
+
+    .ultrasound-note.visible .ultrasound-message {
+      opacity: 1;
+      transform: translateY(0) rotate(-3deg);
+    }
+
+    .ultrasound-words {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .ultrasound-words span {
+      display: block;
+      white-space: normal;
+    }
+
+    .ultrasound-words span:nth-child(2) {
+      margin-left: 12px;
+    }
+
+    .ultrasound-words span:nth-child(3) {
+      margin-left: 3px;
+    }
 
     @media (max-width: 480px) {
-      .invitation-bottom { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 9px; margin-top: 24px; }
-      .love-committee { font-size: 13px; }
-      .signature-line { height: 35px; }
-      .signature-name { font-size: clamp(24px, 6vw, 31px); left: 4px; }
-      .ultrasound-note { gap: 8px; margin-top: 26px; }
-      .ultrasound-photo { width: 49%; flex-basis: 49%; aspect-ratio: 1.7 / 1; padding: 4px; }
-      .ultrasound-connector { width: 28px; flex-basis: 28px; height: 74px; }
-      .ultrasound-message { font-size: clamp(20px, 5vw, 26px); padding-top: 23px; }
+      .invitation-bottom {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        gap: 9px;
+        margin-top: 24px;
+      }
+
+      .love-committee {
+        font-size: 13px;
+      }
+
+      .signature-line {
+        height: 35px;
+      }
+
+      .signature-name {
+        font-size: clamp(24px, 6vw, 31px);
+        left: 4px;
+      }
+
+      .ultrasound-note {
+        gap: 8px;
+        margin-top: 26px;
+      }
+
+      .ultrasound-photo {
+        width: 49%;
+        flex-basis: 49%;
+        aspect-ratio: 1.7 / 1;
+        padding: 4px;
+      }
+
+      .ultrasound-connector {
+        width: 28px;
+        flex-basis: 28px;
+        height: 74px;
+      }
+
+      .ultrasound-message {
+        font-size: clamp(20px, 5vw, 26px);
+        padding-top: 23px;
+      }
     }
-</style>
+  </style>
 </head>
 
 <body>
@@ -1367,7 +1493,10 @@
     const invitation = document.getElementById("invitation");
     const inviteCopy = document.getElementById("inviteCopy");
     const weddingDate = document.getElementById("weddingDate");
-    const signatureName = document.getElementById("signatureName");\n    const signatureBlock = document.getElementById("signatureBlock");\n    const signatureLine = document.getElementById("signatureLine");\n    const stamp = document.getElementById("stamp");
+    const signatureName = document.getElementById("signatureName");
+    const signatureBlock = document.getElementById("signatureBlock");
+    const signatureLine = document.getElementById("signatureLine");
+    const stamp = document.getElementById("stamp");
     const ultrasoundNote = document.getElementById("ultrasoundNote");
 
     /* =========================
@@ -1726,11 +1855,6 @@
 
 </body>
 </html>
-
-
-
-
-
 
 
 
