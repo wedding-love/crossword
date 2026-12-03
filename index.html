@@ -5,11 +5,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#F8F7F4">
 
-  <title>Our Love Story</title>
+  <title>История нашей любви</title>
 
   <style>
+    /* =========================
+       ШРИФТЫ
+    ========================= */
+
     @font-face {
       font-family: "Literature Decor";
       src: url("./Literature-Decor.ttf") format("truetype");
@@ -18,9 +22,26 @@
       font-display: swap;
     }
 
+    @font-face {
+      font-family: "Denistina";
+      src: url("./denistina_en.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* =========================
+       ОСНОВНЫЕ НАСТРОЙКИ
+    ========================= */
+
     :root {
-      --background: #000000;
-      --line-color: #ffffff;
+      --background: #F8F7F4;
+      --paper: #FFFFFF;
+      --ink: #292725;
+      --muted: #85817D;
+      --line: #D9D5D0;
+      --accent: #514C48;
+
       --line-width: 1.8px;
       --fade-duration: 2.4s;
     }
@@ -34,31 +55,441 @@
     html,
     body {
       width: 100%;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
+      overflow-x: hidden;
       overscroll-behavior: none;
     }
 
     body {
       background: var(--background);
+      color: var(--ink);
       font-family: "Literature Decor", serif;
     }
 
-    /* Чёрный экран */
+    /* =========================
+       ГЛАВНЫЙ ЭКРАН
+    ========================= */
 
-    .intro {
+    .main-screen {
       position: fixed;
       inset: 0;
-      z-index: 2;
+      z-index: 1;
 
       display: flex;
       align-items: center;
       justify-content: center;
 
+      overflow-y: auto;
+      padding: 24px;
+
       background: var(--background);
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition:
+        opacity 2.4s ease,
+        visibility 2.4s ease;
+    }
+
+    .main-screen.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .invitation {
+      width: 100%;
+      max-width: 480px;
+
+      min-height: 620px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 44px 30px;
+
+      background: var(--paper);
+      border: 1px solid #E8E5E0;
+
+      text-align: center;
+      position: relative;
+    }
+
+    /* Тонкая рамка */
+
+    .invitation::before {
+      content: "";
+
+      position: absolute;
+      inset: 10px;
+
+      border: 1px solid #EAE7E2;
+
+      pointer-events: none;
+    }
+
+    /* Верхняя медицинская отметка */
+
+    .medical-number {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-weight: normal;
+      letter-spacing: 3px;
+
+      color: var(--muted);
+
+      margin-bottom: 12px;
+    }
+
+    .medical-caption {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-weight: normal;
+      letter-spacing: 2px;
+
+      color: var(--muted);
+    }
+
+    .thin-divider {
+      width: 100%;
+      max-width: 250px;
+      height: 1px;
+
+      background: var(--line);
+
+      margin: 22px 0;
+    }
+
+    /* =========================
+       ЗАГОЛОВОК
+    ========================= */
+
+    .main-title {
+      font-family: "Literature Decor", serif;
+      font-weight: normal;
+
+      font-size: clamp(32px, 7vw, 46px);
+      line-height: 1.25;
+
+      color: var(--ink);
+
+      max-width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .main-subtitle {
+      font-family: "Literature Decor", serif;
+      font-size: 17px;
+      font-weight: normal;
+      line-height: 1.5;
+
+      color: var(--accent);
+    }
+
+    /* =========================
+       КАРДИОГРАММА
+    ========================= */
+
+    .medical-ecg {
+      width: 100%;
+      max-width: 260px;
+
+      margin: 25px 0 22px;
+
+      overflow: visible;
+    }
+
+    .medical-ecg path {
+      fill: none;
+
+      stroke: var(--accent);
+      stroke-width: 1.4px;
+
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================
+       ДИАГНОЗ
+    ========================= */
+
+    .diagnosis {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      gap: 12px;
+
+      width: 100%;
+      max-width: 310px;
+    }
+
+    .diagnosis-label {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-weight: normal;
+      letter-spacing: 2.5px;
+
+      color: var(--muted);
+    }
+
+    .diagnosis-title {
+      font-family: "Literature Decor", serif;
+      font-size: 26px;
+      font-weight: normal;
+      line-height: 1.35;
+
+      color: var(--ink);
+    }
+
+    .diagnosis-description {
+      font-family: "Literature Decor", serif;
+      font-size: 16px;
+      font-weight: normal;
+      line-height: 1.6;
+
+      color: var(--accent);
+    }
+
+    /* =========================
+       ПОДПИСЬ ВРАЧА
+    ========================= */
+
+    .doctor-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      margin-top: 30px;
+      gap: 7px;
+    }
+
+    .doctor-label {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-weight: normal;
+      letter-spacing: 2px;
+
+      color: var(--muted);
+    }
+
+    .doctor-signature {
+      font-family: "Denistina", cursive;
+      font-size: 39px;
+      font-weight: normal;
+      line-height: 1.2;
+
+      color: var(--accent);
+    }
+
+    .doctor-note {
+      font-family: "Denistina", cursive;
+      font-size: 23px;
+      font-weight: normal;
+
+      color: var(--muted);
+    }
+
+    /* =========================
+       ДАТА СВАДЬБЫ
+    ========================= */
+
+    .wedding-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .wedding-title {
+      font-family: "Literature Decor", serif;
+      font-size: 23px;
+      font-weight: normal;
+
+      color: var(--ink);
+    }
+
+    .wedding-date {
+      font-family: "Literature Decor", serif;
+      font-size: 17px;
+      font-weight: normal;
+
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    /* =========================
+       КНОПКА
+    ========================= */
+
+    .open-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 46px;
+      padding: 12px 28px;
+
+      border: 1px solid var(--accent);
+      border-radius: 0;
+
+      background: transparent;
+      color: var(--accent);
+
+      font-family: "Literature Decor", serif;
+      font-size: 16px;
+      font-weight: normal;
+
+      cursor: pointer;
+
+      transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
+      margin-top: 24px;
+    }
+
+    .open-button:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .open-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* =========================
+       СЛЕДУЮЩИЙ ЭКРАН
+    ========================= */
+
+    .details-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 30px;
+
+      background: var(--background);
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+    }
+
+    .details-screen.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .details-content {
+      max-width: 480px;
+      width: 100%;
+
+      text-align: center;
+    }
+
+    .details-title {
+      font-family: "Literature Decor", serif;
+      font-size: clamp(30px, 7vw, 42px);
+      font-weight: normal;
+      line-height: 1.3;
+
+      margin-bottom: 24px;
+    }
+
+    .details-text {
+      font-family: "Literature Decor", serif;
+      font-size: 18px;
+      line-height: 1.7;
+
+      color: var(--accent);
+    }
+
+    /* =========================
+       СТАРТОВЫЙ ЭКРАН
+    ========================= */
+
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #000000;
+      color: #FFFFFF;
+
+      cursor: pointer;
+
+      transition: opacity 1s ease;
+    }
+
+    .start-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .start-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      gap: 20px;
+      padding: 30px;
+
+      text-align: center;
+    }
+
+    .start-title {
+      font-family: "Literature Decor", serif;
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: normal;
+      letter-spacing: 1px;
+      line-height: 1.6;
+    }
+
+    .start-subtitle {
+      font-family: "Literature Decor", serif;
+      font-size: 14px;
+      font-weight: normal;
+      letter-spacing: 1px;
+
+      opacity: 0.65;
+    }
+
+    /* =========================
+       АНИМАЦИЯ КАРДИОГРАММЫ
+    ========================= */
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #000000;
       opacity: 1;
 
       transition: opacity var(--fade-duration) ease-in-out;
+
       will-change: opacity;
     }
 
@@ -66,8 +497,6 @@
       opacity: 0;
       pointer-events: none;
     }
-
-    /* Кардиограмма */
 
     .heartbeat {
       position: absolute;
@@ -78,25 +507,28 @@
       height: auto;
 
       transform: translate(-50%, -50%);
+
       display: block;
       overflow: visible;
     }
 
     .heartbeat path {
       fill: none;
-      stroke: var(--line-color);
+
+      stroke: #FFFFFF;
       stroke-width: var(--line-width);
+
       stroke-linecap: round;
       stroke-linejoin: round;
+
       vector-effect: non-scaling-stroke;
     }
-
-    /* Текст */
 
     .text-container {
       position: absolute;
       top: calc(50% + 155px);
       left: 0;
+
       width: 100%;
 
       display: flex;
@@ -104,6 +536,7 @@
       justify-content: center;
 
       padding: 0 24px;
+
       text-align: center;
       pointer-events: none;
     }
@@ -111,7 +544,8 @@
     .story-text {
       max-width: 90%;
 
-      color: #ffffff;
+      color: #FFFFFF;
+
       font-family: "Literature Decor", serif;
       font-size: clamp(18px, 3vw, 24px);
 
@@ -132,64 +566,16 @@
       transform: translateY(0);
     }
 
-    /* Стартовый экран */
-
-    .start-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      background: #000000;
-      color: #ffffff;
-
-      cursor: pointer;
-      transition: opacity 1s ease;
-    }
-
-    .start-screen.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .start-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-
-      gap: 20px;
-      padding: 30px;
-      text-align: center;
-    }
-
-    .start-title {
-      font-family: "Literature Decor", serif;
-      font-size: clamp(18px, 3vw, 26px);
-      font-weight: normal;
-      letter-spacing: 1px;
-      line-height: 1.6;
-    }
-
-    .start-subtitle {
-      font-family: "Literature Decor", serif;
-      font-size: 13px;
-      font-weight: normal;
-      letter-spacing: 1px;
-      opacity: 0.65;
-    }
-
-    /* Белый экран */
+    /* =========================
+       БЕЛЫЙ ЭКРАН
+    ========================= */
 
     .white-screen {
       position: fixed;
       inset: 0;
-      z-index: 1;
+      z-index: 2;
 
-      background: #ffffff;
+      background: #FFFFFF;
       opacity: 0;
       pointer-events: none;
 
@@ -200,7 +586,9 @@
       opacity: 1;
     }
 
-    /* Планшеты */
+    /* =========================
+       ПЛАНШЕТЫ
+    ========================= */
 
     @media (max-width: 768px) {
       .heartbeat {
@@ -214,11 +602,68 @@
       .story-text {
         font-size: 20px;
       }
+
+      .invitation {
+        max-width: 430px;
+      }
     }
 
-    /* Телефоны */
+    /* =========================
+       ТЕЛЕФОНЫ
+    ========================= */
 
     @media (max-width: 480px) {
+      .main-screen {
+        padding: 14px;
+      }
+
+      .invitation {
+        min-height: 0;
+        padding: 35px 22px;
+      }
+
+      .main-title {
+        font-size: 34px;
+      }
+
+      .main-subtitle {
+        font-size: 15px;
+      }
+
+      .medical-ecg {
+        max-width: 230px;
+        margin: 20px 0;
+      }
+
+      .diagnosis-title {
+        font-size: 23px;
+      }
+
+      .diagnosis-description {
+        font-size: 15px;
+      }
+
+      .doctor-signature {
+        font-size: 35px;
+      }
+
+      .doctor-note {
+        font-size: 21px;
+      }
+
+      .wedding-title {
+        font-size: 21px;
+      }
+
+      .wedding-date {
+        font-size: 16px;
+      }
+
+      .open-button {
+        font-size: 15px;
+        padding: 11px 22px;
+      }
+
       .heartbeat {
         width: 165%;
       }
@@ -243,7 +688,19 @@
       }
     }
 
-    /* Горизонтальный экран */
+    /* =========================
+       НЕВЫСОКИЕ ЭКРАНЫ
+    ========================= */
+
+    @media (max-height: 700px) {
+      .main-screen {
+        align-items: flex-start;
+      }
+
+      .invitation {
+        margin: auto;
+      }
+    }
 
     @media (max-height: 500px) and (orientation: landscape) {
       .heartbeat {
@@ -253,13 +710,26 @@
       .text-container {
         top: calc(50% + 100px);
       }
+
+      .main-screen {
+        align-items: flex-start;
+      }
+
+      .invitation {
+        max-width: 600px;
+        min-height: 0;
+        margin: auto;
+        padding: 30px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .intro,
       .white-screen,
       .story-text,
-      .start-screen {
+      .start-screen,
+      .main-screen,
+      .details-screen {
         transition-duration: 0.2s;
       }
     }
@@ -268,12 +738,171 @@
 
 <body>
 
-  <!-- Белый экран -->
+  <!-- =========================
+       ГЛАВНЫЙ ЭКРАН
+  ========================= -->
+
+  <main class="main-screen" id="mainScreen">
+
+    <section class="invitation">
+
+      <div class="medical-number">
+        МЕДИЦИНСКАЯ КАРТА № 01
+      </div>
+
+      <div class="medical-caption">
+        ИСТОРИЯ ОДНОГО СЕРДЦЕБИЕНИЯ
+      </div>
+
+      <div class="thin-divider"></div>
+
+
+      <!-- Заголовок -->
+
+      <h1 class="main-title">
+        История нашей любви
+      </h1>
+
+      <p class="main-subtitle">
+        Пациенты: два сердца
+      </p>
+
+
+      <!-- Медицинская кардиограмма -->
+
+      <svg
+        class="medical-ecg"
+        viewBox="0 0 260 54"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="
+            M0 27
+            H45
+            L53 20
+            L61 34
+            L70 10
+            L80 44
+            L90 27
+            H94
+            C98 27 99 10 110 10
+            C121 10 122 27 126 27
+            H130
+            L140 19
+            L148 35
+            L158 27
+            H260
+          "
+        />
+      </svg>
+
+
+      <!-- Диагноз -->
+
+      <div class="diagnosis">
+
+        <div class="diagnosis-label">
+          ЗАКЛЮЧЕНИЕ ВРАЧА
+        </div>
+
+        <h2 class="diagnosis-title">
+          Диагноз: взаимная любовь
+        </h2>
+
+        <p class="diagnosis-description">
+          Состояние стабильное.
+          Сердца бьются в унисон.
+        </p>
+
+      </div>
+
+
+      <!-- Подпись врача -->
+
+      <div class="doctor-section">
+
+        <div class="doctor-label">
+          ЛЕЧАЩИЕ ВРАЧИ
+        </div>
+
+        <div class="doctor-signature">
+          Алина и [имя]
+        </div>
+
+        <div class="doctor-note">
+          Назначено с любовью
+        </div>
+
+      </div>
+
+
+      <!-- Дата свадьбы -->
+
+      <div class="wedding-section">
+
+        <h2 class="wedding-title">
+          День нашей свадьбы
+        </h2>
+
+        <div class="wedding-date">
+          [дата] · [время]
+        </div>
+
+        <button
+          class="open-button"
+          id="openButton"
+          type="button"
+        >
+          Открыть приглашение
+        </button>
+
+      </div>
+
+      <div class="thin-divider"></div>
+
+      <div class="medical-caption">
+        РЕКОМЕНДАЦИЯ: БЫТЬ ВМЕСТЕ ВСЮ ЖИЗНЬ
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       СЛЕДУЮЩИЙ ЭКРАН
+  ========================= -->
+
+  <section class="details-screen" id="detailsScreen">
+
+    <div class="details-content">
+
+      <h2 class="details-title">
+        Продолжение истории
+      </h2>
+
+      <p class="details-text">
+        Здесь можно разместить основную информацию
+        о свадьбе, расписание дня, место проведения
+        и форму подтверждения присутствия.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       БЕЛЫЙ ЭКРАН
+  ========================= -->
 
   <div class="white-screen" id="whiteScreen"></div>
 
 
-  <!-- Основная анимация -->
+  <!-- =========================
+       АНИМАЦИЯ КАРДИОГРАММЫ
+  ========================= -->
 
   <div class="intro" id="intro">
 
@@ -285,7 +914,7 @@
       aria-hidden="true"
     >
 
-      <!-- Левая кардиограмма -->
+      <!-- Левая линия -->
 
       <path
         id="leftLine"
@@ -319,7 +948,7 @@
       />
 
 
-      <!-- Правая кардиограмма -->
+      <!-- Правая линия -->
 
       <path
         id="rightLine"
@@ -353,7 +982,7 @@
       />
 
 
-      <!-- Симметричное сердце -->
+      <!-- Сердце -->
 
       <path
         id="heart"
@@ -379,7 +1008,7 @@
     </svg>
 
 
-    <!-- Текстовая история -->
+    <!-- Текст во время анимации -->
 
     <div class="text-container">
       <div class="story-text" id="storyText"></div>
@@ -388,7 +1017,9 @@
   </div>
 
 
-  <!-- Стартовый экран -->
+  <!-- =========================
+       СТАРТОВЫЙ ЭКРАН
+  ========================= -->
 
   <div class="start-screen" id="startScreen">
 
@@ -407,17 +1038,21 @@
   </div>
 
 
-  <!-- Звук сердцебиения -->
+  <!-- =========================
+       ЗВУК
+  ========================= -->
 
   <audio
     id="heartbeatSound"
-    src="stuk_serdca_-_zvuk_serdcebieniya.mp3"
+    src="./stuk_serdca_-_zvuk_serdcebieniya.mp3"
     preload="auto"
     loop
   ></audio>
 
 
-  <!-- JavaScript -->
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
 
   <script>
 
@@ -427,12 +1062,7 @@
 
     const ECG_DURATION = 5700;
 
-    // Сердце начинает рисоваться чуть раньше,
-    // когда кардиограмма почти дошла до центра.
-
     const HEART_DELAY = 3900;
-
-    // Сердце рисуется медленнее.
 
     const HEART_DURATION = 3000;
 
@@ -455,6 +1085,10 @@
 
     const startScreen = document.getElementById("startScreen");
 
+    const mainScreen = document.getElementById("mainScreen");
+
+    const detailsScreen = document.getElementById("detailsScreen");
+
     const storyText = document.getElementById("storyText");
 
     const leftLine = document.getElementById("leftLine");
@@ -464,6 +1098,8 @@
     const heart = document.getElementById("heart");
 
     const sound = document.getElementById("heartbeatSound");
+
+    const openButton = document.getElementById("openButton");
 
 
     /* =========================
@@ -666,7 +1302,7 @@
 
     let started = false;
 
-    async function startAnimation() {
+    function startAnimation() {
 
       if (started) return;
 
@@ -705,7 +1341,6 @@
 
       // Сердце начинает рисоваться,
       // когда линии почти дошли до центра.
-      // Прорисовка стала медленнее.
 
       drawLine(
         heart,
@@ -715,8 +1350,7 @@
       );
 
 
-      // Белый экран появляется
-      // после завершения кардиограммы и сердца.
+      // Начало перехода к белому экрану
 
       const fadeStart =
         Math.max(
@@ -747,6 +1381,17 @@
 
         whiteScreen.classList.add("visible");
 
+
+        // После белого экрана проявляется
+        // главный экран приглашения
+
+        setTimeout(() => {
+
+          mainScreen.classList.add("visible");
+
+        }, 700);
+
+
       }, fadeStart);
 
 
@@ -758,17 +1403,44 @@
 
         startScreen.style.display = "none";
 
-      }, fadeStart + FADE_DURATION);
+        whiteScreen.style.display = "none";
+
+      }, fadeStart + FADE_DURATION + 300);
     }
 
 
     /* =========================
-       ЗАПУСК ПО НАЖАТИЮ
+       ОТКРЫТИЕ ПРИГЛАШЕНИЯ
+    ========================= */
+
+    function openInvitation() {
+
+      mainScreen.classList.remove("visible");
+
+      setTimeout(() => {
+
+        mainScreen.style.display = "none";
+
+        detailsScreen.classList.add("visible");
+
+      }, 1200);
+    }
+
+
+    /* =========================
+       СОБЫТИЯ
     ========================= */
 
     startScreen.addEventListener("click", () => {
 
       startAnimation();
+
+    });
+
+
+    openButton.addEventListener("click", () => {
+
+      openInvitation();
 
     });
 
