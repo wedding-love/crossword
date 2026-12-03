@@ -8,8 +8,6 @@
   <title>История болезни: любовь</title>
 
   <style>
-    /* ШРИФТЫ */
-
     @font-face {
       font-family: "Literature Decor";
       src: url("./Literature-Decor.ttf") format("truetype");
@@ -247,7 +245,7 @@
     }
 
     /* =========================
-       АНИМАЦИЯ ЭЛЕМЕНТОВ
+       ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ
     ========================= */
 
     .reveal {
@@ -288,7 +286,7 @@
       line-height: 1.35;
     }
 
-    /* Эффект появления даты по буквам */
+    /* Анимация даты */
 
     .date-character {
       display: inline-block;
@@ -306,7 +304,7 @@
     }
 
     /* =========================
-       СТРОКИ ИМЁН
+       СТРОКИ ВРАЧА И ПАЦИЕНТА
     ========================= */
 
     .patient-info {
@@ -320,6 +318,7 @@
 
     .info-row {
       width: 100%;
+
       display: flex;
       align-items: baseline;
       gap: 8px;
@@ -331,13 +330,36 @@
       white-space: nowrap;
     }
 
+    /* Контейнер линии */
+
     .info-line {
       position: relative;
       flex: 1;
       min-width: 0;
       height: 29px;
-      border-bottom: 1px solid var(--gray);
     }
+
+    /* Линия прорисовывается слева направо */
+
+    .info-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+
+      width: 0;
+      height: 1px;
+
+      background: var(--gray);
+
+      transition: width 1.1s var(--ease);
+    }
+
+    .info-line.line-drawn::after {
+      width: 100%;
+    }
+
+    /* Рукописное имя */
 
     .handwriting {
       position: absolute;
@@ -351,7 +373,8 @@
       color: var(--black);
 
       opacity: 0;
-      transition: opacity .25s ease;
+
+      transition: opacity .3s ease;
     }
 
     .handwriting.visible {
@@ -363,11 +386,14 @@
     .handwriting.typing::after {
       content: "";
       display: inline-block;
+
       width: 1px;
       height: .8em;
       margin-left: 2px;
+
       background: currentColor;
       vertical-align: middle;
+
       animation: cursorBlink .7s steps(2) infinite;
     }
 
@@ -432,6 +458,8 @@
       transform: translateY(0) rotate(4deg) scale(1);
     }
 
+    /* Эффект прижатия фотографии */
+
     .photo-card.pressed {
       transform: translateY(2px) rotate(-4.5deg) scale(.99);
       box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
@@ -445,8 +473,10 @@
       display: block;
       width: 100%;
       height: 100%;
+
       object-fit: cover;
       object-position: center;
+
       background: #f5f5f5;
     }
 
@@ -484,6 +514,7 @@
       position: absolute;
       left: 50%;
       bottom: -9px;
+
       transform: translateX(-50%);
 
       font-family: "Denistina", cursive;
@@ -617,7 +648,7 @@
         Выписка от <span id="dateText">21.03.2027</span>
       </p>
 
-      <!-- СНАЧАЛА ВРАЧ, ЗАТЕМ ПАЦИЕНТ -->
+      <!-- ЛЕЧАЩИЙ ВРАЧ -->
 
       <div class="patient-info">
 
@@ -626,17 +657,19 @@
             Лечащий врач:
           </span>
 
-          <div class="info-line">
+          <div class="info-line" id="doctorLine">
             <span class="handwriting" id="doctorName"></span>
           </div>
         </div>
+
+        <!-- ПАЦИЕНТ -->
 
         <div class="info-row">
           <span class="info-label reveal" id="patientLabel">
             Пациент:
           </span>
 
-          <div class="info-line">
+          <div class="info-line" id="patientLine">
             <span class="handwriting" id="patientName"></span>
           </div>
         </div>
@@ -649,14 +682,14 @@
 
         <div class="photo-card" id="doctorPhoto">
           <img
-            src="./врач.png"
+            src="./Изображение 67.jpeg"
             alt="Бейдж лечащего врача Сергея"
           >
         </div>
 
         <div class="photo-card" id="patientPhoto">
           <img
-            src="./пациент.png"
+            src="./Изображение 66.jpeg"
             alt="Бейдж пациента Ольги"
           >
         </div>
@@ -689,7 +722,7 @@
     </section>
   </main>
 
-  <!-- БЕЛЫЙ ЭКРАН -->
+  <!-- БЕЛЫЙ ПЕРЕХОД -->
 
   <div class="white-screen" id="whiteScreen"></div>
 
@@ -837,6 +870,9 @@
 
     const doctorLabel = document.getElementById("doctorLabel");
     const patientLabel = document.getElementById("patientLabel");
+
+    const doctorLine = document.getElementById("doctorLine");
+    const patientLine = document.getElementById("patientLine");
 
     const doctorName = document.getElementById("doctorName");
     const patientName = document.getElementById("patientName");
@@ -1010,6 +1046,20 @@
     }
 
     /* =========================
+       АНИМАЦИЯ ПОДЧЁРКИВАНИЯ
+    ========================= */
+
+    function drawUnderline(line) {
+      return new Promise(resolve => {
+        line.classList.add("line-drawn");
+
+        // Линия полностью прорисовывается за 1.1 секунды
+
+        setTimeout(resolve, 1100);
+      });
+    }
+
+    /* =========================
        ПОЯВЛЕНИЕ ФОТОГРАФИЙ
     ========================= */
 
@@ -1056,37 +1106,47 @@
       doctorLabel.classList.add("show");
       await wait(650);
 
-      // 4. Имя врача печатается
+      // 4. Сначала появляется линия врача
+
+      await drawUnderline(doctorLine);
+      await wait(200);
+
+      // 5. Затем печатается имя врача
 
       await typeName(doctorName, "Сергей", 220);
       await wait(450);
 
-      // 5. Подпись пациента
+      // 6. Подпись пациента
 
       patientLabel.classList.add("show");
       await wait(650);
 
-      // 6. Имя пациента печатается
+      // 7. Сначала появляется линия пациента
+
+      await drawUnderline(patientLine);
+      await wait(200);
+
+      // 8. Затем печатается имя пациента
 
       await typeName(patientName, "Ольга", 220);
       await wait(700);
 
-      // 7. Прикрепляется бейдж врача
+      // 9. Прикрепляется фотография врача
 
       await attachPhoto(doctorPhoto);
       await wait(500);
 
-      // 8. Прикрепляется бейдж пациента
+      // 10. Прикрепляется фотография пациента
 
       await attachPhoto(patientPhoto);
       await wait(900);
 
-      // 9. Появляется диагноз
+      // 11. Появляется диагноз
 
       diagnosis.classList.add("show");
       await wait(1500);
 
-      // 10. Финальный штамп
+      // 12. Финальный штамп
 
       stamp.classList.add("visible");
     }
@@ -1156,6 +1216,7 @@
 
 </body>
 </html>
+
 
 
 
