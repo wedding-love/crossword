@@ -247,12 +247,12 @@
     }
 
     /* =========================
-       ПОСЛЕДОВАТЕЛЬНОЕ ПОЯВЛЕНИЕ
+       АНИМАЦИЯ ЭЛЕМЕНТОВ
     ========================= */
 
     .reveal {
       opacity: 0;
-      transform: translateY(15px);
+      transform: translateY(16px);
 
       transition:
         opacity 1.2s ease,
@@ -264,7 +264,9 @@
       transform: translateY(0);
     }
 
-    /* Заголовок */
+    /* =========================
+       ЗАГОЛОВКИ
+    ========================= */
 
     .card-title {
       max-width: 100%;
@@ -277,8 +279,6 @@
       text-transform: uppercase;
     }
 
-    /* Подзаголовок */
-
     .card-subtitle {
       margin-top: 22px;
       max-width: 340px;
@@ -288,8 +288,25 @@
       line-height: 1.35;
     }
 
+    /* Эффект появления даты по буквам */
+
+    .date-character {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(7px);
+
+      animation: dateAppear .5s ease forwards;
+    }
+
+    @keyframes dateAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* =========================
-       ИМЕНА
+       СТРОКИ ИМЁН
     ========================= */
 
     .patient-info {
@@ -397,13 +414,9 @@
         box-shadow 1.2s ease;
     }
 
-    /* Бейдж врача */
-
     .photo-card:first-child {
       transform: translateY(-45px) rotate(-5deg) scale(1.04);
     }
-
-    /* Бейдж пациента */
 
     .photo-card:last-child {
       transform: translateY(-45px) rotate(4deg) scale(1.04);
@@ -418,8 +431,6 @@
     .photo-card:last-child.attached {
       transform: translateY(0) rotate(4deg) scale(1);
     }
-
-    /* Лёгкое прижатие к листу */
 
     .photo-card.pressed {
       transform: translateY(2px) rotate(-4.5deg) scale(.99);
@@ -482,7 +493,7 @@
     }
 
     /* =========================
-       ПЕЧАТЬ
+       ШТАМП
     ========================= */
 
     .stamp {
@@ -603,7 +614,7 @@
       </h1>
 
       <p class="card-subtitle reveal" id="cardSubtitle">
-        Пригласительный эпикриз
+        Выписка от <span id="dateText">21.03.2027</span>
       </p>
 
       <!-- СНАЧАЛА ВРАЧ, ЗАТЕМ ПАЦИЕНТ -->
@@ -611,14 +622,20 @@
       <div class="patient-info">
 
         <div class="info-row">
-          <span class="info-label">Лечащий врач:</span>
+          <span class="info-label reveal" id="doctorLabel">
+            Лечащий врач:
+          </span>
+
           <div class="info-line">
             <span class="handwriting" id="doctorName"></span>
           </div>
         </div>
 
         <div class="info-row">
-          <span class="info-label">Пациент:</span>
+          <span class="info-label reveal" id="patientLabel">
+            Пациент:
+          </span>
+
           <div class="info-line">
             <span class="handwriting" id="patientName"></span>
           </div>
@@ -818,6 +835,9 @@
     const cardTitle = document.getElementById("cardTitle");
     const cardSubtitle = document.getElementById("cardSubtitle");
 
+    const doctorLabel = document.getElementById("doctorLabel");
+    const patientLabel = document.getElementById("patientLabel");
+
     const doctorName = document.getElementById("doctorName");
     const patientName = document.getElementById("patientName");
 
@@ -969,17 +989,34 @@
     }
 
     /* =========================
+       АНИМАЦИЯ ДАТЫ
+    ========================= */
+
+    function animateDate() {
+      const dateElement = document.getElementById("dateText");
+      const date = dateElement.textContent;
+
+      dateElement.textContent = "";
+
+      [...date].forEach((character, index) => {
+        const span = document.createElement("span");
+
+        span.className = "date-character";
+        span.textContent = character;
+        span.style.animationDelay = `${index * 70}ms`;
+
+        dateElement.appendChild(span);
+      });
+    }
+
+    /* =========================
        ПОЯВЛЕНИЕ ФОТОГРАФИЙ
     ========================= */
 
     function attachPhoto(photo) {
       return new Promise(resolve => {
 
-        // Фотография плавно опускается на лист
-
         photo.classList.add("attached");
-
-        // Лёгкое прижатие к бумаге
 
         setTimeout(() => {
           photo.classList.add("pressed");
@@ -1003,42 +1040,53 @@
 
     async function animateMainScreen() {
 
-      // 1. Появляется заголовок
+      // 1. Заголовок
 
       cardTitle.classList.add("show");
       await wait(1400);
 
-      // 2. Появляется подзаголовок
+      // 2. Дата выписки
 
       cardSubtitle.classList.add("show");
-      await wait(1400);
+      animateDate();
+      await wait(1800);
 
-      // 3. Печатается имя лечащего врача
+      // 3. Подпись лечащего врача
+
+      doctorLabel.classList.add("show");
+      await wait(650);
+
+      // 4. Имя врача печатается
 
       await typeName(doctorName, "Сергей", 220);
-      await wait(400);
+      await wait(450);
 
-      // 4. Печатается имя пациента
+      // 5. Подпись пациента
+
+      patientLabel.classList.add("show");
+      await wait(650);
+
+      // 6. Имя пациента печатается
 
       await typeName(patientName, "Ольга", 220);
-      await wait(600);
+      await wait(700);
 
-      // 5. Прикрепляется бейдж врача
+      // 7. Прикрепляется бейдж врача
 
       await attachPhoto(doctorPhoto);
       await wait(500);
 
-      // 6. Прикрепляется бейдж пациента
+      // 8. Прикрепляется бейдж пациента
 
       await attachPhoto(patientPhoto);
       await wait(900);
 
-      // 7. Появляется диагноз
+      // 9. Появляется диагноз
 
       diagnosis.classList.add("show");
       await wait(1500);
 
-      // 8. Ставится финальный штамп
+      // 10. Финальный штамп
 
       stamp.classList.add("visible");
     }
@@ -1083,20 +1131,14 @@
         intro.classList.add("fade-out");
         whiteScreen.classList.add("visible");
 
-        // Белый экран постепенно уступает место приглашению
-
         setTimeout(() => {
           mainScreen.classList.add("visible");
-
-          // Начинаем последовательное заполнение карты
 
           setTimeout(animateMainScreen, 300);
 
         }, 700);
 
       }, fadeStart);
-
-      // Убираем стартовые слои после перехода
 
       setTimeout(() => {
         intro.style.display = "none";
@@ -1114,6 +1156,7 @@
 
 </body>
 </html>
+
 
 
 
