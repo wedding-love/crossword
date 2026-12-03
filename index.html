@@ -262,7 +262,7 @@
       text-align: center;
       font-size: clamp(30px, 7vw, 42px);
       font-weight: normal;
-      line-height: 1.15;
+      line-height: .98;
       letter-spacing: .3px;
       text-transform: uppercase;
     }
@@ -283,15 +283,19 @@
 
     .title-line.show {
       opacity: 1;
+    }
+
+    #titleLine1.show,
+    #titleLine2.show {
       transform: translateY(0);
     }
 
     .card-subtitle {
-      margin-top: 22px;
+      margin-top: 12px;
       max-width: 340px;
       text-align: center;
       font-size: 17px;
-      line-height: 1.35;
+      line-height: 1.25;
     }
 
     .date-character {
@@ -698,6 +702,11 @@
       transform: translateY(0);
     }
 
+    .venue-address,
+    .venue-map-btn {
+      opacity: 0;
+    }
+
     /* ============================================================
        ТАЙМИНГ
     ============================================================ */
@@ -1064,6 +1073,9 @@
       justify-content: center;
       transition: color 0.25s ease, transform 0.25s ease;
       -webkit-tap-highlight-color: transparent;
+      appearance: none;
+      -webkit-appearance: none;
+      touch-action: manipulation;
     }
 
     .modal-close:hover {
@@ -1107,7 +1119,7 @@
     @media (max-width: 480px) {
       .medical-card { padding: 28px 20px 42px; }
       .card-title { font-size: 30px; }
-      .card-subtitle { margin-top: 18px; font-size: 15px; }
+      .card-subtitle { margin-top: 10px; font-size: 15px; }
       .patient-info { margin-top: 25px; gap: 18px; }
       .info-label { font-size: 14px; }
       .handwriting { font-size: 32px; }
@@ -1880,8 +1892,7 @@
       signatureName.classList.add("visible");
       await wait(1200);
 
-      // 6. МЕСТО ПРОВЕДЕНИЯ — строго последовательно:
-      //    заголовок → подсказка → фото → (пауза) → название → адрес → кнопка
+      // 6. МЕСТО ПРОВЕДЕНИЯ — каждый элемент появляется по очереди
       await observeAndAnimate(venue, async () => {
         const title = venue.querySelector(".venue-title");
         const hint = venue.querySelector(".venue-hint");
@@ -1890,6 +1901,10 @@
         const address = venue.querySelector(".venue-address");
         const btn = venue.querySelector(".venue-map-btn");
 
+        // На всякий случай скрываем адрес и кнопку до их очереди
+        address.classList.remove("visible");
+        btn.classList.remove("visible");
+
         title.classList.add("visible");
         await wait(700);
 
@@ -1897,13 +1912,11 @@
         await wait(700);
 
         photo.classList.add("visible");
-        // Ждём, пока фото полностью проявится (его transform длится 2s)
         await wait(2000);
 
         name.classList.add("visible");
-        await wait(1000);
+        await wait(1200);
 
-        // Адрес — только после фото и названия
         address.classList.add("visible");
         await wait(1000);
 
@@ -2074,7 +2087,6 @@
 
     const modal = document.getElementById("modal");
     const modalOverlay = document.getElementById("modalOverlay");
-    const modalClose = document.getElementById("modalClose");
     const wishesBtn = document.getElementById("wishesBtn");
 
     function openModal() {
@@ -2092,11 +2104,14 @@
     }
 
     wishesBtn.addEventListener("click", openModal);
-    modalClose.addEventListener("click", (e) => {
-      e.stopPropagation();
-      closeModal();
-    });
     modalOverlay.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target.closest("#modalClose")) {
+        e.preventDefault();
+        closeModal();
+      }
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && modal.classList.contains("visible")) {
