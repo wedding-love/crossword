@@ -267,6 +267,25 @@
       text-transform: uppercase;
     }
 
+    .title-line {
+      display: block;
+      opacity: 0;
+      transition: opacity 1.4s ease, transform 1.6s var(--ease);
+    }
+
+    #titleLine1 {
+      transform: translateY(-26px);
+    }
+
+    #titleLine2 {
+      transform: translateY(26px);
+    }
+
+    .title-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .card-subtitle {
       margin-top: 22px;
       max-width: 340px;
@@ -780,14 +799,6 @@
       color: var(--gray);
     }
 
-    .dress-code-copy {
-      margin: 16px auto 0;
-      max-width: 400px;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--black);
-    }
-
     .color-palette {
       display: flex;
       justify-content: center;
@@ -988,7 +999,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 300;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1008,6 +1019,7 @@
     .modal-overlay {
       position: absolute;
       inset: 0;
+      z-index: 1;
       background: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
@@ -1015,6 +1027,7 @@
 
     .modal-content {
       position: relative;
+      z-index: 2;
       background: #fff;
       max-width: 460px;
       width: 100%;
@@ -1036,15 +1049,21 @@
       position: absolute;
       top: 10px;
       right: 12px;
-      width: 36px;
-      height: 36px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
       border: none;
       background: transparent;
-      font-size: 28px;
+      font-size: 30px;
       line-height: 1;
       color: var(--gray);
       cursor: pointer;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: color 0.25s ease, transform 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .modal-close:hover {
@@ -1059,6 +1078,7 @@
       margin-bottom: 20px;
       text-align: center;
       letter-spacing: 0.3px;
+      padding-right: 20px;
     }
 
     .modal-body {
@@ -1122,7 +1142,6 @@
       .dress-code { margin-top: 42px; }
       .dress-code-title { font-size: 23px; }
       .dress-code-hint { font-size: 13px; }
-      .dress-code-copy { font-size: 14px; margin-top: 14px; }
       .color-palette { gap: 18px; margin-top: 22px; }
       .color-circle { width: 48px; height: 48px; }
       .color-label { font-size: 11px; }
@@ -1141,6 +1160,7 @@
 
       .modal-content { padding: 30px 22px 26px; }
       .modal-body { font-size: 14px; }
+      .modal-close { width: 36px; height: 36px; font-size: 28px; }
 
       .heartbeat { width: 165%; }
       .text-container { top: calc(50% + 110px); }
@@ -1162,9 +1182,9 @@
   <main class="main-screen" id="mainScreen">
     <section class="medical-card">
 
-      <h1 class="card-title reveal" id="cardTitle">
-        История болезни:<br>
-        любовь
+      <h1 class="card-title" id="cardTitle">
+        <span class="title-line" id="titleLine1">История болезни:</span>
+        <span class="title-line" id="titleLine2">любовь</span>
       </h1>
 
       <p class="card-subtitle reveal" id="cardSubtitle">
@@ -1348,16 +1368,6 @@
             style="--from: translateY(20px); --to: translateY(0);"
           >Будем рады, если вы поддержите нашу палитру</p>
 
-          <p
-            class="dress-code-copy anim"
-            style="--from: translateY(20px); --to: translateY(0);"
-          >
-            Нам будет особенно приятно, если в ваших нарядах появятся оттенки,
-            которые нас объединяют. Не обязательно одеваться строго в эти цвета —
-            достаточно одного акцента: платка, галстука, сумочки или украшения.
-            Главное — чтобы вам было красиво, удобно и радостно.
-          </p>
-
           <div class="color-palette">
             <div class="color-item anim" style="--from: scale(0.5) translateY(20px); --to: scale(1) translateY(0);">
               <span class="color-circle" style="background: #A0BDD2;"></span>
@@ -1519,7 +1529,7 @@
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-overlay" id="modalOverlay"></div>
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно">×</button>
       <h3 class="modal-title" id="modalTitle">Пожалуйста, обратите внимание</h3>
       <div class="modal-body">
         <p>
@@ -1571,6 +1581,8 @@
     const heart = document.getElementById("heart");
 
     const cardTitle = document.getElementById("cardTitle");
+    const titleLine1 = document.getElementById("titleLine1");
+    const titleLine2 = document.getElementById("titleLine2");
     const cardSubtitle = document.getElementById("cardSubtitle");
 
     const doctorLabel = document.getElementById("doctorLabel");
@@ -1795,8 +1807,13 @@
     ========================= */
 
     async function animateInitialSequence() {
-      cardTitle.classList.add("show");
-      await wait(1200);
+      // «История болезни:» — сверху
+      titleLine1.classList.add("show");
+      await wait(700);
+
+      // «любовь» — снизу
+      titleLine2.classList.add("show");
+      await wait(1100);
 
       cardSubtitle.classList.add("show");
       animateDate();
@@ -1863,13 +1880,34 @@
       signatureName.classList.add("visible");
       await wait(1200);
 
-      // 6. МЕСТО ПРОВЕДЕНИЯ
+      // 6. МЕСТО ПРОВЕДЕНИЯ — строго последовательно:
+      //    заголовок → подсказка → фото → (пауза) → название → адрес → кнопка
       await observeAndAnimate(venue, async () => {
-        const items = venue.querySelectorAll(".anim");
-        for (const item of items) {
-          item.classList.add("visible");
-          await wait(800);
-        }
+        const title = venue.querySelector(".venue-title");
+        const hint = venue.querySelector(".venue-hint");
+        const photo = venue.querySelector(".venue-photo-wrap");
+        const name = venue.querySelector(".venue-name");
+        const address = venue.querySelector(".venue-address");
+        const btn = venue.querySelector(".venue-map-btn");
+
+        title.classList.add("visible");
+        await wait(700);
+
+        hint.classList.add("visible");
+        await wait(700);
+
+        photo.classList.add("visible");
+        // Ждём, пока фото полностью проявится (его transform длится 2s)
+        await wait(2000);
+
+        name.classList.add("visible");
+        await wait(1000);
+
+        // Адрес — только после фото и названия
+        address.classList.add("visible");
+        await wait(1000);
+
+        btn.classList.add("visible");
       });
 
       // 7. ТАЙМИНГ
@@ -1897,7 +1935,6 @@
           item.classList.add("visible");
           await wait(800);
         }
-        // Пересчитать размеры после появления
         if (sliderInited) layoutSlider(false);
       });
 
@@ -1946,7 +1983,6 @@
       const slideWidth = slides[0].offsetWidth || 200;
       const base = ((currentIndex % n) + n) % n;
 
-      // Вычисляем смещения с учётом зацикливания
       const newOffsets = slides.map((_, i) => {
         let o = i - base;
         if (o > n / 2) o -= n;
@@ -1992,7 +2028,6 @@
         slide.classList.toggle("is-active", absO === 0);
 
         if (!animate || jumped) {
-          // Форсируем применение стилей без анимации
           void slide.offsetHeight;
           slide.style.transition = "";
         }
@@ -2057,7 +2092,10 @@
     }
 
     wishesBtn.addEventListener("click", openModal);
-    modalClose.addEventListener("click", closeModal);
+    modalClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeModal();
+    });
     modalOverlay.addEventListener("click", closeModal);
 
     document.addEventListener("keydown", (e) => {
@@ -2110,7 +2148,6 @@
           animateInitialSequence();
           setupScrollObservers();
 
-          // Инициализация слайдера после того, как контейнер получил размеры
           requestAnimationFrame(() => {
             initSlider();
           });
