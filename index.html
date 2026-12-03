@@ -654,32 +654,104 @@
       opacity: 1;
     }
 
-    .invitation-stamp {
-      flex: 0 0 auto;
-      padding: 10px 12px;
-      border: 3px solid var(--red);
-      border-radius: 5px;
+    .ultrasound-note {
+      width: min(100%, 430px);
+      margin: 30px auto 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--red);
-      text-align: center;
-      transform: rotate(-8deg) translateY(-12px) scale(.85);
+      gap: 14px;
       opacity: 0;
-      transition: opacity .55s ease, transform .8s var(--ease);
+      transform: translateY(12px);
+      transition: opacity .8s ease, transform .8s var(--ease);
     }
 
-    .invitation-stamp.visible {
+    .ultrasound-note.visible {
       opacity: 1;
-      transform: rotate(-8deg) translateY(0) scale(1);
+      transform: translateY(0);
     }
 
-    .stamp-inner {
-      font-size: 13px;
-      line-height: 1.25;
-      letter-spacing: .7px;
-      text-transform: uppercase;
+    .ultrasound-photo {
+      display: block;
+      width: 112px;
+      height: 128px;
+      flex: 0 0 112px;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(1) contrast(1.05);
+      border: 1px solid #d5d5d5;
+      padding: 4px;
+      background: #fff;
+      transform: rotate(-3deg);
+    }
+
+    .ultrasound-message {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      padding: 15px 0 4px;
+      color: var(--red);
+      font-family: "Denistina", cursive;
+      font-size: clamp(24px, 5.5vw, 33px);
+      line-height: 1.08;
+      transform: rotate(-4deg);
+      text-align: left;
+    }
+
+    .ultrasound-message span {
+      display: block;
       white-space: nowrap;
+    }
+
+    .ultrasound-message span:nth-child(2) {
+      margin-left: 18px;
+      transform: rotate(2deg);
+    }
+
+    .ultrasound-arrow {
+      position: absolute;
+      width: 58px;
+      height: 32px;
+      left: -20px;
+      top: -15px;
+      overflow: visible;
+    }
+
+    .invitation-bottom {
+      width: 100%;
+      margin-top: 34px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .love-committee {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .signature-name {
+      display: inline-block;
+      font-family: "Denistina", cursive;
+      font-size: 34px;
+      line-height: 1;
+      color: var(--black);
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity .7s ease, transform .7s var(--ease);
+    }
+
+    .signature-name.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* =========================
@@ -752,13 +824,24 @@
         margin-top: 28px;
       }
 
-      .invitation-stamp {
-        padding: 8px 9px;
-        border-width: 2px;
+      .ultrasound-note {
+        gap: 11px;
+        margin-top: 26px;
       }
 
-      .stamp-inner {
-        font-size: 11px;
+      .ultrasound-photo {
+        width: 94px;
+        height: 112px;
+        flex-basis: 94px;
+      }
+
+      .ultrasound-message {
+        font-size: clamp(22px, 6vw, 29px);
+      }
+
+      .love-committee {
+        gap: 9px;
+        font-size: 14px;
       }
 
       .signature-name {
@@ -882,16 +965,23 @@
 
         <div class="wedding-date" id="weddingDate">21.03.2027</div>
 
+        <div class="ultrasound-note" id="ultrasoundNote">
+          <img class="ultrasound-photo" src="./Изображение 68.jpeg" alt="Снимок УЗИ сердца" />
+          <div class="ultrasound-message">
+            <svg class="ultrasound-arrow" viewBox="0 0 58 32" aria-hidden="true">
+              <path d="M3 27 C18 3, 37 2, 51 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M43 7 L52 10 L46 17" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>УЗИ сердца</span>
+            <span>подтвердило</span>
+            <span>болезнь «Любовь»</span>
+          </div>
+        </div>
+
         <div class="invitation-bottom">
           <div class="love-committee">
-            Комитет любви
-            <div class="signature-line">
-              <span class="signature-name" id="signatureName">Сергей и Ольга</span>
-            </div>
-          </div>
-
-          <div class="invitation-stamp" id="invitationStamp" aria-label="Вы приглашены">
-            <div class="stamp-inner">Вы приглашены</div>
+            <span>Комитет любви</span>
+            <span class="signature-name" id="signatureName">Сергей и Ольга</span>
           </div>
         </div>
       </section>
@@ -1063,7 +1153,7 @@
     const inviteCopy = document.getElementById("inviteCopy");
     const weddingDate = document.getElementById("weddingDate");
     const signatureName = document.getElementById("signatureName");
-    const invitationStamp = document.getElementById("invitationStamp");
+    const ultrasoundNote = document.getElementById("ultrasoundNote");
 
     /* =========================
        ТЕКСТ КАРДИОГРАММЫ
@@ -1280,10 +1370,10 @@
       weddingDate.classList.add("visible");
       await wait(700);
 
-      signatureName.classList.add("visible");
-      await wait(350);
+      ultrasoundNote.classList.add("visible");
+      await wait(850);
 
-      invitationStamp.classList.add("visible");
+      signatureName.classList.add("visible");
     }
 
     async function animateMainScreen() {
@@ -1418,6 +1508,10 @@
 
 </body>
 </html>
+
+
+
+
 
 
 
