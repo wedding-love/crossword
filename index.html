@@ -217,10 +217,11 @@
       flex-direction: column;
       align-items: center;
       background: #fff;
+      overflow: hidden;
     }
 
     /* =========================
-       ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ
+       ПОЯВЛЕНИЕ (верхняя часть)
     ========================= */
 
     .reveal {
@@ -232,6 +233,27 @@
     .reveal.show {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* =========================
+       УНИВЕРСАЛЬНАЯ АНИМАЦИЯ
+       Медленная, разнонаправленная.
+       --from: стартовое состояние
+       --to:   финальное состояние
+    ========================= */
+
+    .anim {
+      opacity: 0;
+      transform: var(--from, translateY(40px));
+      transition:
+        opacity 1.8s ease,
+        transform 2s cubic-bezier(.22,.7,.2,1);
+      will-change: opacity, transform;
+    }
+
+    .anim.visible {
+      opacity: 1;
+      transform: var(--to, translateY(0));
     }
 
     /* =========================
@@ -486,13 +508,11 @@
       padding: 18px 4px 12px;
       text-align: center;
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 1.1s ease, transform 1.1s var(--ease);
+      transition: opacity 1.4s ease;
     }
 
     .invitation.visible {
       opacity: 1;
-      transform: translateY(0);
     }
 
     .invitation-title {
@@ -507,14 +527,6 @@
       font-size: 15px;
       line-height: 1.65;
       text-align: center;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity .9s ease, transform .9s var(--ease);
-    }
-
-    .invite-copy.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .wedding-date {
@@ -523,14 +535,6 @@
       font-size: clamp(27px, 7vw, 36px);
       line-height: 1.2;
       letter-spacing: 1px;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity .8s ease, transform .8s var(--ease);
-    }
-
-    .wedding-date.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     /* ============================================================
@@ -547,14 +551,6 @@
       gap: 8px;
       text-align: left;
       flex-wrap: nowrap;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 1s ease, transform 1.2s cubic-bezier(.22,.7,.2,1);
-    }
-
-    .invitation-bottom.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .love-committee {
@@ -573,7 +569,7 @@
       border-bottom: 1px solid #777;
       transform: scaleX(0);
       transform-origin: left center;
-      transition: transform 1.3s cubic-bezier(.22,.7,.2,1);
+      transition: transform 1.8s cubic-bezier(.22,.7,.2,1);
     }
 
     .signature-line.line-drawn {
@@ -591,7 +587,7 @@
       color: var(--black);
       opacity: 0;
       transform: translateY(7px);
-      transition: opacity 1s ease, transform 1.15s cubic-bezier(.22,.7,.2,1);
+      transition: opacity 1.3s ease, transform 1.4s cubic-bezier(.22,.7,.2,1);
     }
 
     .signature-name.visible {
@@ -600,26 +596,15 @@
     }
 
     /* ============================================================
-       МЕСТО ПРОВЕДЕНИЯ (локация)
+       МЕСТО ПРОВЕДЕНИЯ
     ============================================================ */
 
     .venue {
       width: 100%;
       max-width: 440px;
-      margin: 52px auto 0;
+      margin: 56px auto 0;
       padding: 20px 0 12px;
       text-align: center;
-    }
-
-    .venue-reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 1s ease, transform 1.15s cubic-bezier(.22,.7,.2,1);
-    }
-
-    .venue-reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .venue-title {
@@ -637,19 +622,12 @@
     }
 
     .venue-photo-wrap {
-      margin: 24px auto 0;
+      margin: 26px auto 0;
       width: min(78%, 300px);
       padding: 7px;
       background: #fff;
       border: 1px solid #eee;
       box-shadow: 0 2px 8px rgba(0,0,0,.13);
-      transform: translateY(14px) rotate(-1deg) scale(.96);
-      transition: opacity 1.1s ease, transform 1.35s cubic-bezier(.22,.7,.2,1);
-    }
-
-    .venue-photo-wrap.venue-reveal.visible {
-      opacity: 1;
-      transform: translateY(0) rotate(-2deg) scale(1);
     }
 
     .venue-photo-wrap img {
@@ -691,16 +669,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: opacity .9s ease, transform .9s cubic-bezier(.22,.7,.2,1), background .3s ease, color .3s ease;
-    }
-
-    .venue-map-btn.venue-reveal {
-      transform: translateY(14px);
-    }
-
-    .venue-map-btn.venue-reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+      transition: background .3s ease, color .3s ease, transform .25s ease;
     }
 
     .venue-map-btn:hover {
@@ -720,7 +689,7 @@
     .timing {
       width: 100%;
       max-width: 440px;
-      margin: 48px auto 0;
+      margin: 56px auto 0;
       text-align: center;
     }
 
@@ -729,21 +698,13 @@
       font-weight: normal;
       text-transform: uppercase;
       letter-spacing: .3px;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 1s ease, transform 1.15s var(--ease);
-    }
-
-    .timing.visible .timing-title {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .timing-list {
-      margin-top: 24px;
+      margin-top: 26px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
       text-align: left;
     }
 
@@ -751,14 +712,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity .9s ease, transform 1.1s var(--ease);
-    }
-
-    .timing-item.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .timing-stamp {
@@ -812,19 +765,8 @@
     .dress-code {
       width: 100%;
       max-width: 440px;
-      margin: 48px auto 0;
+      margin: 56px auto 0;
       text-align: center;
-    }
-
-    .dress-reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 1s ease, transform 1.15s var(--ease);
-    }
-
-    .dress-reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .dress-code-title {
@@ -846,7 +788,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 22px;
-      margin-top: 26px;
+      margin-top: 28px;
     }
 
     .color-item {
@@ -874,24 +816,13 @@
     }
 
     /* ============================================================
-       СЛАЙДЕР (центрированная карусель с peek-эффектом)
+       СЛАЙДЕР — центрированная карусель с peek-эффектом
     ============================================================ */
 
     .slider-section {
       width: 100%;
-      margin: 52px auto 0;
+      margin: 56px auto 0;
       text-align: center;
-    }
-
-    .slider-reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 1s ease, transform 1.2s cubic-bezier(.22,.7,.2,1);
-    }
-
-    .slider-reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .slider-title {
@@ -911,7 +842,7 @@
     .slider {
       position: relative;
       width: 100%;
-      margin-top: 26px;
+      margin-top: 28px;
     }
 
     .slider-viewport {
@@ -922,13 +853,13 @@
 
     .slider-track {
       display: flex;
-      gap: 14px;
-      transition: transform .65s cubic-bezier(.22,.7,.2,1);
+      gap: 16px;
+      transition: transform .7s cubic-bezier(.22,.7,.2,1);
       will-change: transform;
     }
 
     .slider-slide {
-      flex: 0 0 78%;
+      flex: 0 0 72%;
       aspect-ratio: 3 / 4;
       overflow: hidden;
       background: #f5f5f5;
@@ -953,13 +884,13 @@
       height: 38px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--black);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.16);
       transition: background .25s ease, opacity .25s ease, transform .25s ease;
       -webkit-tap-highlight-color: transparent;
     }
@@ -970,11 +901,6 @@
 
     .slider-arrow:active {
       transform: translateY(-50%) scale(0.9);
-    }
-
-    .slider-arrow:disabled {
-      opacity: 0.28;
-      cursor: default;
     }
 
     .slider-prev { left: 2px; }
@@ -1012,23 +938,24 @@
       .venue-address { font-size: 14px; }
       .venue-map-btn { font-size: 14px; padding: 10px 20px; }
 
-      .timing { margin-top: 38px; }
+      .timing { margin-top: 42px; }
       .timing-title { font-size: 23px; }
-      .timing-list { margin-top: 20px; gap: 15px; }
+      .timing-list { margin-top: 20px; gap: 16px; }
       .timing-stamp { min-width: 60px; font-size: 13px; padding: 6px 8px; }
       .timing-dash { font-size: 16px; }
       .timing-text { font-size: 14px; }
 
-      .dress-code { margin-top: 38px; }
+      .dress-code { margin-top: 42px; }
       .dress-code-title { font-size: 23px; }
       .dress-code-hint { font-size: 13px; }
       .color-palette { gap: 18px; margin-top: 22px; }
       .color-circle { width: 48px; height: 48px; }
       .color-label { font-size: 11px; }
 
-      .slider-section { margin-top: 42px; }
+      .slider-section { margin-top: 46px; }
       .slider-title { font-size: 23px; }
       .slider-hint { font-size: 13px; }
+      .slider-slide { flex: 0 0 72%; }
       .slider-arrow { width: 32px; height: 32px; }
       .slider-prev { left: 0; }
       .slider-next { right: 0; }
@@ -1116,16 +1043,33 @@
 
       <!-- ПРИГЛАШЕНИЕ -->
       <section class="invitation" id="invitation" aria-label="Приглашение на свадьбу">
-        <h2 class="invitation-title">Дорогие близкие!</h2>
 
-        <p class="invite-copy" id="inviteCopy">
+        <h2
+          class="invitation-title anim"
+          id="invitationTitle"
+          style="--from: translateY(-40px); --to: translateY(0);"
+        >Дорогие близкие!</h2>
+
+        <p
+          class="invite-copy anim"
+          id="inviteCopy"
+          style="--from: translateY(40px); --to: translateY(0);"
+        >
           Мы нашли друг в друге самое лучшее лекарство — любовь. И теперь хотим начать новую главу нашей истории вместе с вами. Будем счастливы разделить этот особенный день с вами!
         </p>
 
-        <div class="wedding-date" id="weddingDate">21.03.2027</div>
+        <div
+          class="wedding-date anim"
+          id="weddingDate"
+          style="--from: scale(0.82); --to: scale(1);"
+        >21.03.2027</div>
 
         <!-- КОНСИЛИУМ ВРАЧЕЙ + подпись -->
-        <div class="invitation-bottom" id="signatureBlock">
+        <div
+          class="invitation-bottom anim"
+          id="signatureBlock"
+          style="--from: translateX(45px); --to: translateX(0);"
+        >
           <div class="love-committee">Консилиум врачей</div>
           <div class="signature-line" id="signatureLine">
             <span class="signature-name" id="signatureName">Сергей и Ольга</span>
@@ -1135,52 +1079,72 @@
         <!-- МЕСТО ПРОВЕДЕНИЯ -->
         <div class="venue" id="venue" aria-label="Место проведения">
 
-          <h2 class="venue-title venue-reveal">Место проведения</h2>
+          <h2
+            class="venue-title anim"
+            style="--from: translateY(-40px); --to: translateY(0);"
+          >Место проведения</h2>
 
-          <p class="venue-hint venue-reveal">Рекомендовано продолжить лечение здесь</p>
+          <p
+            class="venue-hint anim"
+            style="--from: translateY(20px); --to: translateY(0);"
+          >Рекомендовано продолжить лечение здесь</p>
 
-          <div class="venue-photo-wrap venue-reveal">
+          <div
+            class="venue-photo-wrap anim"
+            style="--from: translateY(35px) rotate(-1deg) scale(0.85); --to: rotate(-2deg) scale(1);"
+          >
             <img src="./Изображение 4.jpeg" alt="Ресторан, где пройдёт торжество">
           </div>
 
-          <p class="venue-name venue-reveal">LovesMe</p>
+          <p
+            class="venue-name anim"
+            style="--from: translateX(-45px); --to: translateX(0);"
+          >LovesMe</p>
 
-          <p class="venue-address venue-reveal">г. Москва, ул. Примерная, д. 1</p>
+          <p
+            class="venue-address anim"
+            style="--from: translateX(45px); --to: translateX(0);"
+          >г. Москва, ул. Примерная, д. 1</p>
 
-          <a class="venue-map-btn venue-reveal"
-             href="https://yandex.ru/maps/?text=АДРЕС_РЕСТОРАНА"
-             target="_blank"
-             rel="noopener">
-            Показать на карте
-          </a>
+          <a
+            class="venue-map-btn anim"
+            style="--from: translateY(30px); --to: translateY(0);"
+            href="https://yandex.ru/maps/?text=АДРЕС_РЕСТОРАНА"
+            target="_blank"
+            rel="noopener"
+          >Показать на карте</a>
 
         </div>
 
         <!-- ТАЙМИНГ -->
         <div class="timing" id="timing" aria-label="Тайминг мероприятия">
-          <h2 class="timing-title">Тайминг</h2>
+
+          <h2
+            class="timing-title anim"
+            style="--from: translateY(-40px); --to: translateY(0);"
+          >Тайминг</h2>
 
           <div class="timing-list">
 
-            <div class="timing-item">
+            <div class="timing-item anim" style="--from: translateX(-45px); --to: translateX(0);">
               <span class="timing-stamp">15:00</span>
               <span class="timing-dash">—</span>
               <span class="timing-text">Сбор гостей и приветственные напитки</span>
             </div>
 
-            <div class="timing-item">
+            <div class="timing-item anim" style="--from: translateX(-45px); --to: translateX(0);">
               <span class="timing-stamp">16:00</span>
               <span class="timing-dash">—</span>
               <span class="timing-text">Торжественная церемония</span>
             </div>
 
-            <div class="timing-item">
+            <div class="timing-item anim" style="--from: translateX(-45px); --to: translateX(0);">
               <span class="timing-stamp">18:00</span>
               <span class="timing-dash">—</span>
               <span class="timing-text">Банкет, поздравления и танцы</span>
             </div>
 
-            <div class="timing-item">
+            <div class="timing-item anim" style="--from: translateX(-45px); --to: translateX(0);">
               <span class="timing-stamp">22:00</span>
               <span class="timing-dash">—</span>
               <span class="timing-text">Финальный салют и завершение вечера</span>
@@ -1191,26 +1155,34 @@
 
         <!-- ДРЕСС-КОД -->
         <div class="dress-code" id="dressCode" aria-label="Дресс-код">
-          <h2 class="dress-code-title dress-reveal">Дресс-код</h2>
-          <p class="dress-code-hint dress-reveal">Будем рады, если вы поддержите нашу палитру</p>
+
+          <h2
+            class="dress-code-title anim"
+            style="--from: translateY(-40px); --to: translateY(0);"
+          >Дресс-код</h2>
+
+          <p
+            class="dress-code-hint anim"
+            style="--from: translateY(20px); --to: translateY(0);"
+          >Будем рады, если вы поддержите нашу палитру</p>
 
           <div class="color-palette">
-            <div class="color-item dress-reveal">
+            <div class="color-item anim" style="--from: scale(0.5) translateY(20px); --to: scale(1) translateY(0);">
               <span class="color-circle" style="background: #A0BDD2;"></span>
               <span class="color-label">голубой</span>
             </div>
 
-            <div class="color-item dress-reveal">
+            <div class="color-item anim" style="--from: scale(0.5) translateY(20px); --to: scale(1) translateY(0);">
               <span class="color-circle" style="background: #7A2E3A;"></span>
               <span class="color-label">бордовый</span>
             </div>
 
-            <div class="color-item dress-reveal">
+            <div class="color-item anim" style="--from: scale(0.5) translateY(20px); --to: scale(1) translateY(0);">
               <span class="color-circle" style="background: #8A6A48;"></span>
               <span class="color-label">коричневый</span>
             </div>
 
-            <div class="color-item dress-reveal">
+            <div class="color-item anim" style="--from: scale(0.5) translateY(20px); --to: scale(1) translateY(0);">
               <span class="color-circle" style="background: #D8C7AB;"></span>
               <span class="color-label">бежевый</span>
             </div>
@@ -1219,12 +1191,24 @@
 
         <!-- СЛАЙДЕР -->
         <div class="slider-section" id="sliderSection" aria-label="Примеры образов">
-          <h2 class="slider-title slider-reveal">Примеры образов</h2>
-          <p class="slider-hint slider-reveal">Несколько идей для вдохновения</p>
 
-          <div class="slider slider-reveal" id="slider">
+          <h2
+            class="slider-title anim"
+            style="--from: translateY(-40px); --to: translateY(0);"
+          >Примеры образов</h2>
+
+          <p
+            class="slider-hint anim"
+            style="--from: translateY(20px); --to: translateY(0);"
+          >Несколько идей для вдохновения</p>
+
+          <div
+            class="slider anim"
+            id="slider"
+            style="--from: translateY(40px) scale(0.94); --to: translateY(0) scale(1);"
+          >
             <button class="slider-arrow slider-prev" id="sliderPrev" aria-label="Предыдущее фото">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </button>
@@ -1240,7 +1224,7 @@
             </div>
 
             <button class="slider-arrow slider-next" id="sliderNext" aria-label="Следующее фото">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </button>
@@ -1358,11 +1342,13 @@
     const stamp = document.getElementById("stamp");
 
     const invitation = document.getElementById("invitation");
+    const invitationTitle = document.getElementById("invitationTitle");
     const inviteCopy = document.getElementById("inviteCopy");
     const weddingDate = document.getElementById("weddingDate");
     const signatureBlock = document.getElementById("signatureBlock");
     const signatureLine = document.getElementById("signatureLine");
     const signatureName = document.getElementById("signatureName");
+
     const venue = document.getElementById("venue");
     const timing = document.getElementById("timing");
     const dressCode = document.getElementById("dressCode");
@@ -1434,7 +1420,7 @@
     }
 
     /* =========================
-       ЗВУК СЕРДЦЕБИЕНИЯ
+       ЗВУК
     ========================= */
 
     async function startSound() {
@@ -1531,8 +1517,6 @@
 
     /* =========================
        НАБЛЮДАТЕЛЬ + АНИМАЦИЯ
-       Возвращает Promise, который резолвится, когда элемент
-       появляется в зоне видимости, и его внутренняя анимация завершена.
     ========================= */
 
     function observeAndAnimate(element, animateFn) {
@@ -1550,7 +1534,7 @@
     }
 
     /* =========================
-       ОЧЕРЕДНОСТЬ ЗАГРУЗКИ
+       ОЧЕРЕДНОСТЬ
     ========================= */
 
     let resolveInitialSequence;
@@ -1599,72 +1583,76 @@
     }
 
     /* ============================================================
-       НИЖНЯЯ ЧАСТЬ — строгая последовательность:
-       приглашение → подпись → МЕСТО → ТАЙМИНГ → ДРЕСС-КОД → СЛАЙДЕР
+       НИЖНЯЯ ЧАСТЬ — медленно, разнонаправленно,
+       строго после того как закончилось предыдущее
     ============================================================ */
 
     async function animateInvitationBlock() {
       await initialSequencePromise;
 
-      // Приглашение
+      // 1. Контейнер мягко проявляется
       invitation.classList.add("visible");
-      await wait(350);
+      await wait(700);
 
+      // 2. Заголовок сверху вниз
+      invitationTitle.classList.add("visible");
+      await wait(1100);
+
+      // 3. Текст снизу вверх
       inviteCopy.classList.add("visible");
-      await wait(750);
+      await wait(1100);
 
+      // 4. Дата — масштаб
       weddingDate.classList.add("visible");
-      await wait(650);
+      await wait(1000);
 
-      // Подпись «Консилиум врачей»
+      // 5. Консилиум врачей — справа
       signatureBlock.classList.add("visible");
-      await wait(300);
-      await drawUnderline(signatureLine);
-      await wait(200);
+      await wait(500);
+
+      signatureLine.classList.add("line-drawn");
+      await wait(1700);
+
       signatureName.classList.add("visible");
-      await wait(600);
+      await wait(1200);
 
-      // МЕСТО ПРОВЕДЕНИЯ
+      // 6. МЕСТО ПРОВЕДЕНИЯ
       await observeAndAnimate(venue, async () => {
-        const items = venue.querySelectorAll(".venue-reveal");
+        const items = venue.querySelectorAll(".anim");
         for (const item of items) {
           item.classList.add("visible");
-          await wait(380);
+          await wait(800);
         }
       });
 
-      // ТАЙМИНГ
+      // 7. ТАЙМИНГ
       await observeAndAnimate(timing, async () => {
-        timing.classList.add("visible");
-        await wait(350);
-        const items = timing.querySelectorAll(".timing-item");
+        const items = timing.querySelectorAll(".anim");
         for (const item of items) {
           item.classList.add("visible");
-          await wait(380);
+          await wait(750);
         }
       });
 
-      // ДРЕСС-КОД
+      // 8. ДРЕСС-КОД
       await observeAndAnimate(dressCode, async () => {
-        const items = dressCode.querySelectorAll(".dress-reveal");
+        const items = dressCode.querySelectorAll(".anim");
         for (const item of items) {
           item.classList.add("visible");
-          await wait(280);
+          await wait(500);
         }
       });
 
-      // СЛАЙДЕР
+      // 9. СЛАЙДЕР
       await observeAndAnimate(sliderSection, async () => {
-        const items = sliderSection.querySelectorAll(".slider-reveal");
+        const items = sliderSection.querySelectorAll(".anim");
         for (const item of items) {
           item.classList.add("visible");
-          await wait(380);
+          await wait(800);
         }
-        updateSlider();
       });
     }
 
-    /* Наблюдатель за приглашением — первый триггер нижней части */
     function setupScrollObservers() {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1674,13 +1662,14 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: "0px 0px -12% 0px" });
+      }, { threshold: 0.1, rootMargin: "0px 0px -10% 0px" });
 
       observer.observe(invitation);
     }
 
     /* ============================================================
        СЛАЙДЕР — центрированная карусель с peek-эффектом
+       и бесконечной прокруткой
     ============================================================ */
 
     const sliderViewport = document.getElementById("sliderViewport");
@@ -1688,37 +1677,99 @@
     const sliderPrev = document.getElementById("sliderPrev");
     const sliderNext = document.getElementById("sliderNext");
 
-    let currentSlide = 0;
-    const totalSlides = sliderTrack.children.length;
+    let currentIndex = 0;
+    let realCount = 0;
+    let isAnimating = false;
+    let sliderInited = false;
 
-    function updateSlider() {
-      if (!sliderViewport || !sliderTrack) return;
+    function updateSlider(animate = true) {
+      if (!sliderTrack || !sliderViewport) return;
+      if (sliderTrack.children.length === 0) return;
 
       const vw = sliderViewport.clientWidth;
       const slideWidth = sliderTrack.children[0].offsetWidth;
-      const gapStyle = getComputedStyle(sliderTrack).gap;
-      const gap = parseFloat(gapStyle) || 0;
+      if (!slideWidth) return;
+
+      const gap = parseFloat(getComputedStyle(sliderTrack).gap) || 0;
       const step = slideWidth + gap;
 
-      const offset = (vw - slideWidth) / 2 - currentSlide * step;
+      if (!animate) {
+        sliderTrack.style.transition = "none";
+      } else {
+        sliderTrack.style.transition = "";
+      }
+
+      const offset = (vw - slideWidth) / 2 - currentIndex * step;
       sliderTrack.style.transform = `translateX(${offset}px)`;
 
-      sliderPrev.disabled = currentSlide === 0;
-      sliderNext.disabled = currentSlide === totalSlides - 1;
+      if (!animate) {
+        void sliderTrack.offsetHeight;
+        sliderTrack.style.transition = "";
+      }
     }
 
-    function goToSlide(index) {
-      currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
-      updateSlider();
+    function initSlider() {
+      if (sliderInited) return;
+      if (!sliderTrack) return;
+
+      const slides = Array.from(sliderTrack.children);
+      if (slides.length === 0) return;
+
+      realCount = slides.length;
+
+      // Клонируем первый и последний слайды для бесконечной прокрутки
+      const lastClone = slides[slides.length - 1].cloneNode(true);
+      lastClone.setAttribute("data-clone", "true");
+      sliderTrack.insertBefore(lastClone, slides[0]);
+
+      const firstClone = slides[0].cloneNode(true);
+      firstClone.setAttribute("data-clone", "true");
+      sliderTrack.appendChild(firstClone);
+
+      // Стартуем с первого настоящего слайда
+      currentIndex = 1;
+      sliderInited = true;
+
+      updateSlider(false);
     }
 
-    sliderPrev.addEventListener("click", () => goToSlide(currentSlide - 1));
-    sliderNext.addEventListener("click", () => goToSlide(currentSlide + 1));
+    function goNext() {
+      if (!sliderInited || isAnimating) return;
+      isAnimating = true;
+      currentIndex++;
+      updateSlider(true);
+    }
 
-    // Стартовая позиция — центрируем слайд 0 ещё до появления блока
-    requestAnimationFrame(updateSlider);
-    window.addEventListener("load", updateSlider);
-    window.addEventListener("resize", updateSlider);
+    function goPrev() {
+      if (!sliderInited || isAnimating) return;
+      isAnimating = true;
+      currentIndex--;
+      updateSlider(true);
+    }
+
+    sliderTrack.addEventListener("transitionend", (e) => {
+      if (e.target !== sliderTrack) return;
+      if (e.propertyName !== "transform") return;
+
+      isAnimating = false;
+
+      if (currentIndex === 0) {
+        // На клоне последнего — мгновенно перескакиваем на реальный последний
+        currentIndex = realCount;
+        updateSlider(false);
+      } else if (currentIndex === realCount + 1) {
+        // На клоне первого — мгновенно перескакиваем на реальный первый
+        currentIndex = 1;
+        updateSlider(false);
+      }
+    });
+
+    sliderNext.addEventListener("click", goNext);
+    sliderPrev.addEventListener("click", goPrev);
+
+    window.addEventListener("resize", () => {
+      if (sliderInited) updateSlider(false);
+    });
 
     /* =========================
        ОСНОВНАЯ АНИМАЦИЯ
@@ -1763,6 +1814,9 @@
 
           animateInitialSequence();
           setupScrollObservers();
+
+          // Инициализация слайдера — как только контейнер получил размеры
+          requestAnimationFrame(initSlider);
         }, 700);
 
       }, fadeStart);
@@ -1779,5 +1833,4 @@
 
 </body>
 </html>
-
 
