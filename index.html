@@ -38,6 +38,13 @@
       background: #fff;
     }
 
+    /* блокируем прокрутку пока идёт интро */
+    html.locked,
+    body.locked {
+      overflow: hidden;
+      height: 100%;
+    }
+
     body {
       color: var(--black);
       font-family: "Literature Decor", serif;
@@ -52,15 +59,12 @@
       position: fixed;
       inset: 0;
       z-index: 20;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
       color: #fff;
       background: #000;
       cursor: pointer;
-
       transition: opacity 1.2s ease;
     }
 
@@ -89,20 +93,13 @@
     }
 
     @keyframes startAppear {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes gentlePulse {
       0%, 100% { opacity: .45; }
-      50% { opacity: .9; }
+      50%      { opacity: .9; }
     }
 
     /* =========================
@@ -113,14 +110,11 @@
       position: fixed;
       inset: 0;
       z-index: 10;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
       background: #000;
       opacity: 1;
-
       transition: opacity 2.4s ease;
     }
 
@@ -154,10 +148,8 @@
       left: 0;
       width: 100%;
       padding: 0 20px;
-
       display: flex;
       justify-content: center;
-
       text-align: center;
       pointer-events: none;
     }
@@ -167,13 +159,9 @@
       color: #fff;
       font-size: clamp(18px, 3vw, 24px);
       line-height: 1.5;
-
       opacity: 0;
       transform: translateY(8px);
-
-      transition:
-        opacity .8s ease,
-        transform .8s ease;
+      transition: opacity .8s ease, transform .8s ease;
     }
 
     .story-text.visible {
@@ -189,11 +177,9 @@
       position: fixed;
       inset: 0;
       z-index: 5;
-
       background: #fff;
       opacity: 0;
       pointer-events: none;
-
       transition: opacity 2.4s ease;
     }
 
@@ -208,20 +194,14 @@
     .main-screen {
       position: relative;
       z-index: 1;
-
       width: 100%;
       min-height: 100svh;
-
       display: flex;
       justify-content: center;
-
       background: #fff;
       opacity: 0;
       visibility: hidden;
-
-      transition:
-        opacity 1.5s ease,
-        visibility 1.5s ease;
+      transition: opacity 1.5s ease, visibility 1.5s ease;
     }
 
     .main-screen.visible {
@@ -233,13 +213,10 @@
       width: 100%;
       max-width: 520px;
       min-height: 100svh;
-
       padding: 35px 24px 40px;
-
       display: flex;
       flex-direction: column;
       align-items: center;
-
       background: #fff;
     }
 
@@ -250,10 +227,7 @@
     .reveal {
       opacity: 0;
       transform: translateY(16px);
-
-      transition:
-        opacity 1.2s ease,
-        transform 1.2s var(--ease);
+      transition: opacity 1.2s ease, transform 1.2s var(--ease);
     }
 
     .reveal.show {
@@ -268,7 +242,6 @@
     .card-title {
       max-width: 100%;
       text-align: center;
-
       font-size: clamp(30px, 7vw, 42px);
       font-weight: normal;
       line-height: 1.15;
@@ -279,27 +252,20 @@
     .card-subtitle {
       margin-top: 22px;
       max-width: 340px;
-
       text-align: center;
       font-size: 17px;
       line-height: 1.35;
     }
 
-    /* Анимация даты */
-
     .date-character {
       display: inline-block;
       opacity: 0;
       transform: translateY(7px);
-
       animation: dateAppear .5s ease forwards;
     }
 
     @keyframes dateAppear {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* =========================
@@ -309,7 +275,6 @@
     .patient-info {
       width: 100%;
       margin-top: 30px;
-
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -317,7 +282,6 @@
 
     .info-row {
       width: 100%;
-
       display: flex;
       align-items: baseline;
       gap: 8px;
@@ -329,8 +293,6 @@
       white-space: nowrap;
     }
 
-    /* Контейнер линии */
-
     .info-line {
       position: relative;
       flex: 1;
@@ -338,19 +300,14 @@
       height: 29px;
     }
 
-    /* Линия прорисовывается слева направо */
-
     .info-line::after {
       content: "";
       position: absolute;
       left: 0;
       bottom: 0;
-
       width: 0;
       height: 1px;
-
       background: var(--gray);
-
       transition: width 1.1s var(--ease);
     }
 
@@ -358,21 +315,16 @@
       width: 100%;
     }
 
-    /* Рукописное имя */
-
     .handwriting {
       position: absolute;
       left: 8px;
       bottom: -7px;
-
       font-family: "Denistina", cursive;
       font-size: 36px;
       line-height: 1.1;
       white-space: nowrap;
       color: var(--black);
-
       opacity: 0;
-
       transition: opacity .3s ease;
     }
 
@@ -380,19 +332,14 @@
       opacity: 1;
     }
 
-    /* Курсор печати */
-
     .handwriting.typing::after {
       content: "";
       display: inline-block;
-
       width: 1px;
       height: .8em;
       margin-left: 2px;
-
       background: currentColor;
       vertical-align: middle;
-
       animation: cursorBlink .7s steps(2) infinite;
     }
 
@@ -407,12 +354,10 @@
     .photos {
       width: 100%;
       max-width: 440px;
-
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-
       margin-top: 38px;
       margin-bottom: 45px;
     }
@@ -421,22 +366,14 @@
       position: relative;
       width: 50%;
       aspect-ratio: .78;
-
       padding: 7px;
       overflow: hidden;
-
       background: #fff;
       border: 1px solid #eee;
-
       box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
-
       opacity: 0;
       transform: translateY(-45px) rotate(0deg) scale(1.04);
-
-      transition:
-        opacity .6s ease,
-        transform 1.5s var(--ease),
-        box-shadow 1.2s ease;
+      transition: opacity .6s ease, transform 1.5s var(--ease), box-shadow 1.2s ease;
     }
 
     .photo-card:first-child {
@@ -457,8 +394,6 @@
       transform: translateY(0) rotate(4deg) scale(1);
     }
 
-    /* Эффект прижатия фотографии */
-
     .photo-card.pressed {
       transform: translateY(2px) rotate(-4.5deg) scale(.99);
       box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
@@ -472,10 +407,8 @@
       display: block;
       width: 100%;
       height: 100%;
-
       object-fit: cover;
       object-position: center;
-
       background: #f5f5f5;
     }
 
@@ -486,7 +419,6 @@
     .diagnosis {
       width: 100%;
       margin-top: auto;
-
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -495,7 +427,6 @@
     .diagnosis-title {
       width: 100%;
       text-align: center;
-
       font-size: clamp(23px, 5.5vw, 30px);
       font-weight: normal;
       text-transform: uppercase;
@@ -513,9 +444,7 @@
       position: absolute;
       left: 50%;
       bottom: -9px;
-
       transform: translateX(-50%);
-
       font-family: "Denistina", cursive;
       font-size: clamp(27px, 7vw, 39px);
       white-space: nowrap;
@@ -530,24 +459,17 @@
       align-self: flex-end;
       margin-top: 38px;
       margin-right: 10px;
-
       padding: 10px 14px;
-
       border: 3px solid var(--red);
       border-radius: 5px;
       color: var(--red);
-
       font-size: clamp(17px, 4.5vw, 24px);
       line-height: 1.1;
       text-align: center;
       text-transform: uppercase;
-
       opacity: 0;
       transform: translateY(-20px) rotate(-8deg) scale(1.15);
-
-      transition:
-        opacity .3s ease,
-        transform .55s var(--ease);
+      transition: opacity .3s ease, transform .55s var(--ease);
     }
 
     .stamp.visible {
@@ -612,262 +534,8 @@
       transform: translateY(0);
     }
 
-    .invitation-bottom {
-      width: 100%;
-      margin-top: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-    }
-
-    .love-committee {
-      flex: 1;
-      min-width: 0;
-      font-size: 15px;
-      line-height: 1.4;
-    }
-
-    .signature-line {
-      position: relative;
-      height: 38px;
-      margin-top: 8px;
-      border-bottom: 1px solid #777;
-    }
-
-    .signature-name {
-      position: absolute;
-      left: 8px;
-      bottom: -8px;
-      font-family: "Denistina", cursive;
-      font-size: 34px;
-      line-height: 1.1;
-      white-space: nowrap;
-      color: var(--black);
-      opacity: 0;
-      transition: opacity .7s ease;
-    }
-
-    .signature-name.visible {
-      opacity: 1;
-    }
-
-    .ultrasound-note {
-      width: min(100%, 430px);
-      margin: 30px auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity .8s ease, transform .8s var(--ease);
-    }
-
-    .ultrasound-note.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .ultrasound-photo {
-      display: block;
-      width: 112px;
-      height: 128px;
-      flex: 0 0 112px;
-      object-fit: cover;
-      object-position: center;
-      filter: grayscale(1) contrast(1.05);
-      border: 1px solid #d5d5d5;
-      padding: 4px;
-      background: #fff;
-      transform: rotate(-3deg);
-    }
-
-    .ultrasound-message {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      padding: 15px 0 4px;
-      color: var(--red);
-      font-family: "Denistina", cursive;
-      font-size: clamp(24px, 5.5vw, 33px);
-      line-height: 1.08;
-      transform: rotate(-4deg);
-      text-align: left;
-    }
-
-    .ultrasound-message span {
-      display: block;
-      white-space: nowrap;
-    }
-
-    .ultrasound-message span:nth-child(2) {
-      margin-left: 18px;
-      transform: rotate(2deg);
-    }
-
-    .ultrasound-arrow {
-      position: absolute;
-      width: 58px;
-      height: 32px;
-      left: -20px;
-      top: -15px;
-      overflow: visible;
-    }
-
-    .invitation-bottom {
-      width: 100%;
-      margin-top: 34px;
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 12px;
-      text-align: center;
-      flex-wrap: wrap;
-    }
-
-    .love-committee {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 12px;
-      font-size: 15px;
-      line-height: 1.4;
-      white-space: nowrap;
-    }
-
-    .signature-name {
-      display: inline-block;
-      font-family: "Denistina", cursive;
-      font-size: 34px;
-      line-height: 1;
-      color: var(--black);
-      opacity: 0;
-      transform: translateY(5px);
-      transition: opacity .7s ease, transform .7s var(--ease);
-    }
-
-    .signature-name.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =========================
-       МОБИЛЬНАЯ АДАПТАЦИЯ
-    ========================= */
-
-    @media (max-width: 480px) {
-      .medical-card {
-        padding: 28px 20px 35px;
-      }
-
-      .card-title {
-        font-size: 30px;
-      }
-
-      .card-subtitle {
-        margin-top: 18px;
-        font-size: 15px;
-      }
-
-      .patient-info {
-        margin-top: 25px;
-        gap: 18px;
-      }
-
-      .info-label {
-        font-size: 14px;
-      }
-
-      .handwriting {
-        font-size: 32px;
-      }
-
-      .photos {
-        gap: 10px;
-        margin-top: 32px;
-        margin-bottom: 40px;
-      }
-
-      .photo-card {
-        padding: 5px;
-      }
-
-      .diagnosis-title {
-        font-size: 23px;
-      }
-
-      .diagnosis-text {
-        font-size: 29px;
-      }
-
-      .stamp {
-        margin-top: 32px;
-        margin-right: 4px;
-        padding: 8px 11px;
-        font-size: 18px;
-      }
-
-      .invitation {
-        margin-top: 38px;
-        padding: 14px 0 8px;
-      }
-
-      .invite-copy {
-        font-size: 14px;
-      }
-
-      .invitation-bottom {
-        gap: 10px;
-        margin-top: 28px;
-      }
-
-      .ultrasound-note {
-        gap: 11px;
-        margin-top: 26px;
-      }
-
-      .ultrasound-photo {
-        width: 94px;
-        height: 112px;
-        flex-basis: 94px;
-      }
-
-      .ultrasound-message {
-        font-size: clamp(22px, 6vw, 29px);
-      }
-
-      .love-committee {
-        gap: 9px;
-        font-size: 14px;
-      }
-
-      .signature-name {
-        font-size: 30px;
-      }
-
-      .heartbeat {
-        width: 165%;
-      }
-
-      .text-container {
-        top: calc(50% + 110px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-
     /* ============================================================
-       ФИНАЛЬНАЯ КОМПОЗИЦИЯ: «Комитет любви» + линия (как «Лечащий врач»),
-       УЗИ-текст ниже, плавная стрелка-коннектор
+       «КОНСИЛИУМ ВРАЧЕЙ» + линия — по логике «Лечащего врача»
     ============================================================ */
 
     .invitation-bottom {
@@ -932,6 +600,10 @@
       transform: translateY(0);
     }
 
+    /* ============================================================
+       УЗИ-БЛОК
+    ============================================================ */
+
     .ultrasound-note {
       width: min(100%, 620px);
       margin: 34px auto 0;
@@ -987,8 +659,8 @@
       stroke-width: 1.35;
       stroke-linecap: round;
       stroke-linejoin: round;
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
       transition: stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .25s;
     }
 
@@ -1001,7 +673,7 @@
       position: relative;
       flex: 1 1 0;
       min-width: 0;
-      padding: 55px 0 0;       /* текст УЗИ опущен ниже */
+      padding: 55px 0 0;
       color: var(--red);
       font-family: "Denistina", cursive;
       font-size: clamp(25px, 4.8vw, 37px);
@@ -1035,46 +707,154 @@
       margin-left: 3px;
     }
 
+    /* ============================================================
+       МЕСТО ПРОВЕДЕНИЯ (локация)
+    ============================================================ */
+
+    .venue {
+      width: 100%;
+      max-width: 440px;
+      margin: 52px auto 0;
+      padding: 20px 0 12px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s ease, transform 1.2s cubic-bezier(.22,.7,.2,1);
+    }
+
+    .venue.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .venue-title {
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: normal;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .venue-hint {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--gray);
+    }
+
+    .venue-photo-wrap {
+      margin: 24px auto 0;
+      width: min(78%, 300px);
+      padding: 7px;
+      background: #fff;
+      border: 1px solid #eee;
+      box-shadow: 0 2px 8px rgba(0,0,0,.13);
+      opacity: 0;
+      transform: translateY(12px) rotate(-1deg) scale(.96);
+      transition: opacity 1s ease .15s, transform 1.3s cubic-bezier(.22,.7,.2,1) .15s;
+    }
+
+    .venue.visible .venue-photo-wrap {
+      opacity: 1;
+      transform: translateY(0) rotate(-2deg) scale(1);
+    }
+
+    .venue-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #f5f5f5;
+    }
+
+    .venue-name {
+      margin-top: 24px;
+      font-family: "Denistina", cursive;
+      font-size: clamp(30px, 7vw, 42px);
+      line-height: 1.1;
+      color: var(--black);
+    }
+
+    .venue-address {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--black);
+      opacity: 0.82;
+    }
+
+    .venue-map-btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 11px 24px;
+      border: 2px solid var(--red);
+      border-radius: 4px;
+      color: var(--red);
+      background: transparent;
+      text-decoration: none;
+      font-family: "Literature Decor", serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s ease, color .3s ease, transform .25s ease;
+    }
+
+    .venue-map-btn:hover {
+      background: var(--red);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .venue-map-btn:active {
+      transform: translateY(0);
+    }
+
+    /* =========================
+       МОБИЛЬНАЯ АДАПТАЦИЯ
+    ========================= */
+
     @media (max-width: 480px) {
-      .invitation-bottom {
-        gap: 7px;
-        margin-top: 24px;
-      }
+      .medical-card { padding: 28px 20px 35px; }
+      .card-title { font-size: 30px; }
+      .card-subtitle { margin-top: 18px; font-size: 15px; }
+      .patient-info { margin-top: 25px; gap: 18px; }
+      .info-label { font-size: 14px; }
+      .handwriting { font-size: 32px; }
+      .photos { gap: 10px; margin-top: 32px; margin-bottom: 40px; }
+      .photo-card { padding: 5px; }
+      .diagnosis-title { font-size: 23px; }
+      .diagnosis-text { font-size: 29px; }
+      .stamp { margin-top: 32px; margin-right: 4px; padding: 8px 11px; font-size: 18px; }
+      .invitation { margin-top: 38px; padding: 14px 0 8px; }
+      .invite-copy { font-size: 14px; }
 
-      .love-committee {
-        font-size: 13px;
-      }
+      .invitation-bottom { gap: 7px; margin-top: 24px; }
+      .love-committee { font-size: 13px; }
+      .signature-line { height: 29px; }
+      .signature-name { font-size: clamp(24px, 6vw, 31px); left: 4px; }
 
-      .signature-line {
-        height: 29px;
-      }
+      .ultrasound-note { gap: 8px; margin-top: 26px; }
+      .ultrasound-photo { width: 49%; flex-basis: 49%; aspect-ratio: 1.7 / 1; padding: 4px; }
+      .ultrasound-connector { width: 28px; flex-basis: 28px; height: 74px; }
+      .ultrasound-message { font-size: clamp(20px, 5vw, 26px); padding-top: 38px; }
 
-      .signature-name {
-        font-size: clamp(24px, 6vw, 31px);
-        left: 4px;
-      }
+      .venue { margin-top: 42px; padding: 14px 0 8px; }
+      .venue-title { font-size: 23px; }
+      .venue-hint { font-size: 13px; }
+      .venue-photo-wrap { width: 80%; margin-top: 20px; }
+      .venue-name { font-size: clamp(26px, 7vw, 34px); }
+      .venue-address { font-size: 14px; }
+      .venue-map-btn { font-size: 14px; padding: 10px 20px; }
 
-      .ultrasound-note {
-        gap: 8px;
-        margin-top: 26px;
-      }
+      .heartbeat { width: 165%; }
+      .text-container { top: calc(50% + 110px); }
+    }
 
-      .ultrasound-photo {
-        width: 49%;
-        flex-basis: 49%;
-        aspect-ratio: 1.7 / 1;
-        padding: 4px;
-      }
-
-      .ultrasound-connector {
-        width: 28px;
-        flex-basis: 28px;
-        height: 74px;
-      }
-
-      .ultrasound-message {
-        font-size: clamp(20px, 5vw, 26px);
-        padding-top: 38px;      /* на мобильном тоже опущено */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -1100,7 +880,7 @@
 
       <div class="patient-info">
 
-        <div class="info-row">
+        <div class="info-row" id="doctorRow">
           <span class="info-label reveal" id="doctorLabel">
             Лечащий врач:
           </span>
@@ -1112,7 +892,7 @@
 
         <!-- ПАЦИЕНТ -->
 
-        <div class="info-row">
+        <div class="info-row" id="patientRow">
           <span class="info-label reveal" id="patientLabel">
             Пациент:
           </span>
@@ -1126,7 +906,7 @@
 
       <!-- ФОТОГРАФИИ -->
 
-      <div class="photos">
+      <div class="photos" id="photos">
 
         <div class="photo-card" id="doctorPhoto">
           <img
@@ -1149,7 +929,7 @@
       <div class="diagnosis reveal" id="diagnosis">
 
         <h2 class="diagnosis-title">
-          Основное заболевание
+          Хроническая симпатия
         </h2>
 
         <div class="diagnosis-line">
@@ -1160,9 +940,10 @@
 
       </div>
 
-      <!-- ПРИГЛАШЕНИЕ НА СВАДЬБУ -->
+      <!-- ШТАМП -->
       <div class="stamp" id="stamp">Совместимость<br>подтверждена</div>
 
+      <!-- ПРИГЛАШЕНИЕ НА СВАДЬБУ -->
       <section class="invitation" id="invitation" aria-label="Приглашение на свадьбу">
         <h2 class="invitation-title">Дорогие близкие!</h2>
 
@@ -1172,9 +953,8 @@
 
         <div class="wedding-date" id="weddingDate">21.03.2027</div>
 
-        <!-- «Комитет любви» + линия — по логике «Лечащего врача» -->
         <div class="invitation-bottom" id="signatureBlock">
-          <div class="love-committee">Комитет любви</div>
+          <div class="love-committee">Консилиум врачей</div>
           <div class="signature-line" id="signatureLine">
             <span class="signature-name" id="signatureName">Сергей и Ольга</span>
           </div>
@@ -1183,10 +963,11 @@
         <div class="ultrasound-note" id="ultrasoundNote">
           <img class="ultrasound-photo" src="./Изображение 68.jpeg" alt="Снимок УЗИ сердца" />
 
-          <!-- Плавная стрелка-коннектор -->
           <svg class="ultrasound-connector" viewBox="0 0 90 120" preserveAspectRatio="none" aria-hidden="true">
-            <path class="ultrasound-connector-path" d="M4 10 C20 50 50 55 78 92" />
-            <path class="ultrasound-connector-arrow" d="M68 82 L78 92 L82 80" />
+            <path class="ultrasound-connector-path"
+                  d="M6 16 C 18 6, 26 34, 38 40 S 58 54, 68 66 S 78 82, 82 92" />
+            <path class="ultrasound-connector-arrow"
+                  d="M72 84 L82 92 L84 80" />
           </svg>
 
           <div class="ultrasound-message">
@@ -1196,6 +977,26 @@
               <span>болезнь Любовь</span>
             </div>
           </div>
+        </div>
+
+        <!-- МЕСТО ПРОВЕДЕНИЯ -->
+        <div class="venue" id="venue" aria-label="Место проведения">
+          <h2 class="venue-title">Место проведения</h2>
+          <p class="venue-hint">Рекомендовано продолжить лечение здесь</p>
+
+          <div class="venue-photo-wrap">
+            <img src="./Изображение 4.jpeg" alt="Ресторан, где пройдёт торжество">
+          </div>
+
+          <p class="venue-name">Ресторан «Название»</p>
+          <p class="venue-address">г. Москва, ул. Примерная, д. 1</p>
+
+          <a class="venue-map-btn"
+             href="https://yandex.ru/maps/?text=АДРЕС_РЕСТОРАНА"
+             target="_blank"
+             rel="noopener">
+            Показать на карте
+          </a>
         </div>
 
       </section>
@@ -1218,7 +1019,6 @@
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
-
       <path
         id="leftLine"
         d="
@@ -1282,7 +1082,6 @@
           Z
         "
       />
-
     </svg>
 
     <div class="text-container">
@@ -1295,15 +1094,12 @@
 
   <div class="start-screen" id="startScreen">
     <div class="start-content">
-
       <div class="start-title">
         История нашей любви
       </div>
-
       <div class="start-subtitle">
         Коснитесь экрана
       </div>
-
     </div>
   </div>
 
@@ -1362,14 +1158,16 @@
     const patientPhoto = document.getElementById("patientPhoto");
 
     const diagnosis = document.getElementById("diagnosis");
+    const stamp = document.getElementById("stamp");
+
     const invitation = document.getElementById("invitation");
     const inviteCopy = document.getElementById("inviteCopy");
     const weddingDate = document.getElementById("weddingDate");
-    const signatureName = document.getElementById("signatureName");
     const signatureBlock = document.getElementById("signatureBlock");
     const signatureLine = document.getElementById("signatureLine");
-    const stamp = document.getElementById("stamp");
+    const signatureName = document.getElementById("signatureName");
     const ultrasoundNote = document.getElementById("ultrasoundNote");
+    const venue = document.getElementById("venue");
 
     /* =========================
        ТЕКСТ КАРДИОГРАММЫ
@@ -1391,10 +1189,8 @@
 
     function prepareLine(path) {
       const length = path.getTotalLength();
-
       path.style.strokeDasharray = length;
       path.style.strokeDashoffset = length;
-
       return length;
     }
 
@@ -1408,12 +1204,7 @@
           { strokeDashoffset: length },
           { strokeDashoffset: 0 }
         ],
-        {
-          duration,
-          delay,
-          easing: "linear",
-          fill: "forwards"
-        }
+        { duration, delay, easing: "linear", fill: "forwards" }
       );
     }
 
@@ -1431,7 +1222,6 @@
       textTimeout = setTimeout(() => {
         storyText.textContent = messages[textIndex];
         storyText.classList.add("visible");
-
         textIndex = (textIndex + 1) % messages.length;
       }, 400);
     }
@@ -1453,7 +1243,6 @@
 
     async function startSound() {
       sound.volume = SOUND_VOLUME;
-
       try {
         await sound.play();
       } catch (error) {
@@ -1466,11 +1255,7 @@
       const startTime = performance.now();
 
       function fadeFrame(now) {
-        const progress = Math.min(
-          (now - startTime) / duration,
-          1
-        );
-
+        const progress = Math.min((now - startTime) / duration, 1);
         sound.volume = startVolume * (1 - progress);
 
         if (progress < 1) {
@@ -1500,14 +1285,12 @@
           if (index < text.length) {
             element.textContent += text[index];
             index++;
-
             setTimeout(typeNextCharacter, speed);
           } else {
             element.classList.remove("typing");
             resolve();
           }
         }
-
         typeNextCharacter();
       });
     }
@@ -1519,16 +1302,13 @@
     function animateDate() {
       const dateElement = document.getElementById("dateText");
       const date = dateElement.textContent;
-
       dateElement.textContent = "";
 
       [...date].forEach((character, index) => {
         const span = document.createElement("span");
-
         span.className = "date-character";
         span.textContent = character;
         span.style.animationDelay = `${index * 70}ms`;
-
         dateElement.appendChild(span);
       });
     }
@@ -1540,9 +1320,6 @@
     function drawUnderline(line) {
       return new Promise(resolve => {
         line.classList.add("line-drawn");
-
-        // Линия полностью прорисовывается за 1.1 секунды
-
         setTimeout(resolve, 1100);
       });
     }
@@ -1553,113 +1330,115 @@
 
     function attachPhoto(photo) {
       return new Promise(resolve => {
-
         photo.classList.add("attached");
-
         setTimeout(() => {
           photo.classList.add("pressed");
-
           setTimeout(() => {
             photo.classList.remove("pressed");
             resolve();
           }, 350);
-
         }, 1200);
       });
     }
 
     /* =========================
-       ПОСЛЕДОВАТЕЛЬНОЕ ПОЯВЛЕНИЕ
+       УТИЛИТА
     ========================= */
 
     function wait(ms) {
       return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    async function animateInvitation() {
-      invitation.classList.add("visible");
-      await wait(450);
+    /* =========================
+       ВЕРХНЯЯ ЧАСТЬ — ОТРАБАТЫВАЕТ СРАЗУ
+    ========================= */
 
-      inviteCopy.classList.add("visible");
-      await wait(850);
-
-      weddingDate.classList.add("visible");
-      await wait(700);
-
-      signatureBlock.classList.add("visible");
-      await wait(350);
-      await drawUnderline(signatureLine);
-      await wait(250);
-      signatureName.classList.add("visible");
-      await wait(750);
-
-      ultrasoundNote.classList.add("visible");
-    }
-
-    async function animateMainScreen() {
-
+    async function animateInitialSequence() {
       // 1. Заголовок
-
       cardTitle.classList.add("show");
-      await wait(1400);
+      await wait(1200);
 
       // 2. Дата выписки
-
       cardSubtitle.classList.add("show");
       animateDate();
-      await wait(1800);
+      await wait(1400);
 
-      // 3. Подпись лечащего врача
-
+      // 3. Лечащий врач
       doctorLabel.classList.add("show");
-      await wait(650);
-
-      // 4. Сначала появляется линия врача
-
+      await wait(500);
       await drawUnderline(doctorLine);
       await wait(200);
-
-      // 5. Затем печатается имя врача
-
       await typeName(doctorName, "Сергей", 220);
-      await wait(450);
+      await wait(400);
 
-      // 6. Подпись пациента
-
+      // 4. Пациент
       patientLabel.classList.add("show");
-      await wait(650);
-
-      // 7. Сначала появляется линия пациента
-
+      await wait(500);
       await drawUnderline(patientLine);
       await wait(200);
-
-      // 8. Затем печатается имя пациента
-
       await typeName(patientName, "Ольга", 220);
-      await wait(700);
-
-      // 9. Прикрепляется фотография врача
-
-      await attachPhoto(doctorPhoto);
       await wait(500);
 
-      // 10. Прикрепляется фотография пациента
-
+      // 5. Фотографии
+      await attachPhoto(doctorPhoto);
+      await wait(400);
       await attachPhoto(patientPhoto);
-      await wait(900);
+      await wait(700);
 
-      // 11. Появляется диагноз
-
+      // 6. Диагноз
       diagnosis.classList.add("show");
-      await wait(1500);
+      await wait(1200);
 
-      // 12. Печать совместимости появляется мягко после диагноза
+      // 7. Штамп
       stamp.classList.add("visible");
-      await wait(1100);
+    }
 
-      // 13. Карточка даты и приглашение
-      await animateInvitation();
+    /* ============================================================
+       НИЖНЯЯ ЧАСТЬ — ПОЯВЛЯЕТСЯ ПРИ ВИДИМОСТИ (IntersectionObserver)
+    ============================================================ */
+
+    async function animateInvitationBlock() {
+      invitation.classList.add("visible");
+      await wait(350);
+
+      inviteCopy.classList.add("visible");
+      await wait(750);
+
+      weddingDate.classList.add("visible");
+      await wait(600);
+
+      signatureBlock.classList.add("visible");
+      await wait(300);
+      await drawUnderline(signatureLine);
+      await wait(200);
+      signatureName.classList.add("visible");
+    }
+
+    function setupScrollObservers() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          const target = entry.target;
+
+          if (target === invitation) {
+            animateInvitationBlock();
+          } else if (target === ultrasoundNote) {
+            ultrasoundNote.classList.add("visible");
+          } else if (target === venue) {
+            venue.classList.add("visible");
+          }
+
+          observer.unobserve(target);
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -12% 0px"
+      });
+
+      observer.observe(invitation);
+      observer.observe(ultrasoundNote);
+      observer.observe(venue);
     }
 
     /* =========================
@@ -1670,8 +1449,12 @@
 
     function startAnimation() {
       if (started) return;
-
       started = true;
+
+      // Фиксируем страницу сверху и блокируем прокрутку во время интро
+      window.scrollTo(0, 0);
+      document.documentElement.classList.add("locked");
+      document.body.classList.add("locked");
 
       startScreen.classList.add("hide");
 
@@ -1680,23 +1463,14 @@
 
       drawLine(leftLine, leftLength, ECG_DURATION);
       drawLine(rightLine, rightLength, ECG_DURATION);
-
-      drawLine(
-        heart,
-        heartLength,
-        HEART_DURATION,
-        HEART_DELAY
-      );
+      drawLine(heart, heartLength, HEART_DURATION, HEART_DELAY);
 
       const fadeStart =
-        Math.max(
-          ECG_DURATION,
-          HEART_DELAY + HEART_DURATION
-        ) + PAUSE_BEFORE_FADE;
+        Math.max(ECG_DURATION, HEART_DELAY + HEART_DURATION) +
+        PAUSE_BEFORE_FADE;
 
       setTimeout(() => {
         stopTextAnimation();
-
         fadeOutSound(FADE_DURATION);
 
         intro.classList.add("fade-out");
@@ -1705,8 +1479,16 @@
         setTimeout(() => {
           mainScreen.classList.add("visible");
 
-          setTimeout(animateMainScreen, 300);
+          // Разблокируем прокрутку и гарантированно ставим страницу наверх
+          document.documentElement.classList.remove("locked");
+          document.body.classList.remove("locked");
+          window.scrollTo(0, 0);
 
+          // Запускаем верхнюю анимацию
+          animateInitialSequence();
+
+          // Вешаем наблюдатели на нижние блоки
+          setupScrollObservers();
         }, 700);
 
       }, fadeStart);
@@ -1727,7 +1509,6 @@
 
 </body>
 </html>
-
 
 
 
