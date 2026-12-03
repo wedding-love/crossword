@@ -38,7 +38,6 @@
       background: #fff;
     }
 
-    /* блокируем прокрутку пока идёт интро */
     html.locked,
     body.locked {
       overflow: hidden;
@@ -535,7 +534,7 @@
     }
 
     /* ============================================================
-       «КОНСИЛИУМ ВРАЧЕЙ» + линия — по логике «Лечащего врача»
+       «КОНСИЛИУМ ВРАЧЕЙ» + линия
     ============================================================ */
 
     .invitation-bottom {
@@ -709,6 +708,7 @@
 
     /* ============================================================
        МЕСТО ПРОВЕДЕНИЯ (локация)
+       Каждый элемент появляется отдельно и плавно
     ============================================================ */
 
     .venue {
@@ -717,12 +717,17 @@
       margin: 52px auto 0;
       padding: 20px 0 12px;
       text-align: center;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 1.1s ease, transform 1.2s cubic-bezier(.22,.7,.2,1);
     }
 
-    .venue.visible {
+    .venue-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 1s ease,
+        transform 1.15s cubic-bezier(.22,.7,.2,1);
+    }
+
+    .venue-reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -748,12 +753,13 @@
       background: #fff;
       border: 1px solid #eee;
       box-shadow: 0 2px 8px rgba(0,0,0,.13);
-      opacity: 0;
-      transform: translateY(12px) rotate(-1deg) scale(.96);
-      transition: opacity 1s ease .15s, transform 1.3s cubic-bezier(.22,.7,.2,1) .15s;
+      transform: translateY(14px) rotate(-1deg) scale(.96);
+      transition:
+        opacity 1.1s ease,
+        transform 1.35s cubic-bezier(.22,.7,.2,1);
     }
 
-    .venue.visible .venue-photo-wrap {
+    .venue-photo-wrap.venue-reveal.visible {
       opacity: 1;
       transform: translateY(0) rotate(-2deg) scale(1);
     }
@@ -770,7 +776,7 @@
     .venue-name {
       margin-top: 24px;
       font-family: "Denistina", cursive;
-      font-size: clamp(30px, 7vw, 42px);
+      font-size: clamp(34px, 8vw, 46px);
       line-height: 1.1;
       color: var(--black);
     }
@@ -797,7 +803,20 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background .3s ease, color .3s ease, transform .25s ease;
+      transition:
+        opacity .9s ease,
+        transform .9s cubic-bezier(.22,.7,.2,1),
+        background .3s ease,
+        color .3s ease;
+    }
+
+    .venue-map-btn.venue-reveal {
+      transform: translateY(14px);
+    }
+
+    .venue-map-btn.venue-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .venue-map-btn:hover {
@@ -843,7 +862,7 @@
       .venue-title { font-size: 23px; }
       .venue-hint { font-size: 13px; }
       .venue-photo-wrap { width: 80%; margin-top: 20px; }
-      .venue-name { font-size: clamp(26px, 7vw, 34px); }
+      .venue-name { font-size: clamp(30px, 8vw, 38px); }
       .venue-address { font-size: 14px; }
       .venue-map-btn { font-size: 14px; padding: 10px 20px; }
 
@@ -929,12 +948,12 @@
       <div class="diagnosis reveal" id="diagnosis">
 
         <h2 class="diagnosis-title">
-          Хроническая симпатия
+          Основной диагноз
         </h2>
 
         <div class="diagnosis-line">
           <span class="diagnosis-text">
-            Взаимная любовь
+            Хроническая симпатия
           </span>
         </div>
 
@@ -981,22 +1000,26 @@
 
         <!-- МЕСТО ПРОВЕДЕНИЯ -->
         <div class="venue" id="venue" aria-label="Место проведения">
-          <h2 class="venue-title">Место проведения</h2>
-          <p class="venue-hint">Рекомендовано продолжить лечение здесь</p>
 
-          <div class="venue-photo-wrap">
+          <h2 class="venue-title venue-reveal">Место проведения</h2>
+
+          <p class="venue-hint venue-reveal">Рекомендовано продолжить лечение здесь</p>
+
+          <div class="venue-photo-wrap venue-reveal">
             <img src="./Изображение 4.jpeg" alt="Ресторан, где пройдёт торжество">
           </div>
 
-          <p class="venue-name">Ресторан «Название»</p>
-          <p class="venue-address">г. Москва, ул. Примерная, д. 1</p>
+          <p class="venue-name venue-reveal">LovesMe</p>
 
-          <a class="venue-map-btn"
+          <p class="venue-address venue-reveal">г. Москва, ул. Примерная, д. 1</p>
+
+          <a class="venue-map-btn venue-reveal"
              href="https://yandex.ru/maps/?text=АДРЕС_РЕСТОРАНА"
              target="_blank"
              rel="noopener">
             Показать на карте
           </a>
+
         </div>
 
       </section>
@@ -1350,7 +1373,7 @@
     }
 
     /* =========================
-       ВЕРХНЯЯ ЧАСТЬ — ОТРАБАТЫВАЕТ СРАЗУ
+       ВЕРХНЯЯ ЧАСТЬ — СРАЗУ ПОСЛЕ ОТКРЫТИЯ
     ========================= */
 
     async function animateInitialSequence() {
@@ -1394,7 +1417,7 @@
     }
 
     /* ============================================================
-       НИЖНЯЯ ЧАСТЬ — ПОЯВЛЯЕТСЯ ПРИ ВИДИМОСТИ (IntersectionObserver)
+       НИЖНЯЯ ЧАСТЬ — ПРИ ВИДИМОСТИ (IntersectionObserver)
     ============================================================ */
 
     async function animateInvitationBlock() {
@@ -1414,6 +1437,16 @@
       signatureName.classList.add("visible");
     }
 
+    /* Мягкое последовательное появление блока «Место проведения» */
+    async function animateVenueBlock() {
+      const items = venue.querySelectorAll(".venue-reveal");
+
+      for (const item of items) {
+        item.classList.add("visible");
+        await wait(420);
+      }
+    }
+
     function setupScrollObservers() {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1426,7 +1459,7 @@
           } else if (target === ultrasoundNote) {
             ultrasoundNote.classList.add("visible");
           } else if (target === venue) {
-            venue.classList.add("visible");
+            animateVenueBlock();
           }
 
           observer.unobserve(target);
@@ -1484,10 +1517,10 @@
           document.body.classList.remove("locked");
           window.scrollTo(0, 0);
 
-          // Запускаем верхнюю анимацию
+          // Верхняя часть запускается сразу
           animateInitialSequence();
 
-          // Вешаем наблюдатели на нижние блоки
+          // Нижние блоки ждут прокрутки
           setupScrollObservers();
         }, 700);
 
@@ -1509,7 +1542,6 @@
 
 </body>
 </html>
-
 
 
 
