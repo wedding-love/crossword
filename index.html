@@ -1581,7 +1581,7 @@
         <h2
           class="invitation-title anim"
           id="invitationTitle"
-          style="--from: translateY(-40px); --to: translateY(0);"
+          style="--from: translateX(-60px) rotate(-3deg); --to: translateX(0) rotate(0);"
         >Дорогие близкие!</h2>
 
         <p
@@ -1831,7 +1831,7 @@
               <span class="form-label">Сможете ли вы присутствовать?</span>
               <div class="form-options">
                 <label class="form-radio">
-                  <input type="radio" name="attendance" value="yes" checked>
+                  <input type="radio" name="attendance" value="yes">
                   <span class="form-radio-mark"></span>
                   <span class="form-radio-text">Да, с радостью</span>
                 </label>
@@ -2345,7 +2345,7 @@
       invitation.classList.add("visible");
       await wait(700);
 
-      // 2. Заголовок сверху вниз
+      // 2. Заголовок — выезжает сбоку
       invitationTitle.classList.add("visible");
       await wait(1100);
 
