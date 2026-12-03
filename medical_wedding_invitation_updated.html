@@ -1,0 +1,1435 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>История болезни: любовь</title>
+
+  <style>
+    @font-face {
+      font-family: "Literature Decor";
+      src: url("./Literature-Decor.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Denistina";
+      src: url("./denistina_en.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --black: #292727;
+      --gray: #777;
+      --red: #a52c35;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: #fff;
+    }
+
+    body {
+      color: var(--black);
+      font-family: "Literature Decor", serif;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       СТАРТОВЫЙ ЭКРАН
+    ========================= */
+
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: #fff;
+      background: #000;
+      cursor: pointer;
+
+      transition: opacity 1.2s ease;
+    }
+
+    .start-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .start-content {
+      padding: 24px;
+      text-align: center;
+      animation: startAppear 1.5s ease both;
+    }
+
+    .start-title {
+      font-size: clamp(24px, 5vw, 32px);
+      line-height: 1.4;
+    }
+
+    .start-subtitle {
+      margin-top: 20px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      opacity: .65;
+      animation: gentlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes startAppear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: .45; }
+      50% { opacity: .9; }
+    }
+
+    /* =========================
+       КАРДИОГРАММА
+    ========================= */
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #000;
+      opacity: 1;
+
+      transition: opacity 2.4s ease;
+    }
+
+    .intro.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .heartbeat {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      transform: translate(-50%, -50%);
+    }
+
+    .heartbeat path {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 1.8px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .text-container {
+      position: absolute;
+      top: calc(50% + 150px);
+      left: 0;
+      width: 100%;
+      padding: 0 20px;
+
+      display: flex;
+      justify-content: center;
+
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .story-text {
+      max-width: 90%;
+      color: #fff;
+      font-size: clamp(18px, 3vw, 24px);
+      line-height: 1.5;
+
+      opacity: 0;
+      transform: translateY(8px);
+
+      transition:
+        opacity .8s ease,
+        transform .8s ease;
+    }
+
+    .story-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       БЕЛЫЙ ПЕРЕХОД
+    ========================= */
+
+    .white-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+
+      transition: opacity 2.4s ease;
+    }
+
+    .white-screen.visible {
+      opacity: 1;
+    }
+
+    /* =========================
+       ГЛАВНЫЙ ЭКРАН
+    ========================= */
+
+    .main-screen {
+      position: relative;
+      z-index: 1;
+
+      width: 100%;
+      min-height: 100svh;
+
+      display: flex;
+      justify-content: center;
+
+      background: #fff;
+      opacity: 0;
+      visibility: hidden;
+
+      transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+    }
+
+    .main-screen.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .medical-card {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100svh;
+
+      padding: 35px 24px 40px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      background: #fff;
+    }
+
+    /* =========================
+       ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ
+    ========================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+
+      transition:
+        opacity 1.2s ease,
+        transform 1.2s var(--ease);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       ЗАГОЛОВКИ
+    ========================= */
+
+    .card-title {
+      max-width: 100%;
+      text-align: center;
+
+      font-size: clamp(30px, 7vw, 42px);
+      font-weight: normal;
+      line-height: 1.15;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+
+    .card-subtitle {
+      margin-top: 22px;
+      max-width: 340px;
+
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    /* Анимация даты */
+
+    .date-character {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(7px);
+
+      animation: dateAppear .5s ease forwards;
+    }
+
+    @keyframes dateAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       СТРОКИ ВРАЧА И ПАЦИЕНТА
+    ========================= */
+
+    .patient-info {
+      width: 100%;
+      margin-top: 30px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-row {
+      width: 100%;
+
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .info-label {
+      flex-shrink: 0;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    /* Контейнер линии */
+
+    .info-line {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 29px;
+    }
+
+    /* Линия прорисовывается слева направо */
+
+    .info-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+
+      width: 0;
+      height: 1px;
+
+      background: var(--gray);
+
+      transition: width 1.1s var(--ease);
+    }
+
+    .info-line.line-drawn::after {
+      width: 100%;
+    }
+
+    /* Рукописное имя */
+
+    .handwriting {
+      position: absolute;
+      left: 8px;
+      bottom: -7px;
+
+      font-family: "Denistina", cursive;
+      font-size: 36px;
+      line-height: 1.1;
+      white-space: nowrap;
+      color: var(--black);
+
+      opacity: 0;
+
+      transition: opacity .3s ease;
+    }
+
+    .handwriting.visible {
+      opacity: 1;
+    }
+
+    /* Курсор печати */
+
+    .handwriting.typing::after {
+      content: "";
+      display: inline-block;
+
+      width: 1px;
+      height: .8em;
+      margin-left: 2px;
+
+      background: currentColor;
+      vertical-align: middle;
+
+      animation: cursorBlink .7s steps(2) infinite;
+    }
+
+    @keyframes cursorBlink {
+      50% { opacity: 0; }
+    }
+
+    /* =========================
+       ФОТОГРАФИИ
+    ========================= */
+
+    .photos {
+      width: 100%;
+      max-width: 440px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      margin-top: 38px;
+      margin-bottom: 45px;
+    }
+
+    .photo-card {
+      position: relative;
+      width: 50%;
+      aspect-ratio: .78;
+
+      padding: 7px;
+      overflow: hidden;
+
+      background: #fff;
+      border: 1px solid #eee;
+
+      box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
+
+      opacity: 0;
+      transform: translateY(-45px) rotate(0deg) scale(1.04);
+
+      transition:
+        opacity .6s ease,
+        transform 1.5s var(--ease),
+        box-shadow 1.2s ease;
+    }
+
+    .photo-card:first-child {
+      transform: translateY(-45px) rotate(-5deg) scale(1.04);
+    }
+
+    .photo-card:last-child {
+      transform: translateY(-45px) rotate(4deg) scale(1.04);
+    }
+
+    .photo-card.attached {
+      opacity: 1;
+      transform: translateY(0) rotate(-5deg) scale(1);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .13);
+    }
+
+    .photo-card:last-child.attached {
+      transform: translateY(0) rotate(4deg) scale(1);
+    }
+
+    /* Эффект прижатия фотографии */
+
+    .photo-card.pressed {
+      transform: translateY(2px) rotate(-4.5deg) scale(.99);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    }
+
+    .photo-card:last-child.pressed {
+      transform: translateY(2px) rotate(3.5deg) scale(.99);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+      object-position: center;
+
+      background: #f5f5f5;
+    }
+
+    /* =========================
+       ДИАГНОЗ
+    ========================= */
+
+    .diagnosis {
+      width: 100%;
+      margin-top: auto;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .diagnosis-title {
+      width: 100%;
+      text-align: center;
+
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: normal;
+      text-transform: uppercase;
+    }
+
+    .diagnosis-line {
+      position: relative;
+      width: 100%;
+      height: 42px;
+      margin-top: 10px;
+      border-bottom: 1px solid var(--gray);
+    }
+
+    .diagnosis-text {
+      position: absolute;
+      left: 50%;
+      bottom: -9px;
+
+      transform: translateX(-50%);
+
+      font-family: "Denistina", cursive;
+      font-size: clamp(27px, 7vw, 39px);
+      white-space: nowrap;
+      color: var(--black);
+    }
+
+    /* =========================
+       ШТАМП
+    ========================= */
+
+    .stamp {
+      align-self: flex-end;
+      margin-top: 38px;
+      margin-right: 10px;
+
+      padding: 10px 14px;
+
+      border: 3px solid var(--red);
+      border-radius: 5px;
+      color: var(--red);
+
+      font-size: clamp(17px, 4.5vw, 24px);
+      line-height: 1.1;
+      text-align: center;
+      text-transform: uppercase;
+
+      opacity: 0;
+      transform: translateY(-20px) rotate(-8deg) scale(1.15);
+
+      transition:
+        opacity .3s ease,
+        transform .55s var(--ease);
+    }
+
+    .stamp.visible {
+      opacity: 1;
+      transform: translateY(0) rotate(-8deg) scale(1);
+    }
+
+    /* =========================
+       ПРИГЛАШЕНИЕ И ДАТА
+    ========================= */
+
+    .invitation {
+      width: 100%;
+      margin-top: 48px;
+      padding: 26px 20px 30px;
+      border: 1px solid #e8e4e1;
+      position: relative;
+      background: linear-gradient(145deg, #fff 0%, #fdfcfb 100%);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1.1s ease, transform 1.1s var(--ease);
+    }
+
+    .invitation.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-kicker {
+      color: var(--red);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .prescription-heading {
+      margin-top: 12px;
+      font-size: 19px;
+      font-weight: normal;
+      letter-spacing: .5px;
+    }
+
+    .prescription-date {
+      margin: 20px auto 0;
+      padding: 18px 12px 16px;
+      max-width: 290px;
+      border: 1px solid #d9d3cf;
+      position: relative;
+    }
+
+    .prescription-date::before,
+    .prescription-date::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 38px;
+      height: 1px;
+      background: var(--red);
+      transform: translateX(-50%) scaleX(0);
+      transition: transform .8s var(--ease);
+    }
+
+    .prescription-date::before { top: -1px; }
+    .prescription-date::after { bottom: -1px; }
+
+    .prescription-date.open::before,
+    .prescription-date.open::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .date-caption {
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .wedding-date {
+      margin-top: 9px;
+      color: var(--red);
+      font-size: clamp(26px, 7vw, 35px);
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .wedding-time {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .invite-copy {
+      margin-top: 28px;
+      font-size: 16px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .invite-copy p {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .8s ease, transform .8s var(--ease);
+    }
+
+    .invite-copy p + p { margin-top: 8px; }
+
+    .invite-copy p.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-stamp {
+      width: 118px;
+      height: 118px;
+      margin: 30px auto 0;
+      border: 2px solid var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      position: relative;
+      transform: rotate(-12deg) scale(.7);
+      opacity: 0;
+      transition: opacity .5s ease, transform .75s var(--ease);
+    }
+
+    .invitation-stamp::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--red);
+      border-radius: 50%;
+    }
+
+    .invitation-stamp.visible {
+      opacity: 1;
+      transform: rotate(-12deg) scale(1);
+    }
+
+    .stamp-inner {
+      font-size: 16px;
+      line-height: 1.35;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .stamp-heart {
+      display: block;
+      margin-top: 3px;
+      font-size: 18px;
+    }
+
+    /* =========================
+       МОБИЛЬНАЯ АДАПТАЦИЯ
+    ========================= */
+
+    @media (max-width: 480px) {
+      .medical-card {
+        padding: 28px 20px 35px;
+      }
+
+      .card-title {
+        font-size: 30px;
+      }
+
+      .card-subtitle {
+        margin-top: 18px;
+        font-size: 15px;
+      }
+
+      .patient-info {
+        margin-top: 25px;
+        gap: 18px;
+      }
+
+      .info-label {
+        font-size: 14px;
+      }
+
+      .handwriting {
+        font-size: 32px;
+      }
+
+      .photos {
+        gap: 10px;
+        margin-top: 32px;
+        margin-bottom: 40px;
+      }
+
+      .photo-card {
+        padding: 5px;
+      }
+
+      .diagnosis-title {
+        font-size: 23px;
+      }
+
+      .diagnosis-text {
+        font-size: 29px;
+      }
+
+      .stamp {
+        margin-top: 32px;
+        margin-right: 4px;
+        padding: 8px 11px;
+        font-size: 18px;
+      }
+
+      .invitation {
+        margin-top: 38px;
+        padding: 22px 14px 26px;
+      }
+
+      .invite-copy {
+        font-size: 15px;
+      }
+
+      .invitation-stamp {
+        width: 108px;
+        height: 108px;
+      }
+
+      .heartbeat {
+        width: 165%;
+      }
+
+      .text-container {
+        top: calc(50% + 110px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+
+  <main class="main-screen" id="mainScreen">
+    <section class="medical-card">
+
+      <h1 class="card-title reveal" id="cardTitle">
+        История болезни:<br>
+        любовь
+      </h1>
+
+      <p class="card-subtitle reveal" id="cardSubtitle">
+        Выписка от <span id="dateText">21.03.2027</span>
+      </p>
+
+      <!-- ЛЕЧАЩИЙ ВРАЧ -->
+
+      <div class="patient-info">
+
+        <div class="info-row">
+          <span class="info-label reveal" id="doctorLabel">
+            Лечащий врач:
+          </span>
+
+          <div class="info-line" id="doctorLine">
+            <span class="handwriting" id="doctorName"></span>
+          </div>
+        </div>
+
+        <!-- ПАЦИЕНТ -->
+
+        <div class="info-row">
+          <span class="info-label reveal" id="patientLabel">
+            Пациент:
+          </span>
+
+          <div class="info-line" id="patientLine">
+            <span class="handwriting" id="patientName"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ФОТОГРАФИИ -->
+
+      <div class="photos">
+
+        <div class="photo-card" id="doctorPhoto">
+          <img
+            src="./Изображение 67.jpeg"
+            alt="Бейдж лечащего врача Сергея"
+          >
+        </div>
+
+        <div class="photo-card" id="patientPhoto">
+          <img
+            src="./Изображение 66.jpeg"
+            alt="Бейдж пациента Ольги"
+          >
+        </div>
+
+      </div>
+
+      <!-- ДИАГНОЗ -->
+
+      <div class="diagnosis reveal" id="diagnosis">
+
+        <h2 class="diagnosis-title">
+          Основное заболевание
+        </h2>
+
+        <div class="diagnosis-line">
+          <span class="diagnosis-text">
+            Взаимная любовь
+          </span>
+        </div>
+
+      </div>
+
+      <!-- ШТАМП -->
+
+      <div class="stamp" id="stamp">
+        Совместимость<br>
+        подтверждена
+      </div>
+
+      <!-- ПРИГЛАШЕНИЕ НА СВАДЬБУ -->
+      <section class="invitation" id="invitation" aria-label="Приглашение на свадьбу">
+        <div class="invitation-kicker">Назначение подтверждено</div>
+        <h2 class="prescription-heading">Дата главного события</h2>
+
+        <div class="prescription-date" id="prescriptionDate">
+          <div class="date-caption">Дата свадьбы</div>
+          <div class="wedding-date" id="weddingDate">21.03.2027</div>
+          <div class="wedding-time">Время: [укажите время]</div>
+        </div>
+
+        <div class="invite-copy" id="inviteCopy">
+          <p>Дорогие наши близкие!</p>
+          <p>Мы нашли друг в друге самое лучшее лекарство — любовь.</p>
+          <p>И теперь хотим начать новую главу нашей истории вместе с вами.</p>
+          <p>Будем счастливы разделить этот особенный день с вами!</p>
+        </div>
+
+        <div class="invitation-stamp" id="invitationStamp" aria-label="Вы приглашены">
+          <div class="stamp-inner">
+            Вы<br>приглашены
+            <span class="stamp-heart">♥</span>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- БЕЛЫЙ ПЕРЕХОД -->
+
+  <div class="white-screen" id="whiteScreen"></div>
+
+  <!-- КАРДИОГРАММА -->
+
+  <div class="intro" id="intro">
+
+    <svg
+      class="heartbeat"
+      viewBox="0 0 1000 300"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+    >
+
+      <path
+        id="leftLine"
+        d="
+          M -20 150
+          L 120 150
+          L 145 150
+          L 155 140
+          L 165 160
+          L 180 130
+          L 195 150
+          L 210 150
+          L 225 145
+          L 240 160
+          L 255 125
+          L 275 175
+          L 290 150
+          L 315 150
+          L 330 145
+          L 340 155
+          L 350 140
+          L 365 150
+          L 400 150
+        "
+      />
+
+      <path
+        id="rightLine"
+        d="
+          M 1020 150
+          L 880 150
+          L 855 150
+          L 845 140
+          L 835 160
+          L 820 130
+          L 805 150
+          L 790 150
+          L 775 145
+          L 760 160
+          L 745 125
+          L 725 175
+          L 710 150
+          L 685 150
+          L 670 145
+          L 660 155
+          L 650 140
+          L 635 150
+          L 600 150
+        "
+      />
+
+      <path
+        id="heart"
+        d="
+          M 400 150
+          C 370 130, 370 80, 400 55
+          C 430 30, 470 45, 500 75
+          C 530 45, 570 30, 600 55
+          C 630 80, 630 130, 600 150
+          C 575 185, 535 220, 500 245
+          C 465 220, 425 185, 400 150
+          Z
+        "
+      />
+
+    </svg>
+
+    <div class="text-container">
+      <div class="story-text" id="storyText"></div>
+    </div>
+
+  </div>
+
+  <!-- СТАРТОВЫЙ ЭКРАН -->
+
+  <div class="start-screen" id="startScreen">
+    <div class="start-content">
+
+      <div class="start-title">
+        История нашей любви
+      </div>
+
+      <div class="start-subtitle">
+        Коснитесь экрана
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ЗВУК -->
+
+  <audio
+    id="heartbeatSound"
+    src="./stuk_serdca_-_zvuk_serdcebieniya.mp3"
+    preload="auto"
+    loop
+  ></audio>
+
+  <script>
+    /* =========================
+       НАСТРОЙКИ
+    ========================= */
+
+    const ECG_DURATION = 5700;
+    const HEART_DELAY = 3900;
+    const HEART_DURATION = 3000;
+
+    const PAUSE_BEFORE_FADE = 1500;
+    const FADE_DURATION = 2400;
+
+    const SOUND_VOLUME = 0.6;
+
+    /* =========================
+       ЭЛЕМЕНТЫ
+    ========================= */
+
+    const intro = document.getElementById("intro");
+    const whiteScreen = document.getElementById("whiteScreen");
+    const startScreen = document.getElementById("startScreen");
+    const mainScreen = document.getElementById("mainScreen");
+
+    const storyText = document.getElementById("storyText");
+    const sound = document.getElementById("heartbeatSound");
+
+    const leftLine = document.getElementById("leftLine");
+    const rightLine = document.getElementById("rightLine");
+    const heart = document.getElementById("heart");
+
+    const cardTitle = document.getElementById("cardTitle");
+    const cardSubtitle = document.getElementById("cardSubtitle");
+
+    const doctorLabel = document.getElementById("doctorLabel");
+    const patientLabel = document.getElementById("patientLabel");
+
+    const doctorLine = document.getElementById("doctorLine");
+    const patientLine = document.getElementById("patientLine");
+
+    const doctorName = document.getElementById("doctorName");
+    const patientName = document.getElementById("patientName");
+
+    const doctorPhoto = document.getElementById("doctorPhoto");
+    const patientPhoto = document.getElementById("patientPhoto");
+
+    const diagnosis = document.getElementById("diagnosis");
+    const stamp = document.getElementById("stamp");
+    const invitation = document.getElementById("invitation");
+    const prescriptionDate = document.getElementById("prescriptionDate");
+    const inviteParagraphs = [...document.querySelectorAll("#inviteCopy p")];
+    const invitationStamp = document.getElementById("invitationStamp");
+
+    /* =========================
+       ТЕКСТ КАРДИОГРАММЫ
+    ========================= */
+
+    const messages = [
+      "Поступил необычный сигнал…",
+      "Сердцебиение учащается…",
+      "Обнаружено учащённое сердцебиение",
+      "Причина — любовь",
+      "Диагноз: счастье",
+      "Рекомендация: пожениться",
+      "Назначена дата свадьбы"
+    ];
+
+    /* =========================
+       РИСОВАНИЕ ЛИНИЙ
+    ========================= */
+
+    function prepareLine(path) {
+      const length = path.getTotalLength();
+
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+
+      return length;
+    }
+
+    const leftLength = prepareLine(leftLine);
+    const rightLength = prepareLine(rightLine);
+    const heartLength = prepareLine(heart);
+
+    function drawLine(path, length, duration, delay = 0) {
+      path.animate(
+        [
+          { strokeDashoffset: length },
+          { strokeDashoffset: 0 }
+        ],
+        {
+          duration,
+          delay,
+          easing: "linear",
+          fill: "forwards"
+        }
+      );
+    }
+
+    /* =========================
+       ТЕКСТ КАРДИОГРАММЫ
+    ========================= */
+
+    let textIndex = 0;
+    let textInterval = null;
+    let textTimeout = null;
+
+    function showText() {
+      storyText.classList.remove("visible");
+
+      textTimeout = setTimeout(() => {
+        storyText.textContent = messages[textIndex];
+        storyText.classList.add("visible");
+
+        textIndex = (textIndex + 1) % messages.length;
+      }, 400);
+    }
+
+    function startTextAnimation() {
+      showText();
+      textInterval = setInterval(showText, 1000);
+    }
+
+    function stopTextAnimation() {
+      clearInterval(textInterval);
+      clearTimeout(textTimeout);
+      storyText.classList.remove("visible");
+    }
+
+    /* =========================
+       ЗВУК СЕРДЦЕБИЕНИЯ
+    ========================= */
+
+    async function startSound() {
+      sound.volume = SOUND_VOLUME;
+
+      try {
+        await sound.play();
+      } catch (error) {
+        console.log("Звук не удалось запустить:", error);
+      }
+    }
+
+    function fadeOutSound(duration) {
+      const startVolume = sound.volume;
+      const startTime = performance.now();
+
+      function fadeFrame(now) {
+        const progress = Math.min(
+          (now - startTime) / duration,
+          1
+        );
+
+        sound.volume = startVolume * (1 - progress);
+
+        if (progress < 1) {
+          requestAnimationFrame(fadeFrame);
+        } else {
+          sound.pause();
+          sound.currentTime = 0;
+          sound.volume = SOUND_VOLUME;
+        }
+      }
+
+      requestAnimationFrame(fadeFrame);
+    }
+
+    /* =========================
+       ПЕЧАТАЮЩАЯ МАШИНКА
+    ========================= */
+
+    function typeName(element, text, speed = 180) {
+      element.textContent = "";
+      element.classList.add("visible", "typing");
+
+      let index = 0;
+
+      return new Promise(resolve => {
+        function typeNextCharacter() {
+          if (index < text.length) {
+            element.textContent += text[index];
+            index++;
+
+            setTimeout(typeNextCharacter, speed);
+          } else {
+            element.classList.remove("typing");
+            resolve();
+          }
+        }
+
+        typeNextCharacter();
+      });
+    }
+
+    /* =========================
+       АНИМАЦИЯ ДАТЫ
+    ========================= */
+
+    function animateDate() {
+      const dateElement = document.getElementById("dateText");
+      const date = dateElement.textContent;
+
+      dateElement.textContent = "";
+
+      [...date].forEach((character, index) => {
+        const span = document.createElement("span");
+
+        span.className = "date-character";
+        span.textContent = character;
+        span.style.animationDelay = `${index * 70}ms`;
+
+        dateElement.appendChild(span);
+      });
+    }
+
+    /* =========================
+       АНИМАЦИЯ ПОДЧЁРКИВАНИЯ
+    ========================= */
+
+    function drawUnderline(line) {
+      return new Promise(resolve => {
+        line.classList.add("line-drawn");
+
+        // Линия полностью прорисовывается за 1.1 секунды
+
+        setTimeout(resolve, 1100);
+      });
+    }
+
+    /* =========================
+       ПОЯВЛЕНИЕ ФОТОГРАФИЙ
+    ========================= */
+
+    function attachPhoto(photo) {
+      return new Promise(resolve => {
+
+        photo.classList.add("attached");
+
+        setTimeout(() => {
+          photo.classList.add("pressed");
+
+          setTimeout(() => {
+            photo.classList.remove("pressed");
+            resolve();
+          }, 350);
+
+        }, 1200);
+      });
+    }
+
+    /* =========================
+       ПОСЛЕДОВАТЕЛЬНОЕ ПОЯВЛЕНИЕ
+    ========================= */
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function animateInvitation() {
+      invitation.classList.add("visible");
+      await wait(450);
+
+      prescriptionDate.classList.add("open");
+      await wait(450);
+
+      // Появление текста приглашения по абзацам
+      for (const paragraph of inviteParagraphs) {
+        paragraph.classList.add("visible");
+        await wait(520);
+      }
+
+      await wait(350);
+      invitationStamp.classList.add("visible");
+    }
+
+    async function animateMainScreen() {
+
+      // 1. Заголовок
+
+      cardTitle.classList.add("show");
+      await wait(1400);
+
+      // 2. Дата выписки
+
+      cardSubtitle.classList.add("show");
+      animateDate();
+      await wait(1800);
+
+      // 3. Подпись лечащего врача
+
+      doctorLabel.classList.add("show");
+      await wait(650);
+
+      // 4. Сначала появляется линия врача
+
+      await drawUnderline(doctorLine);
+      await wait(200);
+
+      // 5. Затем печатается имя врача
+
+      await typeName(doctorName, "Сергей", 220);
+      await wait(450);
+
+      // 6. Подпись пациента
+
+      patientLabel.classList.add("show");
+      await wait(650);
+
+      // 7. Сначала появляется линия пациента
+
+      await drawUnderline(patientLine);
+      await wait(200);
+
+      // 8. Затем печатается имя пациента
+
+      await typeName(patientName, "Ольга", 220);
+      await wait(700);
+
+      // 9. Прикрепляется фотография врача
+
+      await attachPhoto(doctorPhoto);
+      await wait(500);
+
+      // 10. Прикрепляется фотография пациента
+
+      await attachPhoto(patientPhoto);
+      await wait(900);
+
+      // 11. Появляется диагноз
+
+      diagnosis.classList.add("show");
+      await wait(1500);
+
+      // 12. Финальный штамп совместимости
+
+      stamp.classList.add("visible");
+      await wait(900);
+
+      // 13. Карточка даты и приглашение
+      await animateInvitation();
+    }
+
+    /* =========================
+       ОСНОВНАЯ АНИМАЦИЯ
+    ========================= */
+
+    let started = false;
+
+    function startAnimation() {
+      if (started) return;
+
+      started = true;
+
+      startScreen.classList.add("hide");
+
+      startSound();
+      startTextAnimation();
+
+      drawLine(leftLine, leftLength, ECG_DURATION);
+      drawLine(rightLine, rightLength, ECG_DURATION);
+
+      drawLine(
+        heart,
+        heartLength,
+        HEART_DURATION,
+        HEART_DELAY
+      );
+
+      const fadeStart =
+        Math.max(
+          ECG_DURATION,
+          HEART_DELAY + HEART_DURATION
+        ) + PAUSE_BEFORE_FADE;
+
+      setTimeout(() => {
+        stopTextAnimation();
+
+        fadeOutSound(FADE_DURATION);
+
+        intro.classList.add("fade-out");
+        whiteScreen.classList.add("visible");
+
+        setTimeout(() => {
+          mainScreen.classList.add("visible");
+
+          setTimeout(animateMainScreen, 300);
+
+        }, 700);
+
+      }, fadeStart);
+
+      setTimeout(() => {
+        intro.style.display = "none";
+        startScreen.style.display = "none";
+        whiteScreen.style.display = "none";
+      }, fadeStart + FADE_DURATION + 300);
+    }
+
+    /* =========================
+       ЗАПУСК
+    ========================= */
+
+    startScreen.addEventListener("click", startAnimation);
+  </script>
+
+</body>
+</html>
+
+
+
+
+
