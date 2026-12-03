@@ -534,13 +534,108 @@
     }
 
     /* ============================================================
+       ТАЙМИНГ — время в виде печати, затем тире и обычный текст
+    ============================================================ */
+
+    .timing {
+      width: 100%;
+      max-width: 440px;
+      margin: 40px auto 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .timing-title {
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: normal;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1s ease, transform 1.15s var(--ease);
+    }
+
+    .timing.visible .timing-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timing-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: left;
+    }
+
+    .timing-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .9s ease, transform 1.1s var(--ease);
+    }
+
+    .timing-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Печать с временем */
+    .timing-stamp {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-block;
+      min-width: 68px;
+      padding: 7px 10px;
+      border: 2px solid var(--red);
+      border-radius: 3px;
+      color: var(--red);
+      font-family: "Literature Decor", serif;
+      font-size: 14px;
+      line-height: 1;
+      letter-spacing: .5px;
+      text-align: center;
+      background: #fff;
+      transform: rotate(-4deg);
+    }
+
+    /* Внутренний тонкий контур — эффект двойной рамки печати */
+    .timing-stamp::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 1px solid var(--red);
+      border-radius: 1px;
+      opacity: .45;
+      pointer-events: none;
+    }
+
+    .timing-dash {
+      flex-shrink: 0;
+      color: var(--red);
+      font-size: 18px;
+      line-height: 1;
+      opacity: .85;
+    }
+
+    .timing-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--black);
+    }
+
+    /* ============================================================
        «КОНСИЛИУМ ВРАЧЕЙ» + линия
     ============================================================ */
 
     .invitation-bottom {
       width: 100%;
       max-width: 440px;
-      margin: 30px auto 0;
+      margin: 42px auto 0;
       display: flex;
       align-items: baseline;
       justify-content: flex-start;
@@ -601,7 +696,6 @@
 
     /* ============================================================
        МЕСТО ПРОВЕДЕНИЯ (локация)
-       Каждый элемент появляется отдельно и плавно
     ============================================================ */
 
     .venue {
@@ -741,7 +835,14 @@
       .invitation { margin-top: 38px; padding: 14px 0 8px; }
       .invite-copy { font-size: 14px; }
 
-      .invitation-bottom { gap: 7px; margin-top: 24px; }
+      .timing { margin-top: 32px; }
+      .timing-title { font-size: 23px; }
+      .timing-list { margin-top: 20px; gap: 15px; }
+      .timing-stamp { min-width: 60px; font-size: 13px; padding: 6px 8px; }
+      .timing-dash { font-size: 16px; }
+      .timing-text { font-size: 14px; }
+
+      .invitation-bottom { gap: 7px; margin-top: 34px; }
       .love-committee { font-size: 13px; }
       .signature-line { height: 29px; }
       .signature-name { font-size: clamp(24px, 6vw, 31px); left: 4px; }
@@ -860,6 +961,40 @@
 
         <div class="wedding-date" id="weddingDate">21.03.2027</div>
 
+        <!-- ТАЙМИНГ -->
+        <div class="timing" id="timing" aria-label="Тайминг мероприятия">
+          <h2 class="timing-title">Тайминг</h2>
+
+          <div class="timing-list">
+
+            <div class="timing-item">
+              <span class="timing-stamp">15:00</span>
+              <span class="timing-dash">—</span>
+              <span class="timing-text">Сбор гостей и приветственные напитки</span>
+            </div>
+
+            <div class="timing-item">
+              <span class="timing-stamp">16:00</span>
+              <span class="timing-dash">—</span>
+              <span class="timing-text">Торжественная церемония</span>
+            </div>
+
+            <div class="timing-item">
+              <span class="timing-stamp">18:00</span>
+              <span class="timing-dash">—</span>
+              <span class="timing-text">Банкет, поздравления и танцы</span>
+            </div>
+
+            <div class="timing-item">
+              <span class="timing-stamp">22:00</span>
+              <span class="timing-dash">—</span>
+              <span class="timing-text">Финальный салют и завершение вечера</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- КОНСИЛИУМ ВРАЧЕЙ + подпись -->
         <div class="invitation-bottom" id="signatureBlock">
           <div class="love-committee">Консилиум врачей</div>
           <div class="signature-line" id="signatureLine">
@@ -1055,6 +1190,7 @@
     const invitation = document.getElementById("invitation");
     const inviteCopy = document.getElementById("inviteCopy");
     const weddingDate = document.getElementById("weddingDate");
+    const timing = document.getElementById("timing");
     const signatureBlock = document.getElementById("signatureBlock");
     const signatureLine = document.getElementById("signatureLine");
     const signatureName = document.getElementById("signatureName");
@@ -1242,10 +1378,6 @@
 
     /* ============================================================
        ОЧЕРЕДНОСТЬ ЗАГРУЗКИ
-       Всё нижнее ждёт завершения верхней последовательности.
-       Это гарантирует, что «Место проведения» не появится
-       раньше, чем проигрались заголовок, врач, пациент, фото,
-       диагноз, штамп и приглашение.
     ============================================================ */
 
     let resolveInitialSequence;
@@ -1254,20 +1386,17 @@
     });
 
     /* =========================
-       ВЕРХНЯЯ ЧАСТЬ — СРАЗУ ПОСЛЕ ОТКРЫТИЯ
+       ВЕРХНЯЯ ЧАСТЬ
     ========================= */
 
     async function animateInitialSequence() {
-      // 1. Заголовок
       cardTitle.classList.add("show");
       await wait(1200);
 
-      // 2. Дата выписки
       cardSubtitle.classList.add("show");
       animateDate();
       await wait(1400);
 
-      // 3. Лечащий врач
       doctorLabel.classList.add("show");
       await wait(500);
       await drawUnderline(doctorLine);
@@ -1275,7 +1404,6 @@
       await typeName(doctorName, "Сергей", 220);
       await wait(400);
 
-      // 4. Пациент
       patientLabel.classList.add("show");
       await wait(500);
       await drawUnderline(patientLine);
@@ -1283,31 +1411,25 @@
       await typeName(patientName, "Ольга", 220);
       await wait(500);
 
-      // 5. Фотографии
       await attachPhoto(doctorPhoto);
       await wait(400);
       await attachPhoto(patientPhoto);
       await wait(700);
 
-      // 6. Диагноз
       diagnosis.classList.add("show");
       await wait(1200);
 
-      // 7. Штамп
       stamp.classList.add("visible");
       await wait(700);
 
-      // Верхняя сцена завершена — разрешаем нижним блокам стартовать
       resolveInitialSequence();
     }
 
     /* ============================================================
-       НИЖНЯЯ ЧАСТЬ — ПОЯВЛЯЕТСЯ ПРИ ВИДИМОСТИ
-       и только после завершения верхней последовательности
+       НИЖНЯЯ ЧАСТЬ — ПОЯВЛЯЕТСЯ ПРИ ВИДИМОСТИ И ПОСЛЕ ВЕРХНЕЙ
     ============================================================ */
 
     async function animateInvitationBlock() {
-      // Ждём полного завершения верхней последовательности
       await initialSequencePromise;
 
       invitation.classList.add("visible");
@@ -1317,16 +1439,27 @@
       await wait(750);
 
       weddingDate.classList.add("visible");
-      await wait(600);
+      await wait(650);
 
+      // Тайминг: сначала заголовок, затем каждая строка отдельно
+      timing.classList.add("visible");
+      await wait(400);
+
+      const timingItems = timing.querySelectorAll(".timing-item");
+      for (const item of timingItems) {
+        item.classList.add("visible");
+        await wait(420);
+      }
+      await wait(400);
+
+      // Подпись
       signatureBlock.classList.add("visible");
       await wait(300);
       await drawUnderline(signatureLine);
       await wait(200);
       signatureName.classList.add("visible");
 
-      // Даём подписи мягко устояться, и только теперь
-      // начинаем следить за «Местом проведения»
+      // Даём подписи устояться, только потом следим за локацией
       await wait(900);
       observeVenue();
     }
@@ -1361,8 +1494,7 @@
     }
 
     /* Наблюдатель за локацией — подключается только после
-       завершения анимации приглашения. Так «Место проведения»
-       физически не может появиться раньше даты и подписи. */
+       полного завершения тайминга, подписи и т.д. */
     function observeVenue() {
       const venueObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1388,7 +1520,6 @@
       if (started) return;
       started = true;
 
-      // Страница принудительно сверху, прокрутка заблокирована на время интро
       window.scrollTo(0, 0);
       document.documentElement.classList.add("locked");
       document.body.classList.add("locked");
@@ -1416,15 +1547,11 @@
         setTimeout(() => {
           mainScreen.classList.add("visible");
 
-          // Разблокируем прокрутку и гарантированно ставим страницу наверх
           document.documentElement.classList.remove("locked");
           document.body.classList.remove("locked");
           window.scrollTo(0, 0);
 
-          // Верхняя последовательность стартует сразу после открытия экрана
           animateInitialSequence();
-
-          // Наблюдатель за приглашением — включится, когда пользователь доскроллит
           setupScrollObservers();
         }, 700);
 
@@ -1446,6 +1573,5 @@
 
 </body>
 </html>
-
 
 
