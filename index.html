@@ -273,13 +273,16 @@
       text-align: center;
       font-size: clamp(30px, 7vw, 42px);
       font-weight: normal;
-      line-height: .98;
+      line-height: 1.02;
       letter-spacing: .3px;
+      margin-bottom: 0;
       text-transform: uppercase;
     }
 
     .title-line {
       display: block;
+      margin: 0;
+      padding: 0;
       opacity: 0;
       transition: opacity 1.9s ease, transform 2.1s var(--ease);
     }
@@ -293,7 +296,7 @@
     #titleLine2.show { transform: translateY(0); }
 
     .card-subtitle {
-      margin-top: 12px;
+      margin-top: 7px;
       max-width: 340px;
       text-align: center;
       font-size: 17px;
@@ -689,7 +692,17 @@
     .venue-map-btn:active { transform: translateY(0); }
 
     .venue-address,
-    .venue-map-btn { opacity: 0; }
+    .venue-map-btn {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    .venue-address.visible,
+    .venue-map-btn.visible {
+      opacity: 1;
+      visibility: visible;
+    }
 
     /* ============================================================
        ТАЙМИНГ
@@ -1416,7 +1429,7 @@
     @media (max-width: 480px) {
       .medical-card { padding: 28px 20px 42px; }
       .card-title { font-size: 30px; }
-      .card-subtitle { margin-top: 10px; font-size: 15px; }
+      .card-subtitle { margin-top: 6px; font-size: 15px; }
       .patient-info { margin-top: 25px; gap: 18px; }
       .info-label { font-size: 14px; }
       .handwriting { font-size: 32px; }
@@ -2587,6 +2600,7 @@
 
     const modal = document.getElementById("modal");
     const modalOverlay = document.getElementById("modalOverlay");
+    const modalClose = document.getElementById("modalClose");
     const wishesBtn = document.getElementById("wishesBtn");
 
     let savedScrollY = 0;
@@ -2611,12 +2625,10 @@
 
     wishesBtn.addEventListener("click", openModal);
     modalOverlay.addEventListener("click", closeModal);
-
-    modal.addEventListener("click", (e) => {
-      if (e.target.closest("#modalClose")) {
-        e.preventDefault();
-        closeModal();
-      }
+    modalClose.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeModal();
     });
 
     document.addEventListener("keydown", (e) => {
