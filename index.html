@@ -21,7 +21,6 @@
 
     :root {
       --black: #292727;
-      --gray: #777;
       --red: #a52c35;
       --ease: cubic-bezier(.22, 1, .36, 1);
     }
@@ -38,14 +37,12 @@
       background: #fff;
     }
 
-    /* блокировка для стартовой анимации */
     html.locked,
     body.locked {
       overflow: hidden;
       height: 100%;
     }
 
-    /* блокировка для модального окна (с сохранением позиции скролла) */
     html.modal-locked {
       overflow: hidden;
     }
@@ -287,22 +284,13 @@
       transition: opacity 1.4s ease, transform 1.6s var(--ease);
     }
 
-    #titleLine1 {
-      transform: translateY(-26px);
-    }
+    #titleLine1 { transform: translateY(-26px); }
+    #titleLine2 { transform: translateY(26px); }
 
-    #titleLine2 {
-      transform: translateY(26px);
-    }
-
-    .title-line.show {
-      opacity: 1;
-    }
+    .title-line.show { opacity: 1; }
 
     #titleLine1.show,
-    #titleLine2.show {
-      transform: translateY(0);
-    }
+    #titleLine2.show { transform: translateY(0); }
 
     .card-subtitle {
       margin-top: 12px;
@@ -362,13 +350,11 @@
       bottom: 0;
       width: 0;
       height: 1px;
-      background: var(--gray);
+      background: var(--black);
       transition: width 1.1s var(--ease);
     }
 
-    .info-line.line-drawn::after {
-      width: 100%;
-    }
+    .info-line.line-drawn::after { width: 100%; }
 
     .handwriting {
       position: absolute;
@@ -383,9 +369,7 @@
       transition: opacity .3s ease;
     }
 
-    .handwriting.visible {
-      opacity: 1;
-    }
+    .handwriting.visible { opacity: 1; }
 
     .handwriting.typing::after {
       content: "";
@@ -424,39 +408,30 @@
       padding: 7px;
       overflow: hidden;
       background: #fff;
-      border: 1px solid #eee;
-      box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
+      border: 1px solid rgba(41, 39, 39, 0.14);
+      box-shadow: 0 2px 7px rgba(41, 39, 39, 0.12);
       opacity: 0;
       transform: translateY(-45px) rotate(0deg) scale(1.04);
       transition: opacity .6s ease, transform 1.5s var(--ease), box-shadow 1.2s ease;
     }
 
-    .photo-card:first-child {
-      transform: translateY(-45px) rotate(-5deg) scale(1.04);
-    }
-
-    .photo-card:last-child {
-      transform: translateY(-45px) rotate(4deg) scale(1.04);
-    }
+    .photo-card:first-child { transform: translateY(-45px) rotate(-5deg) scale(1.04); }
+    .photo-card:last-child { transform: translateY(-45px) rotate(4deg) scale(1.04); }
 
     .photo-card.attached {
       opacity: 1;
       transform: translateY(0) rotate(-5deg) scale(1);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, .13);
+      box-shadow: 0 3px 8px rgba(41, 39, 39, 0.13);
     }
 
-    .photo-card:last-child.attached {
-      transform: translateY(0) rotate(4deg) scale(1);
-    }
+    .photo-card:last-child.attached { transform: translateY(0) rotate(4deg) scale(1); }
 
     .photo-card.pressed {
       transform: translateY(2px) rotate(-4.5deg) scale(.99);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+      box-shadow: 0 1px 3px rgba(41, 39, 39, 0.1);
     }
 
-    .photo-card:last-child.pressed {
-      transform: translateY(2px) rotate(3.5deg) scale(.99);
-    }
+    .photo-card:last-child.pressed { transform: translateY(2px) rotate(3.5deg) scale(.99); }
 
     .photo-card img {
       display: block;
@@ -492,7 +467,7 @@
       width: 100%;
       height: 42px;
       margin-top: 10px;
-      border-bottom: 1px solid var(--gray);
+      border-bottom: 1px solid var(--black);
     }
 
     .diagnosis-text {
@@ -545,9 +520,7 @@
       transition: opacity 1.4s ease;
     }
 
-    .invitation.visible {
-      opacity: 1;
-    }
+    .invitation.visible { opacity: 1; }
 
     .invitation-title {
       font-size: clamp(26px, 6vw, 34px);
@@ -600,15 +573,13 @@
       min-width: 0;
       height: 29px;
       margin-top: 0;
-      border-bottom: 1px solid #777;
+      border-bottom: 1px solid var(--black);
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 1.8s cubic-bezier(.22,.7,.2,1);
     }
 
-    .signature-line.line-drawn {
-      transform: scaleX(1);
-    }
+    .signature-line.line-drawn { transform: scaleX(1); }
 
     .signature-name {
       position: absolute;
@@ -652,7 +623,7 @@
       margin-top: 8px;
       font-size: 14px;
       line-height: 1.5;
-      color: var(--gray);
+      color: var(--black);
     }
 
     .venue-photo-wrap {
@@ -660,8 +631,8 @@
       width: min(78%, 300px);
       padding: 7px;
       background: #fff;
-      border: 1px solid #eee;
-      box-shadow: 0 2px 8px rgba(0,0,0,.13);
+      border: 1px solid rgba(41, 39, 39, 0.14);
+      box-shadow: 0 2px 8px rgba(41, 39, 39, 0.13);
     }
 
     .venue-photo-wrap img {
@@ -686,7 +657,7 @@
       font-size: 15px;
       line-height: 1.55;
       color: var(--black);
-      opacity: 0.82;
+      opacity: 0.9;
     }
 
     .venue-map-btn {
@@ -712,14 +683,10 @@
       transform: translateY(-1px);
     }
 
-    .venue-map-btn:active {
-      transform: translateY(0);
-    }
+    .venue-map-btn:active { transform: translateY(0); }
 
     .venue-address,
-    .venue-map-btn {
-      opacity: 0;
-    }
+    .venue-map-btn { opacity: 0; }
 
     /* ============================================================
        ТАЙМИНГ
@@ -786,7 +753,7 @@
       color: var(--red);
       font-size: 18px;
       line-height: 1;
-      opacity: .85;
+      opacity: .9;
     }
 
     .timing-text {
@@ -819,7 +786,7 @@
       margin-top: 8px;
       font-size: 14px;
       line-height: 1.5;
-      color: var(--gray);
+      color: var(--black);
     }
 
     .color-palette {
@@ -843,14 +810,14 @@
       height: 54px;
       border-radius: 50%;
       box-shadow:
-        inset 0 0 0 1px rgba(0, 0, 0, 0.08),
-        0 2px 8px rgba(0, 0, 0, 0.08);
+        inset 0 0 0 1px rgba(41, 39, 39, 0.15),
+        0 2px 8px rgba(41, 39, 39, 0.1);
     }
 
     .color-label {
       font-size: 12px;
       letter-spacing: .4px;
-      color: var(--gray);
+      color: var(--black);
       text-transform: lowercase;
     }
 
@@ -875,7 +842,7 @@
       margin-top: 8px;
       font-size: 14px;
       line-height: 1.5;
-      color: var(--gray);
+      color: var(--black);
     }
 
     .slider {
@@ -908,7 +875,7 @@
       overflow: hidden;
       background: #f5f5f5;
       border-radius: 4px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 18px rgba(41, 39, 39, 0.22);
       transform-origin: center center;
       transform: translate(-50%, -50%);
       transition:
@@ -920,9 +887,7 @@
       -webkit-backface-visibility: hidden;
     }
 
-    .slider-slide.is-active {
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
-    }
+    .slider-slide.is-active { box-shadow: 0 10px 32px rgba(41, 39, 39, 0.3); }
 
     .slider-slide img {
       display: block;
@@ -947,18 +912,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 10px rgba(41, 39, 39, 0.18);
       transition: background .25s ease, opacity .25s ease, transform .25s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .slider-arrow:hover {
-      background: #ffffff;
-    }
-
-    .slider-arrow:active {
-      transform: translateY(-50%) scale(0.9);
-    }
+    .slider-arrow:hover { background: #ffffff; }
+    .slider-arrow:active { transform: translateY(-50%) scale(0.9); }
 
     .slider-prev { left: 2px; }
     .slider-next { right: 2px; }
@@ -1011,9 +971,7 @@
       transform: translateY(-1px);
     }
 
-    .wishes-btn:active {
-      transform: translateY(0);
-    }
+    .wishes-btn:active { transform: translateY(0); }
 
     /* ============================================================
        АНКЕТА ГОСТЯ
@@ -1038,7 +996,7 @@
       margin-top: 8px;
       font-size: 14px;
       line-height: 1.5;
-      color: var(--gray);
+      color: var(--black);
     }
 
     .guest-form-card {
@@ -1046,23 +1004,21 @@
       padding: 24px 22px 26px;
       text-align: left;
       background: #fff;
-      border: 1px solid #e8e8e8;
+      border: 1px solid rgba(41, 39, 39, 0.14);
       border-radius: 4px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 14px rgba(41, 39, 39, 0.06);
       position: relative;
     }
 
     .form-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      text-align: center;
       padding-bottom: 10px;
       margin-bottom: 22px;
-      border-bottom: 1px dashed #ddd;
+      border-bottom: 1px dashed rgba(41, 39, 39, 0.25);
       font-size: 12px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--gray);
+      color: var(--black);
     }
 
     .form-number {
@@ -1074,16 +1030,14 @@
       margin-bottom: 22px;
     }
 
-    .form-field:last-of-type {
-      margin-bottom: 26px;
-    }
+    .form-field:last-of-type { margin-bottom: 26px; }
 
     .form-label {
       display: block;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 1.1px;
-      color: var(--gray);
+      color: var(--black);
       margin-bottom: 8px;
     }
 
@@ -1091,7 +1045,7 @@
       width: 100%;
       padding: 8px 0;
       border: none;
-      border-bottom: 1px solid #d4d4d4;
+      border-bottom: 1px solid rgba(41, 39, 39, 0.35);
       font-family: "Literature Decor", serif;
       font-size: 16px;
       color: var(--black);
@@ -1104,13 +1058,11 @@
     }
 
     .form-input::placeholder {
-      color: #c0c0c0;
+      color: rgba(41, 39, 39, 0.4);
       font-style: italic;
     }
 
-    .form-input:focus {
-      border-bottom-color: var(--red);
-    }
+    .form-input:focus { border-bottom-color: var(--red); }
 
     .form-input.error {
       border-bottom-color: var(--red);
@@ -1126,16 +1078,14 @@
     .form-textarea {
       min-height: 56px;
       padding: 10px 12px;
-      border: 1px solid #d4d4d4;
+      border: 1px solid rgba(41, 39, 39, 0.25);
       border-radius: 3px;
       resize: vertical;
       font-size: 15px;
       line-height: 1.5;
     }
 
-    .form-textarea:focus {
-      border-color: var(--red);
-    }
+    .form-textarea:focus { border-color: var(--red); }
 
     .form-options {
       display: flex;
@@ -1175,15 +1125,13 @@
       flex-shrink: 0;
       width: 18px;
       height: 18px;
-      border: 1.5px solid #c8c8c8;
+      border: 1.5px solid rgba(41, 39, 39, 0.4);
       border-radius: 50%;
       position: relative;
       transition: border-color .25s ease;
     }
 
-    .form-radio input:checked + .form-radio-mark {
-      border-color: var(--red);
-    }
+    .form-radio input:checked + .form-radio-mark { border-color: var(--red); }
 
     .form-radio input:checked + .form-radio-mark::after {
       content: "";
@@ -1197,7 +1145,7 @@
       flex-shrink: 0;
       width: 18px;
       height: 18px;
-      border: 1.5px solid #c8c8c8;
+      border: 1.5px solid rgba(41, 39, 39, 0.4);
       border-radius: 3px;
       position: relative;
       transition: border-color .25s ease, background .25s ease;
@@ -1221,8 +1169,8 @@
     }
 
     .guest-form-submit {
-      display: inline-block;
-      margin-top: 4px;
+      display: block;
+      margin: 4px auto 0;
       padding: 12px 28px;
       border: 2px solid var(--red);
       border-radius: 4px;
@@ -1242,19 +1190,120 @@
       transform: translateY(-1px);
     }
 
-    .guest-form-submit:active {
-      transform: translateY(0);
-    }
-
-    .guest-form-submit:disabled {
-      cursor: default;
-      transform: none;
-    }
-
+    .guest-form-submit:active { transform: translateY(0); }
+    .guest-form-submit:disabled { cursor: default; transform: none; }
     .guest-form-submit.sent {
       background: var(--red);
       color: #fff;
       border-color: var(--red);
+    }
+
+    /* ============================================================
+       КОНТАКТЫ
+    ============================================================ */
+
+    .contacts {
+      width: 100%;
+      max-width: 440px;
+      margin: 56px auto 0;
+      text-align: center;
+    }
+
+    .contacts-title {
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: normal;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .contacts-hint {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--black);
+    }
+
+    .contacts-card {
+      margin-top: 26px;
+      padding: 24px 22px;
+      background: #fff;
+      border: 1px solid rgba(41, 39, 39, 0.14);
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(41, 39, 39, 0.06);
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 0;
+      border-bottom: 1px dashed rgba(41, 39, 39, 0.2);
+      text-align: left;
+    }
+
+    .contact-item:first-child { padding-top: 0; }
+
+    .contact-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--black);
+    }
+
+    .contact-value {
+      font-size: 17px;
+      color: var(--black);
+      text-decoration: none;
+      letter-spacing: .2px;
+      word-break: break-word;
+    }
+
+    .contact-phone {
+      color: var(--red);
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-phone:hover { opacity: 0.7; }
+
+    /* ============================================================
+       ФИНАЛЬНЫЙ БЛОК
+    ============================================================ */
+
+    .final-block {
+      width: 100%;
+      max-width: 440px;
+      margin: 56px auto 0;
+      padding: 20px 0 30px;
+      text-align: center;
+    }
+
+    .final-photo-wrap {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .final-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .final-text {
+      margin-top: 28px;
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: normal;
+      letter-spacing: .4px;
+      line-height: 1.2;
+      color: var(--black);
     }
 
     /* ============================================================
@@ -1306,9 +1355,7 @@
       transition: transform 0.6s cubic-bezier(.22,.7,.2,1);
     }
 
-    .modal.visible .modal-content {
-      transform: translateY(0) scale(1);
-    }
+    .modal.visible .modal-content { transform: translateY(0) scale(1); }
 
     .modal-close {
       position: absolute;
@@ -1321,7 +1368,7 @@
       background: transparent;
       font-size: 30px;
       line-height: 1;
-      color: var(--gray);
+      color: var(--black);
       cursor: pointer;
       pointer-events: auto;
       display: flex;
@@ -1335,7 +1382,7 @@
     }
 
     .modal-close:hover {
-      color: var(--black);
+      color: var(--red);
       transform: rotate(90deg);
     }
 
@@ -1355,13 +1402,8 @@
       color: var(--black);
     }
 
-    .modal-body p {
-      margin-bottom: 16px;
-    }
-
-    .modal-body p:last-child {
-      margin-bottom: 0;
-    }
+    .modal-body p { margin-bottom: 16px; }
+    .modal-body p:last-child { margin-bottom: 0; }
 
     .modal-body strong {
       font-weight: normal;
@@ -1437,6 +1479,16 @@
       .form-checkboxes { grid-template-columns: 1fr; gap: 10px; }
       .form-radio, .form-checkbox { font-size: 14px; }
       .guest-form-submit { font-size: 14px; padding: 11px 22px; }
+
+      .contacts { margin-top: 42px; }
+      .contacts-title { font-size: 23px; }
+      .contacts-hint { font-size: 13px; }
+      .contacts-card { padding: 20px 16px; margin-top: 22px; }
+      .contact-label { font-size: 11px; }
+      .contact-value { font-size: 16px; }
+
+      .final-block { margin-top: 42px; padding: 14px 0 24px; }
+      .final-text { font-size: clamp(24px, 7vw, 30px); margin-top: 22px; }
 
       .modal-content { padding: 30px 22px 26px; }
       .modal-body { font-size: 14px; }
@@ -1760,7 +1812,6 @@
             style="--from: translateY(40px) scale(0.96); --to: translateY(0) scale(1);"
           >
             <div class="form-header">
-              <span>Рецепт на праздник</span>
               <span class="form-number">№ 21-03-27</span>
             </div>
 
@@ -1842,6 +1893,54 @@
 
             <button type="submit" class="guest-form-submit">Отправить анкету</button>
           </form>
+
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="contacts" id="contacts" aria-label="Контакты">
+
+          <h2
+            class="contacts-title anim"
+            style="--from: translateY(-40px); --to: translateY(0);"
+          >Контакты</h2>
+
+          <p
+            class="contacts-hint anim"
+            style="--from: translateY(20px); --to: translateY(0);"
+          >Если появятся вопросы — обращайтесь к организатору</p>
+
+          <div
+            class="contacts-card anim"
+            style="--from: translateY(40px) scale(0.96); --to: translateY(0) scale(1);"
+          >
+            <div class="contact-item">
+              <span class="contact-label">Организатор</span>
+              <span class="contact-value">Анна Иванова</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Телефон</span>
+              <a href="tel:+79001234567" class="contact-value contact-phone">+7 (900) 123-45-67</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ФИНАЛЬНЫЙ БЛОК С ФОТО -->
+        <div class="final-block" id="finalBlock" aria-label="Мы вас очень ждём">
+
+          <div class="final-photo-wrap">
+            <img
+              class="final-photo anim"
+              src="./Изображение 75-Photoroom.png"
+              alt="Мы вас очень ждём"
+              style="--from: translateX(110%) rotate(4deg); --to: translateX(0) rotate(0);"
+            >
+          </div>
+
+          <p
+            class="final-text anim"
+            style="--from: translateY(30px); --to: translateY(0);"
+          >Мы вас очень ждём!</p>
 
         </div>
 
@@ -2001,6 +2100,8 @@
     const guestSection = document.getElementById("guestSection");
     const guestFormEl = document.getElementById("guestFormEl");
     const guestNameInput = document.getElementById("guestName");
+    const contacts = document.getElementById("contacts");
+    const finalBlock = document.getElementById("finalBlock");
 
     /* =========================
        ТЕКСТ КАРДИОГРАММЫ
@@ -2195,11 +2296,9 @@
     ========================= */
 
     async function animateInitialSequence() {
-      // «История болезни:» — сверху
       titleLine1.classList.add("show");
       await wait(700);
 
-      // «любовь» — снизу
       titleLine2.classList.add("show");
       await wait(1100);
 
@@ -2258,7 +2357,7 @@
       weddingDate.classList.add("visible");
       await wait(1000);
 
-      // 5. Консилиум врачей — справа
+      // 5. Консилиум врачей
       signatureBlock.classList.add("visible");
       await wait(500);
 
@@ -2268,7 +2367,7 @@
       signatureName.classList.add("visible");
       await wait(1200);
 
-      // 6. МЕСТО ПРОВЕДЕНИЯ — каждый элемент появляется по очереди
+      // 6. МЕСТО ПРОВЕДЕНИЯ
       await observeAndAnimate(venue, async () => {
         const title = venue.querySelector(".venue-title");
         const hint = venue.querySelector(".venue-hint");
@@ -2341,6 +2440,24 @@
         for (const item of items) {
           item.classList.add("visible");
           await wait(750);
+        }
+      });
+
+      // 12. КОНТАКТЫ
+      await observeAndAnimate(contacts, async () => {
+        const items = contacts.querySelectorAll(".anim");
+        for (const item of items) {
+          item.classList.add("visible");
+          await wait(750);
+        }
+      });
+
+      // 13. ФИНАЛЬНЫЙ БЛОК
+      await observeAndAnimate(finalBlock, async () => {
+        const items = finalBlock.querySelectorAll(".anim");
+        for (const item of items) {
+          item.classList.add("visible");
+          await wait(900);
         }
       });
     }
@@ -2467,7 +2584,6 @@
 
     /* =========================
        МОДАЛЬНОЕ ОКНО
-       (с сохранением позиции скролла)
     ========================= */
 
     const modal = document.getElementById("modal");
@@ -2520,7 +2636,6 @@
     guestFormEl.addEventListener("submit", (e) => {
       e.preventDefault();
 
-      // минимальная проверка: имя
       if (!guestNameInput.value.trim()) {
         guestNameInput.classList.add("error");
         guestNameInput.focus();
