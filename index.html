@@ -237,9 +237,6 @@
 
     /* =========================
        УНИВЕРСАЛЬНАЯ АНИМАЦИЯ
-       Медленная, разнонаправленная.
-       --from: стартовое состояние
-       --to:   финальное состояние
     ========================= */
 
     .anim {
@@ -783,6 +780,14 @@
       color: var(--gray);
     }
 
+    .dress-code-copy {
+      margin: 16px auto 0;
+      max-width: 400px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--black);
+    }
+
     .color-palette {
       display: flex;
       justify-content: center;
@@ -816,7 +821,7 @@
     }
 
     /* ============================================================
-       СЛАЙДЕР — центрированная карусель с peek-эффектом
+       COVERFLOW-СЛАЙДЕР
     ============================================================ */
 
     .slider-section {
@@ -846,25 +851,43 @@
     }
 
     .slider-viewport {
+      position: relative;
       width: 100%;
+      aspect-ratio: 1 / 1.12;
       overflow: hidden;
-      padding: 14px 0 18px;
+      perspective: 1400px;
     }
 
     .slider-track {
-      display: flex;
-      gap: 16px;
-      transition: transform .7s cubic-bezier(.22,.7,.2,1);
-      will-change: transform;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
     }
 
     .slider-slide {
-      flex: 0 0 72%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 62%;
       aspect-ratio: 3 / 4;
       overflow: hidden;
       background: #f5f5f5;
       border-radius: 4px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+      transform-origin: center center;
+      transform: translate(-50%, -50%);
+      transition:
+        transform 0.85s cubic-bezier(.22,.7,.2,1),
+        opacity 0.85s ease,
+        box-shadow 0.6s ease;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .slider-slide.is-active {
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
     }
 
     .slider-slide img {
@@ -879,18 +902,18 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 3;
+      z-index: 200;
       width: 38px;
       height: 38px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--black);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
       transition: background .25s ease, opacity .25s ease, transform .25s ease;
       -webkit-tap-highlight-color: transparent;
     }
@@ -905,6 +928,157 @@
 
     .slider-prev { left: 2px; }
     .slider-next { right: 2px; }
+
+    /* ============================================================
+       ПОЖЕЛАНИЯ
+    ============================================================ */
+
+    .wishes {
+      width: 100%;
+      max-width: 440px;
+      margin: 56px auto 0;
+      padding: 20px 0 24px;
+      text-align: center;
+    }
+
+    .wishes-title {
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: normal;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .wishes-copy {
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--black);
+    }
+
+    .wishes-btn {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 12px 28px;
+      border: 2px solid var(--red);
+      border-radius: 4px;
+      color: var(--red);
+      background: transparent;
+      font-family: "Literature Decor", serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s ease, color .3s ease, transform .25s ease;
+    }
+
+    .wishes-btn:hover {
+      background: var(--red);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .wishes-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       МОДАЛЬНОЕ ОКНО
+    ============================================================ */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .modal.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .modal-content {
+      position: relative;
+      background: #fff;
+      max-width: 460px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 34px 28px 30px;
+      border-radius: 6px;
+      box-shadow: 0 14px 48px rgba(0, 0, 0, 0.32);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.6s cubic-bezier(.22,.7,.2,1);
+    }
+
+    .modal.visible .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--gray);
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--black);
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: normal;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .modal-body {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--black);
+    }
+
+    .modal-body p {
+      margin-bottom: 16px;
+    }
+
+    .modal-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-body strong {
+      font-weight: normal;
+      color: var(--red);
+    }
 
     /* =========================
        МОБИЛЬНАЯ АДАПТАЦИЯ
@@ -948,6 +1122,7 @@
       .dress-code { margin-top: 42px; }
       .dress-code-title { font-size: 23px; }
       .dress-code-hint { font-size: 13px; }
+      .dress-code-copy { font-size: 14px; margin-top: 14px; }
       .color-palette { gap: 18px; margin-top: 22px; }
       .color-circle { width: 48px; height: 48px; }
       .color-label { font-size: 11px; }
@@ -955,10 +1130,17 @@
       .slider-section { margin-top: 46px; }
       .slider-title { font-size: 23px; }
       .slider-hint { font-size: 13px; }
-      .slider-slide { flex: 0 0 72%; }
       .slider-arrow { width: 32px; height: 32px; }
       .slider-prev { left: 0; }
       .slider-next { right: 0; }
+
+      .wishes { margin-top: 42px; padding: 14px 0 18px; }
+      .wishes-title { font-size: 23px; }
+      .wishes-copy { font-size: 14px; margin-top: 14px; }
+      .wishes-btn { font-size: 14px; padding: 11px 22px; margin-top: 22px; }
+
+      .modal-content { padding: 30px 22px 26px; }
+      .modal-body { font-size: 14px; }
 
       .heartbeat { width: 165%; }
       .text-container { top: calc(50% + 110px); }
@@ -1166,6 +1348,16 @@
             style="--from: translateY(20px); --to: translateY(0);"
           >Будем рады, если вы поддержите нашу палитру</p>
 
+          <p
+            class="dress-code-copy anim"
+            style="--from: translateY(20px); --to: translateY(0);"
+          >
+            Нам будет особенно приятно, если в ваших нарядах появятся оттенки,
+            которые нас объединяют. Не обязательно одеваться строго в эти цвета —
+            достаточно одного акцента: платка, галстука, сумочки или украшения.
+            Главное — чтобы вам было красиво, удобно и радостно.
+          </p>
+
           <div class="color-palette">
             <div class="color-item anim" style="--from: scale(0.5) translateY(20px); --to: scale(1) translateY(0);">
               <span class="color-circle" style="background: #A0BDD2;"></span>
@@ -1189,7 +1381,7 @@
           </div>
         </div>
 
-        <!-- СЛАЙДЕР -->
+        <!-- COVERFLOW-СЛАЙДЕР -->
         <div class="slider-section" id="sliderSection" aria-label="Примеры образов">
 
           <h2
@@ -1229,6 +1421,33 @@
               </svg>
             </button>
           </div>
+        </div>
+
+        <!-- ПОЖЕЛАНИЯ -->
+        <div class="wishes" id="wishes" aria-label="Пожелания гостям">
+
+          <h2
+            class="wishes-title anim"
+            style="--from: translateY(-40px); --to: translateY(0);"
+          >Наши пожелания</h2>
+
+          <p
+            class="wishes-copy anim"
+            style="--from: translateY(30px); --to: translateY(0);"
+          >
+            Мы очень трепетно готовимся к этому дню и хотим, чтобы он прошёл
+            легко, тепло и радостно для каждого из вас. Пожалуйста, уделите
+            пару минут важным деталям нашего праздника — так мы сможем
+            позаботиться о комфорте всех гостей.
+          </p>
+
+          <button
+            type="button"
+            class="wishes-btn anim"
+            id="wishesBtn"
+            style="--from: translateY(25px); --to: translateY(0);"
+          >Важные детали</button>
+
         </div>
 
       </section>
@@ -1295,6 +1514,34 @@
     loop
   ></audio>
 
+  <!-- МОДАЛЬНОЕ ОКНО «ВАЖНЫЕ ДЕТАЛИ» -->
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button>
+      <h3 class="modal-title" id="modalTitle">Пожалуйста, обратите внимание</h3>
+      <div class="modal-body">
+        <p>
+          <strong>Цветы.</strong> Мы будем очень благодарны, если вместо
+          срезанных букетов вы подарите нам цветок в горшочке или сухоцветы —
+          они останутся с нами надолго и будут напоминать об этом дне.
+        </p>
+        <p>
+          <strong>Дети.</strong> Наш вечер проходит в формате «только для
+          взрослых». Мы очень любим ваших малышей, но будем признательны,
+          если вы найдёте для них няню на этот вечер — так праздник пройдёт
+          спокойнее для всех.
+        </p>
+        <p>
+          <strong>Подарки.</strong> Самый ценный подарок для нас — ваше
+          присутствие. Если захочется порадовать нас ещё чем-то, мы будем
+          благодарны за вклад в наше свадебное путешествие.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =========================
        НАСТРОЙКИ
@@ -1353,6 +1600,7 @@
     const timing = document.getElementById("timing");
     const dressCode = document.getElementById("dressCode");
     const sliderSection = document.getElementById("sliderSection");
+    const wishes = document.getElementById("wishes");
 
     /* =========================
        ТЕКСТ КАРДИОГРАММЫ
@@ -1583,8 +1831,7 @@
     }
 
     /* ============================================================
-       НИЖНЯЯ ЧАСТЬ — медленно, разнонаправленно,
-       строго после того как закончилось предыдущее
+       НИЖНЯЯ ЧАСТЬ
     ============================================================ */
 
     async function animateInvitationBlock() {
@@ -1639,7 +1886,7 @@
         const items = dressCode.querySelectorAll(".anim");
         for (const item of items) {
           item.classList.add("visible");
-          await wait(500);
+          await wait(550);
         }
       });
 
@@ -1649,6 +1896,17 @@
         for (const item of items) {
           item.classList.add("visible");
           await wait(800);
+        }
+        // Пересчитать размеры после появления
+        if (sliderInited) layoutSlider(false);
+      });
+
+      // 10. ПОЖЕЛАНИЯ
+      await observeAndAnimate(wishes, async () => {
+        const items = wishes.querySelectorAll(".anim");
+        for (const item of items) {
+          item.classList.add("visible");
+          await wait(750);
         }
       });
     }
@@ -1668,8 +1926,7 @@
     }
 
     /* ============================================================
-       СЛАЙДЕР — центрированная карусель с peek-эффектом
-       и бесконечной прокруткой
+       COVERFLOW-СЛАЙДЕР
     ============================================================ */
 
     const sliderViewport = document.getElementById("sliderViewport");
@@ -1677,98 +1934,136 @@
     const sliderPrev = document.getElementById("sliderPrev");
     const sliderNext = document.getElementById("sliderNext");
 
+    let slides = [];
     let currentIndex = 0;
-    let realCount = 0;
-    let isAnimating = false;
     let sliderInited = false;
+    let prevOffsets = [];
 
-    function updateSlider(animate = true) {
-      if (!sliderTrack || !sliderViewport) return;
-      if (sliderTrack.children.length === 0) return;
+    function layoutSlider(animate = true) {
+      if (!slides.length) return;
 
-      const vw = sliderViewport.clientWidth;
-      const slideWidth = sliderTrack.children[0].offsetWidth;
-      if (!slideWidth) return;
+      const n = slides.length;
+      const slideWidth = slides[0].offsetWidth || 200;
+      const base = ((currentIndex % n) + n) % n;
 
-      const gap = parseFloat(getComputedStyle(sliderTrack).gap) || 0;
-      const step = slideWidth + gap;
+      // Вычисляем смещения с учётом зацикливания
+      const newOffsets = slides.map((_, i) => {
+        let o = i - base;
+        if (o > n / 2) o -= n;
+        if (o < -n / 2) o += n;
+        return o;
+      });
 
-      if (!animate) {
-        sliderTrack.style.transition = "none";
-      } else {
-        sliderTrack.style.transition = "";
-      }
+      slides.forEach((slide, i) => {
+        const o = newOffsets[i];
+        const prevO = prevOffsets[i];
+        const jumped = prevO !== undefined && Math.abs(o - prevO) > 1;
+        const absO = Math.abs(o);
 
-      const offset = (vw - slideWidth) / 2 - currentIndex * step;
-      sliderTrack.style.transform = `translateX(${offset}px)`;
+        let x, scale, rotY, opacity, z;
 
-      if (!animate) {
-        void sliderTrack.offsetHeight;
-        sliderTrack.style.transition = "";
-      }
+        if (absO === 0) {
+          x = 0; scale = 1; rotY = 0; opacity = 1;
+        } else if (absO === 1) {
+          x = (o > 0 ? 1 : -1) * slideWidth * 0.58;
+          scale = 0.8; rotY = (o > 0 ? -1 : 1) * 35; opacity = 0.92;
+        } else if (absO === 2) {
+          x = (o > 0 ? 1 : -1) * slideWidth * 1.02;
+          scale = 0.62; rotY = (o > 0 ? -1 : 1) * 45; opacity = 0.28;
+        } else {
+          x = (o > 0 ? 1 : -1) * slideWidth * 1.5;
+          scale = 0.5; rotY = (o > 0 ? -1 : 1) * 50; opacity = 0;
+        }
+
+        z = 100 - absO;
+
+        if (!animate || jumped) {
+          slide.style.transition = "none";
+        } else {
+          slide.style.transition = "";
+        }
+
+        slide.style.transform =
+          `translate(-50%, -50%) translateX(${x}px) scale(${scale}) rotateY(${rotY}deg)`;
+        slide.style.opacity = opacity;
+        slide.style.zIndex = z;
+        slide.style.pointerEvents = absO === 0 ? "auto" : "none";
+
+        slide.classList.toggle("is-active", absO === 0);
+
+        if (!animate || jumped) {
+          // Форсируем применение стилей без анимации
+          void slide.offsetHeight;
+          slide.style.transition = "";
+        }
+      });
+
+      prevOffsets = newOffsets;
     }
 
     function initSlider() {
       if (sliderInited) return;
       if (!sliderTrack) return;
 
-      const slides = Array.from(sliderTrack.children);
+      slides = Array.from(sliderTrack.children);
       if (slides.length === 0) return;
 
-      realCount = slides.length;
-
-      // Клонируем первый и последний слайды для бесконечной прокрутки
-      const lastClone = slides[slides.length - 1].cloneNode(true);
-      lastClone.setAttribute("data-clone", "true");
-      sliderTrack.insertBefore(lastClone, slides[0]);
-
-      const firstClone = slides[0].cloneNode(true);
-      firstClone.setAttribute("data-clone", "true");
-      sliderTrack.appendChild(firstClone);
-
-      // Стартуем с первого настоящего слайда
-      currentIndex = 1;
       sliderInited = true;
-
-      updateSlider(false);
+      currentIndex = 0;
+      prevOffsets = [];
+      layoutSlider(false);
     }
 
     function goNext() {
-      if (!sliderInited || isAnimating) return;
-      isAnimating = true;
+      if (!sliderInited) return;
       currentIndex++;
-      updateSlider(true);
+      layoutSlider(true);
     }
 
     function goPrev() {
-      if (!sliderInited || isAnimating) return;
-      isAnimating = true;
+      if (!sliderInited) return;
       currentIndex--;
-      updateSlider(true);
+      layoutSlider(true);
     }
-
-    sliderTrack.addEventListener("transitionend", (e) => {
-      if (e.target !== sliderTrack) return;
-      if (e.propertyName !== "transform") return;
-
-      isAnimating = false;
-
-      if (currentIndex === 0) {
-        // На клоне последнего — мгновенно перескакиваем на реальный последний
-        currentIndex = realCount;
-        updateSlider(false);
-      } else if (currentIndex === realCount + 1) {
-        // На клоне первого — мгновенно перескакиваем на реальный первый
-        currentIndex = 1;
-        updateSlider(false);
-      }
-    });
 
     sliderNext.addEventListener("click", goNext);
     sliderPrev.addEventListener("click", goPrev);
 
     window.addEventListener("resize", () => {
-      if (sliderInited) updateSlider(false);
+      if (sliderInited) layoutSlider(false);
+    });
+
+    /* =========================
+       МОДАЛЬНОЕ ОКНО
+    ========================= */
+
+    const modal = document.getElementById("modal");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalClose = document.getElementById("modalClose");
+    const wishesBtn = document.getElementById("wishesBtn");
+
+    function openModal() {
+      modal.classList.add("visible");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("locked");
+      document.documentElement.classList.add("locked");
+    }
+
+    function closeModal() {
+      modal.classList.remove("visible");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("locked");
+      document.documentElement.classList.remove("locked");
+    }
+
+    wishesBtn.addEventListener("click", openModal);
+    modalClose.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("visible")) {
+        closeModal();
+      }
     });
 
     /* =========================
@@ -1815,8 +2110,10 @@
           animateInitialSequence();
           setupScrollObservers();
 
-          // Инициализация слайдера — как только контейнер получил размеры
-          requestAnimationFrame(initSlider);
+          // Инициализация слайдера после того, как контейнер получил размеры
+          requestAnimationFrame(() => {
+            initSlider();
+          });
         }, 700);
 
       }, fadeStart);
@@ -1833,4 +2130,3 @@
 
 </body>
 </html>
-
