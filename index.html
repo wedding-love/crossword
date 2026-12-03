@@ -38,10 +38,24 @@
       background: #fff;
     }
 
+    /* блокировка для стартовой анимации */
     html.locked,
     body.locked {
       overflow: hidden;
       height: 100%;
+    }
+
+    /* блокировка для модального окна (с сохранением позиции скролла) */
+    html.modal-locked {
+      overflow: hidden;
+    }
+
+    body.modal-locked {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
     }
 
     body {
@@ -1002,6 +1016,248 @@
     }
 
     /* ============================================================
+       АНКЕТА ГОСТЯ
+    ============================================================ */
+
+    .guest-form {
+      width: 100%;
+      max-width: 440px;
+      margin: 56px auto 0;
+      padding-bottom: 20px;
+      text-align: center;
+    }
+
+    .guest-form-title {
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: normal;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .guest-form-hint {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--gray);
+    }
+
+    .guest-form-card {
+      margin-top: 28px;
+      padding: 24px 22px 26px;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      position: relative;
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+      border-bottom: 1px dashed #ddd;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .form-number {
+      color: var(--red);
+      letter-spacing: 1px;
+    }
+
+    .form-field {
+      margin-bottom: 22px;
+    }
+
+    .form-field:last-of-type {
+      margin-bottom: 26px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 8px 0;
+      border: none;
+      border-bottom: 1px solid #d4d4d4;
+      font-family: "Literature Decor", serif;
+      font-size: 16px;
+      color: var(--black);
+      background: transparent;
+      outline: none;
+      border-radius: 0;
+      transition: border-color .3s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input::placeholder {
+      color: #c0c0c0;
+      font-style: italic;
+    }
+
+    .form-input:focus {
+      border-bottom-color: var(--red);
+    }
+
+    .form-input.error {
+      border-bottom-color: var(--red);
+      animation: formShake .4s ease;
+    }
+
+    @keyframes formShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .form-textarea {
+      min-height: 56px;
+      padding: 10px 12px;
+      border: 1px solid #d4d4d4;
+      border-radius: 3px;
+      resize: vertical;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .form-textarea:focus {
+      border-color: var(--red);
+    }
+
+    .form-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-checkboxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+
+    .form-radio,
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.3;
+      position: relative;
+      padding: 2px 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .form-radio input,
+    .form-checkbox input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      height: 0;
+    }
+
+    .form-radio-mark {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #c8c8c8;
+      border-radius: 50%;
+      position: relative;
+      transition: border-color .25s ease;
+    }
+
+    .form-radio input:checked + .form-radio-mark {
+      border-color: var(--red);
+    }
+
+    .form-radio input:checked + .form-radio-mark::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .form-checkbox-mark {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #c8c8c8;
+      border-radius: 3px;
+      position: relative;
+      transition: border-color .25s ease, background .25s ease;
+    }
+
+    .form-checkbox input:checked + .form-checkbox-mark {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .form-checkbox input:checked + .form-checkbox-mark::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 5px;
+      height: 10px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .guest-form-submit {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 12px 28px;
+      border: 2px solid var(--red);
+      border-radius: 4px;
+      color: var(--red);
+      background: transparent;
+      font-family: "Literature Decor", serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s ease, color .3s ease, transform .25s ease;
+    }
+
+    .guest-form-submit:hover {
+      background: var(--red);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .guest-form-submit:active {
+      transform: translateY(0);
+    }
+
+    .guest-form-submit:disabled {
+      cursor: default;
+      transform: none;
+    }
+
+    .guest-form-submit.sent {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* ============================================================
        МОДАЛЬНОЕ ОКНО
     ============================================================ */
 
@@ -1169,6 +1425,18 @@
       .wishes-title { font-size: 23px; }
       .wishes-copy { font-size: 14px; margin-top: 14px; }
       .wishes-btn { font-size: 14px; padding: 11px 22px; margin-top: 22px; }
+
+      .guest-form { margin-top: 42px; padding-bottom: 14px; }
+      .guest-form-title { font-size: 23px; }
+      .guest-form-hint { font-size: 13px; }
+      .guest-form-card { padding: 20px 16px 22px; margin-top: 22px; }
+      .form-header { font-size: 11px; margin-bottom: 18px; padding-bottom: 8px; }
+      .form-label { font-size: 11px; }
+      .form-input { font-size: 15px; }
+      .form-textarea { font-size: 14px; }
+      .form-checkboxes { grid-template-columns: 1fr; gap: 10px; }
+      .form-radio, .form-checkbox { font-size: 14px; }
+      .guest-form-submit { font-size: 14px; padding: 11px 22px; }
 
       .modal-content { padding: 30px 22px 26px; }
       .modal-body { font-size: 14px; }
@@ -1472,6 +1740,111 @@
 
         </div>
 
+        <!-- АНКЕТА ГОСТЯ -->
+        <div class="guest-form" id="guestSection" aria-label="Анкета гостя">
+
+          <h2
+            class="guest-form-title anim"
+            style="--from: translateY(-40px); --to: translateY(0);"
+          >Анкета гостя</h2>
+
+          <p
+            class="guest-form-hint anim"
+            style="--from: translateY(20px); --to: translateY(0);"
+          >Несколько вопросов, чтобы вечер прошёл идеально</p>
+
+          <form
+            class="guest-form-card anim"
+            id="guestFormEl"
+            novalidate
+            style="--from: translateY(40px) scale(0.96); --to: translateY(0) scale(1);"
+          >
+            <div class="form-header">
+              <span>Рецепт на праздник</span>
+              <span class="form-number">№ 21-03-27</span>
+            </div>
+
+            <div class="form-field">
+              <label for="guestName" class="form-label">Имя и фамилия</label>
+              <input
+                type="text"
+                id="guestName"
+                name="guestName"
+                class="form-input"
+                placeholder="Иванова Анна"
+                autocomplete="name"
+              >
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">Сможете ли вы присутствовать?</span>
+              <div class="form-options">
+                <label class="form-radio">
+                  <input type="radio" name="attendance" value="yes" checked>
+                  <span class="form-radio-mark"></span>
+                  <span class="form-radio-text">Да, с радостью</span>
+                </label>
+                <label class="form-radio">
+                  <input type="radio" name="attendance" value="no">
+                  <span class="form-radio-mark"></span>
+                  <span class="form-radio-text">К сожалению, не смогу</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="guestPlus" class="form-label">С кем придёте?</label>
+              <input
+                type="text"
+                id="guestPlus"
+                name="guestPlus"
+                class="form-input"
+                placeholder="Имя сопровождающего"
+              >
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">Предпочтения по напиткам</span>
+              <div class="form-options form-checkboxes">
+                <label class="form-checkbox">
+                  <input type="checkbox" name="drinks" value="wine">
+                  <span class="form-checkbox-mark"></span>
+                  <span class="form-checkbox-text">Вино</span>
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox" name="drinks" value="champagne">
+                  <span class="form-checkbox-mark"></span>
+                  <span class="form-checkbox-text">Шампанское</span>
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox" name="drinks" value="strong">
+                  <span class="form-checkbox-mark"></span>
+                  <span class="form-checkbox-text">Крепкий алкоголь</span>
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox" name="drinks" value="none">
+                  <span class="form-checkbox-mark"></span>
+                  <span class="form-checkbox-text">Безалкогольные</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="guestAllergy" class="form-label">Аллергии и особенности питания</label>
+              <textarea
+                id="guestAllergy"
+                name="guestAllergy"
+                class="form-input form-textarea"
+                rows="2"
+                placeholder="Например: без орехов, без лактозы…"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="guest-form-submit">Отправить анкету</button>
+          </form>
+
+        </div>
+
       </section>
 
     </section>
@@ -1625,6 +1998,9 @@
     const dressCode = document.getElementById("dressCode");
     const sliderSection = document.getElementById("sliderSection");
     const wishes = document.getElementById("wishes");
+    const guestSection = document.getElementById("guestSection");
+    const guestFormEl = document.getElementById("guestFormEl");
+    const guestNameInput = document.getElementById("guestName");
 
     /* =========================
        ТЕКСТ КАРДИОГРАММЫ
@@ -1901,7 +2277,6 @@
         const address = venue.querySelector(".venue-address");
         const btn = venue.querySelector(".venue-map-btn");
 
-        // На всякий случай скрываем адрес и кнопку до их очереди
         address.classList.remove("visible");
         btn.classList.remove("visible");
 
@@ -1954,6 +2329,15 @@
       // 10. ПОЖЕЛАНИЯ
       await observeAndAnimate(wishes, async () => {
         const items = wishes.querySelectorAll(".anim");
+        for (const item of items) {
+          item.classList.add("visible");
+          await wait(750);
+        }
+      });
+
+      // 11. АНКЕТА ГОСТЯ
+      await observeAndAnimate(guestSection, async () => {
+        const items = guestSection.querySelectorAll(".anim");
         for (const item of items) {
           item.classList.add("visible");
           await wait(750);
@@ -2083,24 +2467,31 @@
 
     /* =========================
        МОДАЛЬНОЕ ОКНО
+       (с сохранением позиции скролла)
     ========================= */
 
     const modal = document.getElementById("modal");
     const modalOverlay = document.getElementById("modalOverlay");
     const wishesBtn = document.getElementById("wishesBtn");
 
+    let savedScrollY = 0;
+
     function openModal() {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.top = `-${savedScrollY}px`;
       modal.classList.add("visible");
       modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("locked");
-      document.documentElement.classList.add("locked");
+      document.documentElement.classList.add("modal-locked");
+      document.body.classList.add("modal-locked");
     }
 
     function closeModal() {
       modal.classList.remove("visible");
       modal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("locked");
-      document.documentElement.classList.remove("locked");
+      document.documentElement.classList.remove("modal-locked");
+      document.body.classList.remove("modal-locked");
+      document.body.style.top = "";
+      window.scrollTo(0, savedScrollY);
     }
 
     wishesBtn.addEventListener("click", openModal);
@@ -2117,6 +2508,35 @@
       if (e.key === "Escape" && modal.classList.contains("visible")) {
         closeModal();
       }
+    });
+
+    /* =========================
+       ОТПРАВКА АНКЕТЫ
+    ========================= */
+
+    const guestFormSubmit = guestFormEl.querySelector(".guest-form-submit");
+    const submitDefaultText = guestFormSubmit.textContent;
+
+    guestFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // минимальная проверка: имя
+      if (!guestNameInput.value.trim()) {
+        guestNameInput.classList.add("error");
+        guestNameInput.focus();
+        setTimeout(() => guestNameInput.classList.remove("error"), 1200);
+        return;
+      }
+
+      guestFormSubmit.disabled = true;
+      guestFormSubmit.textContent = "Спасибо! Анкета отправлена";
+      guestFormSubmit.classList.add("sent");
+
+      setTimeout(() => {
+        guestFormSubmit.textContent = submitDefaultText;
+        guestFormSubmit.disabled = false;
+        guestFormSubmit.classList.remove("sent");
+      }, 3500);
     });
 
     /* =========================
