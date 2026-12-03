@@ -865,156 +865,21 @@
       }
     }
 
-    /* Финальная композиция: дата, подпись, затем горизонтальное УЗИ */
-    .invitation-bottom {
-      width: 100%;
-      margin: 30px auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      flex-wrap: nowrap;
-    }
+    /* ============================================================
+       ФИНАЛЬНАЯ КОМПОЗИЦИЯ: «Комитет любви» + линия (как «Лечащий врач»),
+       УЗИ-текст ниже, плавная стрелка-коннектор
+    ============================================================ */
 
-    .love-committee {
-      flex: 0 0 auto;
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .signature-swoosh {
-      flex: 1 1 90px;
-      min-width: 45px;
-      max-width: 145px;
-      height: 48px;
-      overflow: visible;
-    }
-
-    .swoosh-path {
-      fill: none;
-      stroke: #777;
-      stroke-width: 1.15;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 260;
-      stroke-dashoffset: 260;
-      transition: stroke-dashoffset 1.25s cubic-bezier(.22,.7,.2,1);
-    }
-
-    .invitation-bottom.visible .swoosh-path {
-      stroke-dashoffset: 0;
-    }
-
-    .signature-name {
-      flex: 0 0 auto;
-      position: static;
-      display: inline-block;
-      font-family: "Denistina", cursive;
-      font-size: clamp(29px, 5vw, 39px);
-      line-height: 1;
-      white-space: nowrap;
-      color: var(--black);
-      opacity: 0;
-      transform: translateY(8px) rotate(-3deg);
-      transition: opacity .9s ease, transform .9s var(--ease);
-    }
-
-    .signature-name.visible {
-      opacity: 1;
-      transform: translateY(0) rotate(-3deg);
-    }
-
-    .ultrasound-note {
-      width: min(100%, 520px);
-      margin: 28px auto 0;
-      gap: 22px;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .ultrasound-photo {
-      width: min(56%, 290px);
-      height: auto;
-      aspect-ratio: 1.45 / 1;
-      flex: 0 1 290px;
-      object-fit: contain;
-      padding: 5px;
-      border: 1px solid #d5d5d5;
-      background: #fff;
-      transform: translateY(16px) rotate(-2deg) scale(.96);
-      transition: opacity .9s ease, transform 1.1s var(--ease);
-    }
-
-    .ultrasound-note.visible .ultrasound-photo {
-      opacity: 1;
-      transform: translateY(0) rotate(-2deg) scale(1);
-    }
-
-    .ultrasound-message {
-      flex: 1 1 0;
-      min-width: 0;
-      font-size: clamp(25px, 5.2vw, 36px);
-      line-height: 1.12;
-      transform: translateY(12px) rotate(-4deg);
-      opacity: 0;
-      transition: opacity .9s ease .18s, transform 1s var(--ease) .18s;
-    }
-
-    .ultrasound-note.visible .ultrasound-message {
-      opacity: 1;
-      transform: translateY(0) rotate(-4deg);
-    }
-
-    .ultrasound-message span {
-      white-space: normal;
-    }
-
-    @media (max-width: 480px) {
-      .invitation-bottom {
-        gap: 7px;
-        margin-top: 25px;
-      }
-
-      .love-committee {
-        font-size: 12px;
-      }
-
-      .signature-swoosh {
-        min-width: 25px;
-        max-width: 62px;
-        height: 34px;
-      }
-
-      .signature-name {
-        font-size: clamp(24px, 6vw, 30px);
-      }
-
-      .ultrasound-note {
-        gap: 12px;
-        margin-top: 24px;
-      }
-
-      .ultrasound-photo {
-        width: 54%;
-        flex-basis: 54%;
-      }
-
-      .ultrasound-message {
-        font-size: clamp(21px, 5.8vw, 27px);
-      }
-    }
-
-    /* Комитет любви: подпись по той же логике, что и «Лечащий врач» */
     .invitation-bottom {
       width: 100%;
       max-width: 440px;
       margin: 30px auto 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(150px, 1.4fr);
-      align-items: center;
-      gap: 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 8px;
       text-align: left;
+      flex-wrap: nowrap;
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 1s ease, transform 1.2s cubic-bezier(.22,.7,.2,1);
@@ -1026,13 +891,17 @@
     }
 
     .love-committee {
+      flex-shrink: 0;
       font-size: 15px;
       line-height: 1.4;
+      white-space: nowrap;
     }
 
     .signature-line {
       position: relative;
-      height: 40px;
+      flex: 1;
+      min-width: 0;
+      height: 29px;
       margin-top: 0;
       border-bottom: 1px solid #777;
       transform: scaleX(0);
@@ -1047,20 +916,20 @@
     .signature-name {
       position: absolute;
       left: 8px;
-      bottom: -9px;
+      bottom: -7px;
       font-family: "Denistina", cursive;
       font-size: clamp(29px, 5vw, 37px);
       line-height: 1.1;
       white-space: nowrap;
       color: var(--black);
       opacity: 0;
-      transform: translateY(7px) rotate(-2deg);
+      transform: translateY(7px);
       transition: opacity 1s ease, transform 1.15s cubic-bezier(.22,.7,.2,1);
     }
 
     .signature-name.visible {
       opacity: 1;
-      transform: translateY(0) rotate(-2deg);
+      transform: translateY(0);
     }
 
     .ultrasound-note {
@@ -1132,7 +1001,7 @@
       position: relative;
       flex: 1 1 0;
       min-width: 0;
-      padding: 28px 0 0;
+      padding: 55px 0 0;       /* текст УЗИ опущен ниже */
       color: var(--red);
       font-family: "Denistina", cursive;
       font-size: clamp(25px, 4.8vw, 37px);
@@ -1168,8 +1037,7 @@
 
     @media (max-width: 480px) {
       .invitation-bottom {
-        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-        gap: 9px;
+        gap: 7px;
         margin-top: 24px;
       }
 
@@ -1178,7 +1046,7 @@
       }
 
       .signature-line {
-        height: 35px;
+        height: 29px;
       }
 
       .signature-name {
@@ -1206,7 +1074,7 @@
 
       .ultrasound-message {
         font-size: clamp(20px, 5vw, 26px);
-        padding-top: 23px;
+        padding-top: 38px;      /* на мобильном тоже опущено */
       }
     }
   </style>
@@ -1304,6 +1172,7 @@
 
         <div class="wedding-date" id="weddingDate">21.03.2027</div>
 
+        <!-- «Комитет любви» + линия — по логике «Лечащего врача» -->
         <div class="invitation-bottom" id="signatureBlock">
           <div class="love-committee">Комитет любви</div>
           <div class="signature-line" id="signatureLine">
@@ -1313,10 +1182,13 @@
 
         <div class="ultrasound-note" id="ultrasoundNote">
           <img class="ultrasound-photo" src="./Изображение 68.jpeg" alt="Снимок УЗИ сердца" />
+
+          <!-- Плавная стрелка-коннектор -->
           <svg class="ultrasound-connector" viewBox="0 0 90 120" preserveAspectRatio="none" aria-hidden="true">
-            <path class="ultrasound-connector-path" d="M4 10 C18 45 67 52 78 92" />
-            <path class="ultrasound-connector-arrow" d="M68 84 L78 94 L83 81" />
+            <path class="ultrasound-connector-path" d="M4 10 C20 50 50 55 78 92" />
+            <path class="ultrasound-connector-arrow" d="M68 82 L78 92 L82 80" />
           </svg>
+
           <div class="ultrasound-message">
             <div class="ultrasound-words">
               <span>УЗИ сердца</span>
@@ -1855,9 +1727,6 @@
 
 </body>
 </html>
-
-
-
 
 
 
