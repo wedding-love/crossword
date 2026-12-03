@@ -600,113 +600,6 @@
     }
 
     /* ============================================================
-       УЗИ-БЛОК
-    ============================================================ */
-
-    .ultrasound-note {
-      width: min(100%, 620px);
-      margin: 34px auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(10px, 2.5vw, 22px);
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 1.35s ease, transform 1.5s cubic-bezier(.22,.7,.2,1);
-    }
-
-    .ultrasound-note.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .ultrasound-photo {
-      display: block;
-      width: min(54%, 340px);
-      height: auto;
-      aspect-ratio: 1.8 / 1;
-      flex: 0 1 340px;
-      object-fit: contain;
-      object-position: center;
-      filter: grayscale(1) contrast(1.05);
-      border: 1px solid #d5d5d5;
-      padding: 5px;
-      background: #fff;
-      opacity: 0;
-      transform: translateY(12px) rotate(-1deg) scale(.98);
-      transition: opacity 1.4s ease .12s, transform 1.55s cubic-bezier(.22,.7,.2,1) .12s;
-    }
-
-    .ultrasound-note.visible .ultrasound-photo {
-      opacity: 1;
-      transform: translateY(0) rotate(-1deg) scale(1);
-    }
-
-    .ultrasound-connector {
-      width: clamp(35px, 8vw, 80px);
-      height: 95px;
-      flex: 0 0 clamp(35px, 8vw, 80px);
-      overflow: visible;
-      align-self: center;
-      margin-top: 12px;
-    }
-
-    .ultrasound-connector-path,
-    .ultrasound-connector-arrow {
-      fill: none;
-      stroke: var(--red);
-      stroke-width: 1.35;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 260;
-      stroke-dashoffset: 260;
-      transition: stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .25s;
-    }
-
-    .ultrasound-note.visible .ultrasound-connector-path,
-    .ultrasound-note.visible .ultrasound-connector-arrow {
-      stroke-dashoffset: 0;
-    }
-
-    .ultrasound-message {
-      position: relative;
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 55px 0 0;
-      color: var(--red);
-      font-family: "Denistina", cursive;
-      font-size: clamp(25px, 4.8vw, 37px);
-      line-height: 1.08;
-      transform: translateY(12px) rotate(-3deg);
-      opacity: 0;
-      transition: opacity 1.3s ease .28s, transform 1.45s cubic-bezier(.22,.7,.2,1) .28s;
-    }
-
-    .ultrasound-note.visible .ultrasound-message {
-      opacity: 1;
-      transform: translateY(0) rotate(-3deg);
-    }
-
-    .ultrasound-words {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .ultrasound-words span {
-      display: block;
-      white-space: normal;
-    }
-
-    .ultrasound-words span:nth-child(2) {
-      margin-left: 12px;
-    }
-
-    .ultrasound-words span:nth-child(3) {
-      margin-left: 3px;
-    }
-
-    /* ============================================================
        МЕСТО ПРОВЕДЕНИЯ (локация)
        Каждый элемент появляется отдельно и плавно
     ============================================================ */
@@ -853,11 +746,6 @@
       .signature-line { height: 29px; }
       .signature-name { font-size: clamp(24px, 6vw, 31px); left: 4px; }
 
-      .ultrasound-note { gap: 8px; margin-top: 26px; }
-      .ultrasound-photo { width: 49%; flex-basis: 49%; aspect-ratio: 1.7 / 1; padding: 4px; }
-      .ultrasound-connector { width: 28px; flex-basis: 28px; height: 74px; }
-      .ultrasound-message { font-size: clamp(20px, 5vw, 26px); padding-top: 38px; }
-
       .venue { margin-top: 42px; padding: 14px 0 8px; }
       .venue-title { font-size: 23px; }
       .venue-hint { font-size: 13px; }
@@ -976,25 +864,6 @@
           <div class="love-committee">Консилиум врачей</div>
           <div class="signature-line" id="signatureLine">
             <span class="signature-name" id="signatureName">Сергей и Ольга</span>
-          </div>
-        </div>
-
-        <div class="ultrasound-note" id="ultrasoundNote">
-          <img class="ultrasound-photo" src="./Изображение 68.jpeg" alt="Снимок УЗИ сердца" />
-
-          <svg class="ultrasound-connector" viewBox="0 0 90 120" preserveAspectRatio="none" aria-hidden="true">
-            <path class="ultrasound-connector-path"
-                  d="M6 16 C 18 6, 26 34, 38 40 S 58 54, 68 66 S 78 82, 82 92" />
-            <path class="ultrasound-connector-arrow"
-                  d="M72 84 L82 92 L84 80" />
-          </svg>
-
-          <div class="ultrasound-message">
-            <div class="ultrasound-words">
-              <span>УЗИ сердца</span>
-              <span>подтвердило</span>
-              <span>болезнь Любовь</span>
-            </div>
           </div>
         </div>
 
@@ -1189,7 +1058,6 @@
     const signatureBlock = document.getElementById("signatureBlock");
     const signatureLine = document.getElementById("signatureLine");
     const signatureName = document.getElementById("signatureName");
-    const ultrasoundNote = document.getElementById("ultrasoundNote");
     const venue = document.getElementById("venue");
 
     /* =========================
@@ -1372,6 +1240,19 @@
       return new Promise(resolve => setTimeout(resolve, ms));
     }
 
+    /* ============================================================
+       ОЧЕРЕДНОСТЬ ЗАГРУЗКИ
+       Всё нижнее ждёт завершения верхней последовательности.
+       Это гарантирует, что «Место проведения» не появится
+       раньше, чем проигрались заголовок, врач, пациент, фото,
+       диагноз, штамп и приглашение.
+    ============================================================ */
+
+    let resolveInitialSequence;
+    const initialSequencePromise = new Promise(resolve => {
+      resolveInitialSequence = resolve;
+    });
+
     /* =========================
        ВЕРХНЯЯ ЧАСТЬ — СРАЗУ ПОСЛЕ ОТКРЫТИЯ
     ========================= */
@@ -1414,13 +1295,21 @@
 
       // 7. Штамп
       stamp.classList.add("visible");
+      await wait(700);
+
+      // Верхняя сцена завершена — разрешаем нижним блокам стартовать
+      resolveInitialSequence();
     }
 
     /* ============================================================
-       НИЖНЯЯ ЧАСТЬ — ПРИ ВИДИМОСТИ (IntersectionObserver)
+       НИЖНЯЯ ЧАСТЬ — ПОЯВЛЯЕТСЯ ПРИ ВИДИМОСТИ
+       и только после завершения верхней последовательности
     ============================================================ */
 
     async function animateInvitationBlock() {
+      // Ждём полного завершения верхней последовательности
+      await initialSequencePromise;
+
       invitation.classList.add("visible");
       await wait(350);
 
@@ -1435,6 +1324,11 @@
       await drawUnderline(signatureLine);
       await wait(200);
       signatureName.classList.add("visible");
+
+      // Даём подписи мягко устояться, и только теперь
+      // начинаем следить за «Местом проведения»
+      await wait(900);
+      observeVenue();
     }
 
     /* Мягкое последовательное появление блока «Место проведения» */
@@ -1447,22 +1341,16 @@
       }
     }
 
+    /* Наблюдатель за приглашением */
     function setupScrollObservers() {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
 
-          const target = entry.target;
-
-          if (target === invitation) {
+          if (entry.target === invitation) {
             animateInvitationBlock();
-          } else if (target === ultrasoundNote) {
-            ultrasoundNote.classList.add("visible");
-          } else if (target === venue) {
-            animateVenueBlock();
+            observer.unobserve(entry.target);
           }
-
-          observer.unobserve(target);
         });
       }, {
         threshold: 0.12,
@@ -1470,8 +1358,24 @@
       });
 
       observer.observe(invitation);
-      observer.observe(ultrasoundNote);
-      observer.observe(venue);
+    }
+
+    /* Наблюдатель за локацией — подключается только после
+       завершения анимации приглашения. Так «Место проведения»
+       физически не может появиться раньше даты и подписи. */
+    function observeVenue() {
+      const venueObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          animateVenueBlock();
+          venueObserver.unobserve(entry.target);
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -10% 0px"
+      });
+
+      venueObserver.observe(venue);
     }
 
     /* =========================
@@ -1484,7 +1388,7 @@
       if (started) return;
       started = true;
 
-      // Фиксируем страницу сверху и блокируем прокрутку во время интро
+      // Страница принудительно сверху, прокрутка заблокирована на время интро
       window.scrollTo(0, 0);
       document.documentElement.classList.add("locked");
       document.body.classList.add("locked");
@@ -1517,10 +1421,10 @@
           document.body.classList.remove("locked");
           window.scrollTo(0, 0);
 
-          // Верхняя часть запускается сразу
+          // Верхняя последовательность стартует сразу после открытия экрана
           animateInitialSequence();
 
-          // Нижние блоки ждут прокрутки
+          // Наблюдатель за приглашением — включится, когда пользователь доскроллит
           setupScrollObservers();
         }, 700);
 
